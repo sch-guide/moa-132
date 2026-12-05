@@ -905,7 +905,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
       <textarea id="wTxt" maxlength="200" placeholder="예) 밤번 때 응급 입원 같이 받아 주셔서 정말 든든했어요"></textarea>
       <div class="meta"><span id="wCnt">0 / 200</span><span id="wLeft"></span></div>
       <button class="btn full" type="submit" id="wSend">익명으로 붙이기</button>
-      <p class="hint">동료에게는 보낸 사람이 보이지 않아요. 보낸 사람은 파트장님과 운영 담당만 확인할 수 있어요.</p>
+      <p class="hint">동료에게는 보낸 사람이 보이지 않아요. 보낸 사람은 파트장 권한을 가진 관리자만 확인할 수 있어요.</p>
       <div class="msg" id="wMsg" role="status"></div>
     </form>
   </section>
@@ -1793,7 +1793,7 @@ DRAW.share = () => {
 };
 DRAW.write = () => {
   $('#wTopic').innerHTML = topicHTML(1);
-  $('#wSender').innerHTML = preview ? `${lock}<span>미리보기에서는 보내지 않아요.</span>` : user ? `${lock}<span>보내는 사람: <b>${esc(user.name)}</b> <span class="hint" style="margin:0">(파트장님·운영 담당만 볼 수 있어요)</span></span><button type="button" class="linkbtn" data-me="1">바꾸기</button>` : '';
+  $('#wSender').innerHTML = preview ? `${lock}<span>미리보기에서는 보내지 않아요.</span>` : user ? `${lock}<span>보내는 사람: <b>${esc(user.name)}</b> <span class="hint" style="margin:0">(파트장 권한 관리자만 볼 수 있어요)</span></span><button type="button" class="linkbtn" data-me="1">바꾸기</button>` : '';
   $('#wOne').setAttribute('aria-pressed', !wWard); $('#wWard').setAttribute('aria-pressed', wWard); $('#wToBox').classList.toggle('hidden', wWard);
   $('#wNames').innerHTML = [...new Set(S.posts.filter(p => p.to).map(p => p.to))].sort((a, b) => a.localeCompare(b, 'ko')).map(n => `<option value="${esc(n)}">`).join('');
   $('#wKinds').innerHTML = KINDS.map((t, i) => `<button type="button" class="chip" data-wk="${i}" aria-pressed="${i === wK}">${t}</button>`).join('');
