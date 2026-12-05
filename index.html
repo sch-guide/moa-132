@@ -86,22 +86,19 @@ input[type=file]{font-size:14px;width:100%}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 /* 포스트잇 */
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.note{position:relative;background:var(--paper2,#fff);border:1px solid rgba(110,92,62,.18);border-radius:3px 3px 14px 3px;padding:22px 16px 14px;min-height:272px;box-shadow:0 10px 22px -16px rgba(26,34,35,.36),0 2px 5px rgba(26,34,35,.08);transform:rotate(var(--r,0deg));transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
-.note::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:44px;background:linear-gradient(135deg,rgba(255,255,255,0) 0 49%,rgba(255,255,255,.55) 50%,rgba(0,0,0,.04) 100%);clip-path:polygon(100% 0,0 100%,100% 100%)}
-.note:hover{transform:rotate(0) translateY(-2px);box-shadow:0 14px 28px -18px rgba(26,34,35,.4),0 4px 10px rgba(26,34,35,.1)}
+.note{position:relative;background:var(--note);border-radius:4px 4px 14px 4px;padding:22px 16px 12px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));transition:transform .2s}
+.note:nth-child(3n+2){background:var(--note2)}.note:nth-child(3n){background:var(--note3)}
+.note:hover{transform:rotate(0) translateY(-2px)}
 .note::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--pin);box-shadow:0 2px 3px rgba(0,0,0,.35)}
-.note.k0{background:#f6edc9}
-.note.k1{background:#f4e3d9}
-.note.k2{background:#dfece4}
-.note.k3{background:#e6e3f2}
-.note.won{outline:2px solid #c46c22;outline-offset:-2px;padding-top:44px}
-.ribbon{position:absolute;top:12px;left:-6px;background:#c8671e;color:#fff;font-weight:800;font-size:14px;padding:4px 14px 4px 12px;border-radius:0 8px 8px 0;box-shadow:0 2px 4px rgba(0,0,0,.22);display:flex;align-items:center;gap:5px}
-.ribbon::after{content:"";position:absolute;left:0;bottom:-6px;border-top:6px solid #8f4716;border-left:6px solid transparent}
+.note.ward{background:var(--tealL)}
+.note.won{background:var(--note3);outline:3px solid var(--rib);outline-offset:-3px;padding-top:44px}
+.ribbon{position:absolute;top:12px;left:-6px;background:var(--rib);color:#fff;font-weight:800;font-size:14px;padding:4px 14px 4px 12px;border-radius:0 6px 6px 0;box-shadow:0 2px 4px rgba(0,0,0,.25);display:flex;align-items:center;gap:5px}
+.ribbon::after{content:"";position:absolute;left:0;bottom:-6px;border-top:6px solid #7c2d12;border-left:6px solid transparent}
 .ribbon svg{width:15px;height:15px}
-.to{font-weight:800;font-size:15px;color:#203235}
-.txt{font-family:Gaegu,"Noto Sans KR",cursive;font-size:20px;line-height:1.35;margin:10px 0 14px;overflow-wrap:anywhere;color:#1d2e31}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#65717d;gap:6px;flex-wrap:wrap}
-.tag{font-size:12px;background:rgba(255,255,255,.72);border-radius:999px;padding:2px 9px;color:#314245;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.to{font-weight:800;font-size:15px}
+.txt{font-family:Gaegu,"Noto Sans KR",cursive;font-size:20px;line-height:1.35;margin:8px 0 10px;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;background:rgba(255,255,255,.65);border-radius:999px;padding:2px 9px;color:var(--ink)}
 .tag.ms{background:var(--teal);color:#fff}
 .acts{display:flex;gap:4px}
 .ic{border:0;background:transparent;padding:6px 8px;border-radius:8px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:4px;min-height:34px}
@@ -626,6 +623,11 @@ details.card>summary,.sum{font-weight:700}
 #v-award .card{border:1px solid #d1d6db}#aForm .bigstep{font-size:19px;margin-top:23px}#aForm input[type=text],#aForm textarea,#aForm select{border:1px solid #aebbb5;background:#fff;color:#191f28}#aForm .hint{color:#485a51}#aForm .chip{border:1px solid #aebbb5;min-height:48px;font-size:16px;padding:8px 14px}#aForm .chip[aria-pressed=true]{background:#11734f;color:#fff;border-color:#11734f}.optional{font-size:14px;color:#52645a;font-weight:500}.award-special{background:#e8f4ee;padding:12px;border-radius:10px}.award-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:20px}.award-actions .btn{min-height:54px}.award-news{background:#fbf7eb!important;border:1px solid #e3d3ac!important;border-radius:12px!important;padding:18px!important;margin:8px 0}.award-news .kind{color:#8b6929}.award-news .btn{margin-top:10px}.award-news p{color:#52645a}.moa-slogan{color:#315e4c;font-size:14px}
 @media(max-width:600px){.per{gap:6px}.seg2 button{font-size:13px;padding:6px 9px}.hof{padding:18px 12px}.acards{grid-template-columns:1fr}.award-actions{grid-template-columns:1fr 1fr}.moa-slogan{font-size:12px}}
 
+
+/* 연간 명예의 기록 */
+.annual-winner{background:#fff5d8;border:1px solid #e5c983;border-radius:16px;padding:24px;color:#30291d;display:grid;gap:8px}.annual-winner .aic{color:#986b1c;background:#fffdf6}.annual-winner .an{color:#986b1c}.annual-winner .aw{font-size:24px;font-weight:800}.annual-winner p{margin:4px 0}.annual-winner .ap{font-size:14px;color:#746247}.annual-wait{padding:22px;border:1px solid #e5d6b0;border-radius:12px;background:#fffdf6;color:#62563d}.annual-wait p{margin:4px 0}.annual-half{margin-top:28px}.annual-half h4{text-align:center;font-size:18px;color:#f3dc9a;margin:0 0 14px}
+
+button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}button.annual-winner:hover{border-color:#aa812d}.annual-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.annual-months button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;min-height:60px;font:inherit;color:var(--ink)}.annual-months button span,.annual-months button b{display:block}.annual-months button[aria-pressed=true]{border-color:var(--brand);background:var(--tealL)}#annualNotes{margin-top:14px}.modal .annual-winner{padding-right:42px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -637,6 +639,80 @@ details.card>summary,.sum{font-weight:700}
 #v-award .card{border:1px solid #d1d6db}#aForm .bigstep{font-size:19px;margin-top:23px}#aForm input[type=text],#aForm textarea,#aForm select{border:1px solid #aebbb5;background:#fff;color:#191f28}#aForm .hint{color:#485a51}#aForm .chip{border:1px solid #aebbb5;min-height:48px;font-size:16px;padding:8px 14px}#aForm .chip[aria-pressed=true]{background:#11734f;color:#fff;border-color:#11734f}.optional{font-size:14px;color:#52645a;font-weight:500}.award-special{background:#e8f4ee;padding:12px;border-radius:10px}.award-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:20px}.award-actions .btn{min-height:54px}.award-news{background:#fbf7eb!important;border:1px solid #e3d3ac!important;border-radius:12px!important;padding:18px!important;margin:8px 0}.award-news .kind{color:#8b6929}.award-news .btn{margin-top:10px}.award-news p{color:#52645a}.moa-slogan{color:#315e4c;font-size:14px}
 @media(max-width:600px){.per{gap:6px}.seg2 button{font-size:13px;padding:6px 9px}.hof{padding:18px 12px}.acards{grid-template-columns:1fr}.award-actions{grid-template-columns:1fr 1fr}.moa-slogan{font-size:12px}}
 
+</style><style>.simpleline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e5e7e5}.quickmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}.moment-card{margin:14px 0;padding:18px;background:#fff;border:1px solid #e2e7e3;border-radius:14px}.moment-photo{display:block;width:100%;max-height:440px;object-fit:contain;background:#f4f5f3;border-radius:10px;margin:8px 0}.moment-actions{display:flex;gap:8px;flex-wrap:wrap}.moment-card p{white-space:pre-wrap;overflow-wrap:anywhere}.moment-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.moment-controls select{width:auto;max-width:100%}#yearStories{margin-top:28px}.moment-status{padding:14px;background:#f3f6f4;border-radius:10px}</style><style>.story-wait,.story-intro{text-align:center;padding:36px 18px;background:#fffcf5;border:1px solid #e1d4b7;border-radius:16px;color:#62553d}.story-wait span,.story-intro span{letter-spacing:.18em;color:#977335;font-size:12px;font-weight:700}.story-wait h3,.story-intro h3{font-family:Georgia,serif;font-size:clamp(23px,4vw,34px);color:#29483d;margin:15px 0}.story-wait p,.story-intro p{line-height:1.9;margin:12px auto;max-width:38em}.story-wait strong{display:inline-block;margin-top:15px;color:#927031}.story-intro{margin-bottom:20px}.moment-card{position:relative}.moment-menu{float:right;position:relative}.moment-menu summary,.moment-react summary{cursor:pointer;list-style:none;border:1px solid #e0e5e1;border-radius:24px;padding:9px 15px;background:#f6f8f6;font-weight:600}.moment-menu summary::-webkit-details-marker,.moment-react summary::-webkit-details-marker{display:none}.moment-menu div{position:absolute;right:0;top:100%;z-index:5;background:white;border:1px solid #ddd;padding:6px;border-radius:10px;min-width:120px}.moment-menu button{width:100%}.moment-react .moment-actions{padding-top:8px}</style><style id="moa-home-compact">
+/* 홈 화면만 조정: 주요 콘텐츠를 첫 화면에 배치 */
+#v-home .hello h1{font-size:clamp(21px,2.4vw,26px);margin:3px 0 14px;line-height:1.35}
+#v-home .hello h1 br{display:none}
+#v-home .hello h1 br::after{content:" "}
+#v-home .home-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:18px;align-items:stretch}
+#v-home #hTopic{min-width:0;display:flex}
+#v-home #hTopic:empty{display:none}
+#v-home .home-feature:has(#hTopic:empty){grid-template-columns:minmax(0,1fr)}
+#v-home #hTopic .topic{width:100%;margin:0;padding:16px 18px;border-radius:15px;align-items:center}
+#v-home #hTopic .topic .btn{margin-top:10px!important;min-height:42px;padding:0 15px}
+#v-home .home-tree{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#fff;min-width:0}
+#v-home .home-tree .hsh{min-height:26px;margin-bottom:8px;flex-wrap:wrap;gap:2px 8px}
+#v-home .home-tree .hsh h2{font-size:18px}
+#v-home .home-tree .hmeta{font-size:12px}
+#v-home .home-tree .treew-in{grid-template-columns:minmax(100px,145px) minmax(0,1fr);gap:12px;align-items:center}
+#v-home .home-tree .gtree{width:100%;padding:4%;border-radius:12px}
+#v-home .home-tree .tstage{margin-bottom:3px;font-size:12px}
+#v-home .home-tree .tbig{margin:0 0 5px;font-size:14px}
+#v-home .home-tree .tbig b{font-size:27px}
+#v-home .home-tree .tnote{margin:6px 0 0;font-size:13px;line-height:1.35}
+#v-home .home-tree .more{margin-top:2px;min-height:24px;font-size:13px}
+#v-home .hsec.notes{padding:13px 0 12px}
+#v-home .notes .hsh{min-height:36px;margin-bottom:2px}
+#v-home .notes .hs{padding:7px 4px 13px;gap:12px;align-items:stretch}
+#v-home .notes .note{flex-basis:clamp(180px,24%,250px);padding:15px 13px 6px}
+#v-home .notes .note.won{padding-top:37px}
+#v-home .notes .ribbon{top:7px;font-size:12px;padding:3px 9px;max-width:100%;overflow-wrap:anywhere}
+#v-home .notes .note .to{font-size:19px}
+#v-home .notes .note .txt{font-size:21px;line-height:1.25;margin:5px 0 6px}
+#v-home .notes .note .ic{min-height:40px}
+#v-home .hgrid{column-gap:28px}
+#v-home .hgrid .hsec{padding:14px 0}
+#v-home .hgrid .hsh{min-height:35px;margin-bottom:3px}
+@media(min-width:761px){main:has(>#v-home:not(.hidden)){padding-top:16px}}
+@media(max-width:760px){
+ #v-home .home-feature{grid-template-columns:1fr;gap:10px}
+ #v-home .hello h1{font-size:21px;margin-bottom:10px}
+ #v-home #hTopic .topic{padding:12px 14px}
+ #v-home #hTopic .topic>div{display:block;width:100%}
+ #v-home #hTopic .topic h3{font-size:16px}
+ #v-home #hTopic .topic p{font-size:13px}
+ #v-home #hTopic .topic .btn{min-height:40px;font-size:14px;margin-top:7px!important}
+ #v-home .home-tree{padding:10px 12px}
+ #v-home .home-tree .treew-in{grid-template-columns: minmax(95px,120px) minmax(0,1fr);gap:10px}
+ #v-home .notes .note{flex-basis:205px}
+ main:has(>#v-home:not(.hidden)){padding-top:12px}
+}
+@media(max-width:360px){#v-home .home-tree .treew-in{grid-template-columns:88px minmax(0,1fr)}#v-home .home-tree .hmeta{font-size:11px}}
+</style><style>
+.admin-check-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.admin-check-grid .tcard{padding:20px;min-height:180px}.admin-check-grid .tcard.ok{background:light-dark(#f2f8f4,#172a22)}.admin-check-grid .tcard.warn{background:light-dark(#fff5f4,#321f20);border-color:light-dark(#e7a6a1,#a95d59)}.admin-check-grid .tcard.warn b{color:light-dark(#962f2c,#ffc1bc)}.admin-check-grid .btn{width:100%;min-height:50px}.admin-check-grid .tcard .sp{min-height:8px}@media(max-width:950px){.admin-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.admin-check-grid{grid-template-columns:1fr}.admin-check-grid .tcard{min-height:0;padding:16px}}
+</style><style id="moa-refined-palette">
+/* Muted stationery and restrained editorial awards */
+:root{--rib:#536B58;--pen:#303B3A}
+.note.k0{background-color:#F3EEDC}.note.k1{background-color:#F0E6DF}.note.k2{background-color:#E5EDE5}.note.k3{background-color:#E4EBEF}.note.ward{background-color:#EAE8EC}
+.note{background-image:none;border:1px solid rgba(65,65,52,.09);box-shadow:0 4px 12px rgba(42,49,43,.07);border-radius:4px;transform:none}
+.note:hover{transform:none}.note::after{opacity:.45}.note.won{outline:1px solid #8E7950;outline-offset:-1px}.ribbon{background:#75623F;box-shadow:none;color:#fff}.ribbon::after{border-top-color:#51432D}.note .ic.on{color:#A04E55}
+.hof{--cream:#F7F6F2;--ivory:#FFFDF9;--gold:#816B43;--goldL:#DDD5C5;background:var(--cream)}
+.acard{background:var(--c);border:1px solid rgba(65,65,52,.14);box-shadow:0 4px 14px rgba(42,49,43,.05);border-radius:15px}.acard::before{display:none}.acard:hover{box-shadow:0 8px 20px rgba(42,49,43,.09)}.aic{box-shadow:none;background:rgba(255,255,255,.65)}.an{font-weight:700}.mawards{background:#244A40}.seg2 button[aria-pressed=true]{background:#315849}
+.story-wait{background:#FCFAF5;border-color:#DDD5C5;color:#3D4B40}
+</style><style id="moa-paper-design">
+/* Keep the original sticky-note layout; color follows the heart category only. */
+.note.k0{background-color:#FFF0B8}.note.k1{background-color:#FFE1D4}.note.k2{background-color:#DCF0DF}.note.k3{background-color:#E5DFF5}
+.note{border:1px solid rgba(42,48,48,.07);border-radius:9px 9px 16px 9px;background-image:linear-gradient(155deg,rgba(255,255,255,.28),transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");box-shadow:0 3px 5px rgba(40,35,28,.06),0 12px 18px -12px rgba(40,35,28,.28);transform:rotate(var(--r,0deg))}
+.note:hover{transform:rotate(0) translateY(-2px)}
+.note::after{width:29px;height:29px;opacity:1;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(135deg,transparent 48%,rgba(255,255,255,.8) 51%,rgba(255,255,255,.38) 69%,rgba(80,65,50,.12) 100%);border-radius:0 0 13px 0}
+.note.won{outline:none;border-color:rgba(167,108,60,.20)}
+.ribbon{background:linear-gradient(100deg,#E39860,#CA7850);box-shadow:0 2px 5px rgba(126,75,36,.16);border-radius:0 999px 999px 0;color:white}.ribbon::after{border-top-color:#A45D37}
+.note .tag{border-radius:8px;background:rgba(255,255,255,.56)}
+.note .ic.on{color:#B54C43}
+/* Award cards: neutral stationery, with restrained color on icon only. */
+.hof .acard{background:#FFFDF8;border:1px solid #E7DFD0;border-radius:14px;box-shadow:0 4px 16px rgba(62,49,29,.05)}
+.hof .acard .aic{background:var(--c);color:var(--ac)}
+.hof .acard .an{color:#80663E}.hof .acard .aw{color:#243A33}
 </style></head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
@@ -654,14 +730,16 @@ details.card>summary,.sum{font-weight:700}
   <!-- 홈 -->
   <section id="v-home" class="hidden">
     <div class="hello"><p id="hDate"></p><h1 id="hHello"></h1></div>
-    <div id="hTopic"></div>
+    <div class="home-feature">
+      <div id="hTopic"></div>
+      <section class="hsec home-tree"><div class="hsh"><h2>우리의 감사나무</h2><span class="hmeta" id="hTreeP"></span></div>
+        <button type="button" class="treew" data-tree="1" aria-label="우리의 감사나무 자세히 보기"><div class="treew-in"><div id="hTree"></div><div id="hTreeInfo"></div></div></button></section>
+    </div>
     <section class="hsec notes"><div class="hsh"><h2>최근 마음</h2><button class="hmore" data-t="share">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="hs" id="hNotes"></div></section>
     <div class="hgrid">
-      <section class="hsec"><div class="hsh"><h2>우리의 감사나무</h2><span class="hmeta" id="hTreeP"></span></div>
-        <button type="button" class="treew" data-tree="1" aria-label="우리의 감사나무 자세히 보기"><div class="treew-in"><div id="hTree"></div><div id="hTreeInfo"></div></div></button></section>
       <section class="hsec"><div class="hsh"><h2>실무 자료</h2></div><div class="lst" id="hLib"></div></section>
+      <section class="hsec"><div class="hsh"><h2>병동 소식</h2><button class="hmore" data-t="news">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="lst" id="hNews"></div></section>
     </div>
-    <section class="hsec"><div class="hsh"><h2>병동 소식</h2><button class="hmore" data-t="news">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="lst" id="hNews"></div></section>
   </section>
 
   <!-- 마음 나누기 -->
@@ -697,7 +775,7 @@ details.card>summary,.sum{font-weight:700}
 
   <!-- 간호사전 -->
   <section id="v-dict" class="hidden">
-    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="false">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="true">간호사전</button></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="dict" aria-selected="true">간호사전</button><button type="button" role="tab" data-t="drug" aria-selected="false">오늘의 약물</button></div>
     <div class="filter"><h2 class="sub2">132병동 간호사전</h2><a class="btn ghost" id="dictOpen" href="https://sch-guide.github.io/132-/" target="_blank" rel="noopener">새 창에서 열기</a></div>
     <div class="frame" id="dictFrame">
       <div class="bar"><b>132병동 간호사전</b><span class="hint" style="margin:0">운영 중인 간호사전이 그대로 열려요</span></div>
@@ -708,7 +786,7 @@ details.card>summary,.sum{font-weight:700}
 
   <!-- 오늘의 약물 -->
   <section id="v-drug" class="hidden">
-    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="true">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="false">간호사전</button></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="dict" aria-selected="false">간호사전</button><button type="button" role="tab" data-t="drug" aria-selected="true">오늘의 약물</button></div>
     <div class="list" id="dList"></div>
     <p class="hint">누르면 구글 드라이브 자료가 열려요. 병동에 붙은 QR로 들어가는 것과 같은 자료예요.</p>
   </section>
@@ -719,16 +797,18 @@ details.card>summary,.sum{font-weight:700}
       <div class="hofh">
         <div class="eb" id="fEb">MOA · HALL OF FAME</div>
         <h2>우리 병동을 빛낸 선생님들</h2>
-        <p>서로에게 힘이 되어 준 따뜻한 순간을 기억합니다.</p>
+        <p>서로에게 힘이 되어 준 마음과 함께한 시간을 기억합니다.</p>
       </div>
-      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">이달의 주인공</button><button type="button" data-fv="half">MOA AWARDS</button><button type="button" data-fv="year">명예의 기록</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
+      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">이달의 주인공</button><button type="button" data-fv="half">MOA AWARDS</button><button type="button" data-fv="year">모아 스토리</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
       <div class="sh"><h3 id="fHead">이달의 주인공</h3><span id="fSub"></span></div>
       <div id="fCards"></div>
-      <div class="mawards" id="fAwards"></div>
-      <div id="fTrees"></div>
+      <div class="mawards" id="fAwards"></div><div id="yearStories" class="hidden"></div>
+
     </div>
   </section>
 
+  <section id="v-moments" class="hidden"><div class="filter"><h2 class="mhead">함께한 순간</h2><button class="btn" type="button" data-moment-new="1">+ 순간 남기기</button></div><p class="hint">우리의 평범하고 특별한 하루 · 실명으로 공유해요.</p><div id="moments"></div></section>
+  <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간은 다음 해 1월 1일 모아 스토리에 자동 공개돼요. 신고된 게시물을 관리할 수 있어요.</p><div id="momentsAdmin"></div></section>
   <!-- 알림 -->
   <section id="v-news" class="hidden">
     <h2 class="mhead">병동 소식</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
@@ -751,8 +831,8 @@ details.card>summary,.sum{font-weight:700}
   <!-- 관리자: 할 일 -->
   <section id="v-todo" class="hidden">
     <p class="big" style="margin:4px 0 6px">오늘 확인할 일이에요</p>
-    <p class="hint" style="margin:0 0 20px">빨간 칸부터 확인해 주세요. 버튼을 누르면 바로 그 화면으로 가요.</p>
-    <div class="todo" id="tdList"></div>
+    <p class="hint" style="margin:0 0 20px">빨간 카드에는 확인이 필요한 일이 있어요. 버튼을 누르면 바로 관리할 수 있어요.</p>
+    <div id="tdList"></div>
   </section>
 
   <!-- 관리자: 마음 확인 -->
@@ -761,7 +841,6 @@ details.card>summary,.sum{font-weight:700}
     <div class="seg3" id="aFs"></div>
     <p class="hint" style="margin:0 0 16px">이상한 글은 '숨기기'를 누르면 직원 화면에서 사라져요. 지워지지는 않아서 '다시 보이기'로 되돌릴 수 있어요.</p>
     <div class="alist2" id="aBody"></div>
-    <details class="card" style="margin-top:24px"><summary class="sum">쓴 사람 확인 기록</summary><ul class="log" id="aLog" style="margin-top:10px"></ul></details>
   </section>
 
   <!-- 관리자: 상 주기 -->
@@ -769,11 +848,15 @@ details.card>summary,.sum{font-weight:700}
     <div class="two">
       <form class="card" id="aForm" novalidate>
         <h2 id="aFormT">시상하기</h2>
-<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">평소에는 선택하지 않아도 됩니다.</p>
+<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">상반기(6월)·하반기(12월) 수상자를 선정할 때 사용합니다.</p>
         <div class="bigstep"><span class="step">1</span>누구에게 상을 줄까요?</div>
         <p class="hint" style="margin:0 0 8px">마음을 선택하면 받는 분 이름이 자동 입력됩니다. 이름을 직접 입력해도 됩니다.</p>
         <select id="aPer" aria-label="기간 고르기" style="margin-bottom:8px"></select>
-        <div class="plist" id="aPosts"></div>
+        <div id="aCandidatePanel" style="margin:8px 0 14px">
+          <label for="aCriterion">선정 기준</label><select id="aCriterion"><option value="like">공감을 많이 받은 사람</option><option value="praise">칭찬을 많이 받은 사람</option><option value="content">마음 내용 직접 살펴보기</option></select>
+          <p class="hint" id="aCandidateHint" style="margin:8px 0"></p><div id="aCandidates" style="display:grid;gap:8px;max-height:320px;overflow:auto"></div>
+          <label for="aCandidateFilter">받은 마음 살펴보기</label><select id="aCandidateFilter"><option value="">전체 선생님</option></select>
+        </div><div class="plist" id="aPosts"></div>
         <label for="aWho">받는 분</label>
         <input type="text" id="aWho" list="wNames2" maxlength="10" placeholder="선생님 성함" autocomplete="off"><datalist id="wNames2"></datalist>
         <div class="bigstep"><span class="step">2</span>상 이름을 골라 주세요</div>
@@ -787,11 +870,6 @@ details.card>summary,.sum{font-weight:700}
         
         
         <details class="more2"><summary class="sum">추가 설정 (필요할 때만)</summary>
-          
-          <label class="chk"><input type="checkbox" id="aShowName" checked>받는 분 이름 공개</label>
-          <label class="chk"><input type="checkbox" id="aNotice" checked>발표할 때 알림에도 올리기</label>
-          <label for="aDetail">추가로 전하고 싶은 말 (선택 사항)</label>
-          <textarea id="aDetail" style="min-height:90px"></textarea>
           <label for="aGift">선물</label>
           <input type="text" id="aGift" placeholder="예: 커피 쿠폰">
           <label class="chk"><input type="checkbox" id="aGiftShow">선물을 직원에게 공개</label>
@@ -868,13 +946,11 @@ details.card>summary,.sum{font-weight:700}
         <div class="set"><div><b>병동 전체 응원도 잎으로 세기</b><p>개인 칭찬 순위에는 어떤 경우에도 들어가지 않아요.</p></div><button class="sw" type="button" id="tWard" role="switch" aria-checked="true" aria-label="병동 전체 응원 포함"></button></div>
         <div class="set"><div><b>다 채우면 함께 받는 보상</b><p>켜면 직원 화면 감사나무에 보상이 함께 보여요.</p></div><button class="sw" type="button" id="tRew" role="switch" aria-checked="false" aria-label="공동 보상 보이기"></button></div>
         <input type="text" id="tRewTxt" maxlength="40" placeholder="예: 병동 간식 파티">
-        <p class="hint">1월 소나무부터 12월 전나무까지 달마다 다른 나무가 자라요. 달이 끝나면 그 나무는 명예의 전당 '감사나무 기록'에 저절로 보관돼요.</p>
+
         <div class="msg" id="tMsg" role="status"></div>
         <details class="more2"><summary class="sum">운영 규칙 (처음 한 번만 정하면 돼요)</summary>
-          <div class="set"><div><b>관리자가 보고 나서 게시</b><p>켜면 모든 마음이 '기다리는 마음'으로 들어와요.</p></div><button class="sw" type="button" id="sAppr" role="switch" aria-checked="false" aria-label="관리자가 보고 나서 게시"></button></div>
           <div class="set"><div><b>하루에 쓸 수 있는 마음 수</b></div><select id="sLim" style="width:auto"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
           <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>걸러낼 단어</b><p>이 단어가 들어간 마음은 바로 붙지 않고 기다려요. 쉼표로 구분해요.</p></div><input type="text" id="sBan"></div>
-          <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>상 이름 예시</b><p>시상하기에서 눌러 고를 수 있는 이름이에요. 쉼표로 구분해요.</p></div><input type="text" id="sAw"></div>
           <button class="btn full" type="button" id="sSave">운영 규칙 저장</button>
         </details>
       </div>
@@ -907,8 +983,8 @@ details.card>summary,.sum{font-weight:700}
    구글 시트 프로그램(Code.gs)과 체험용 화면이 똑같이 쓰는 부분이에요.
    직원에게 보내는 자료에는 쓴 사람(성함·사번)을 절대 넣지 않아요. */
 var MOA_TABLES = {
-  posts:   { sheet: '마음',      cols: ['id','d','ts','to','k','txt','like','rep','status','author','sabun','cid'],
-             head: ['번호','날짜','시각','받는 사람','종류(0칭찬 1감사 2응원 3격려)','내용','공감','신고','상태(ok 게시·hide 숨김·wait 대기)','쓴 사람','사번','기기'] },
+  posts:   { sheet: '마음',      cols: ['id','d','ts','to','k','txt','like','rep','status','author','sabun','cid','reportReasons'],
+             head: ['번호','날짜','시각','받는 사람','종류(0칭찬 1감사 2응원 3격려)','내용','공감','신고','상태(ok 게시·hide 숨김·wait 대기)','쓴 사람','사번','기기','신고 이유'] },
   awards:  { sheet: '상',        cols: ['id','type','period','name','icon','color','who','showName','reason','detail','posts','gift','giftShow','paid','pub'],
              head: ['번호','구분','기간','상 이름','아이콘','색','받는 분','이름 공개','한 줄 이유','자세한 이유','근거 마음','선물','선물 공개','선물 줌','발표'] },
   notices: { sheet: '알림',      cols: ['id','k','t','b','d','pin','files'],
@@ -918,7 +994,7 @@ var MOA_TABLES = {
   logs:    { sheet: '확인기록',   cols: ['ts','text'], head: ['시각','내용'] },
   settings:{ sheet: '설정',      cols: ['key','value'], head: ['항목','값'] }
 };
-var MOA_JSON = { awards: { posts: 1 }, notices: { files: 1 }, settings: { value: 1 } };
+var MOA_JSON = { posts: { reportReasons: 1 }, awards: { posts: 1 }, notices: { files: 1 }, settings: { value: 1 } };
 var MOA_NUM  = { posts: { id: 1, k: 1, like: 1, rep: 1 }, awards: { id: 1 }, notices: { id: 1, k: 1 }, topics: { id: 1 } };
 var MOA_BOOL = { awards: { showName: 1, giftShow: 1, paid: 1, pub: 1 }, notices: { pin: 1 } };
 var MOA_DEFAULTS = {
@@ -965,14 +1041,16 @@ function moaPublicAward(w) {
   return o;
 }
 var MOA_KIND = ['칭찬', '감사', '응원', '격려'];
+function moaAwardDate(w) {
+  if(w.type !== 'month') return '';
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(w.period)) moaErr('시상 월을 확인해 주세요.');
+  var y=+w.period.slice(0,4), m=+w.period.slice(5);
+  return w.period+'-'+String(new Date(Date.UTC(y,m,0)).getUTCDate()).padStart(2,'0');
+}
 function moaPerTxt(w) {
   return w.type === 'half' ? w.period.slice(0, 4) + '년 ' + (w.period.slice(-1) === '1' ? '상' : '하') + '반기' : w.period.slice(0, 4) + '년 ' + (+w.period.slice(5)) + '월';
 }
-function moaAnnounce(db, w, today) {
-  db.insert('notices', { id: db.nextId('notices'), k: 3, t: moaPerTxt(w) + ' ' + w.name + ' 발표',
-    b: (w.showName && w.who ? w.who + ' 선생님' : '우리 병동 선생님') + ', 축하드려요!' + (w.reason ? '\n' + w.reason : '') + '\n\n명예의 전당에서 자세히 볼 수 있어요.',
-    d: today, pin: false, files: [] });
-}
+function moaAnnounce(db, w, today) { /* Awards are published only in MOA · HALL OF FAME. */ }
 
 function moaHandle(req, ctx) {
   var db = ctx.db, a = req.action, today = ctx.today, st = moaSettings(db);
@@ -983,7 +1061,7 @@ function moaHandle(req, ctx) {
       today: today,
       posts: db.all('posts').filter(function (p) { return p.status === 'ok'; }).map(moaPublicPost),
       awards: db.all('awards').filter(function (w) { return w.pub; }).map(moaPublicAward),
-      notices: db.all('notices'), drugs: db.all('drugs'), topics: db.all('topics'),
+      notices: db.all('notices').filter(function(n){return +n.k !== 3;}), drugs: db.all('drugs'), topics: db.all('topics'),
       settings: { lim: st.lim, goalH: st.goalH, ward: st.ward, rewOn: st.rewOn, reward: st.reward, appr: st.appr, noticeKinds: st.noticeKinds },
       trees: moaTrees(db, st, today)
     };
@@ -1006,7 +1084,7 @@ function moaHandle(req, ctx) {
     var p0 = db.get('posts', 'id', +req.id);
     if (!p0 || p0.status !== 'ok') moaErr('글을 찾을 수 없어요.');
     if (a === 'like') db.update('posts', 'id', p0.id, { like: Math.max(0, p0.like + (req.on ? 1 : -1)) });
-    else db.update('posts', 'id', p0.id, { rep: p0.rep + 1 });
+    else { var reason = moaText(req.reason, 300); var reasons = Array.isArray(p0.reportReasons) ? p0.reportReasons : []; reasons.push({ reason: reason, date: today }); db.update('posts', 'id', p0.id, { rep: p0.rep + 1, reportReasons: reasons, status: 'wait' }); return { ok: 1, reasonSaved: true, held: true }; }
     return { ok: 1 };
   }
 
@@ -1032,8 +1110,8 @@ function moaHandle(req, ctx) {
   if (a === 'admin') {
     return {
       role: role, today: today,
-      posts: db.all('posts').map(function (p) { return { id: p.id, d: p.d, to: p.to, k: p.k, txt: p.txt, like: p.like, rep: p.rep, status: p.status }; }),
-      awards: db.all('awards'), notices: db.all('notices'), drugs: db.all('drugs'), topics: db.all('topics'),
+      posts: db.all('posts').map(function (p) { return { id: p.id, d: p.d, to: p.to, k: p.k, txt: p.txt, like: p.like, rep: p.rep, status: p.status, reportReasons: Array.isArray(p.reportReasons) ? p.reportReasons : [] }; }),
+      awards: db.all('awards'), notices: db.all('notices').filter(function(n){return +n.k !== 3;}), drugs: db.all('drugs'), topics: db.all('topics'),
       settings: st, logs: db.all('logs').slice(-100).reverse(), trees: moaTrees(db, st, today)
     };
   }
@@ -1044,10 +1122,10 @@ function moaHandle(req, ctx) {
   }
   if (a === 'post.status') {
     if (['ok', 'hide'].indexOf(req.status) < 0) moaErr('잘못된 요청이에요.');
-    db.update('posts', 'id', +req.id, req.status === 'ok' ? { status: 'ok' } : { status: 'hide' });
+    db.update('posts', 'id', +req.id, req.status === 'ok' ? { status: 'ok', rep: 0, reportReasons: [] } : { status: 'hide' });
     return { ok: 1 };
   }
-  if (a === 'post.clear') { db.update('posts', 'id', +req.id, { rep: 0 }); return { ok: 1 }; }
+  if (a === 'post.clear') { db.update('posts', 'id', +req.id, { rep: 0, reportReasons: [], status: 'ok' }); return { ok: 1 }; }
 
   if (a === 'award.save') {
     var w = req.award || {};
@@ -1061,16 +1139,18 @@ function moaHandle(req, ctx) {
     if (!rec.name) moaErr('상 이름을 골라 주세요.');
 
     var old = w.id ? db.get('awards', 'id', +w.id) : null, wid;
+    if ((req.publish || (old && old.pub)) && rec.type === 'month' && today < moaAwardDate(rec) && !(old && old.pub && old.type === rec.type && old.period === rec.period)) moaErr('이달의 주인공은 '+moaAwardDate(rec)+'부터 발표할 수 있어요.');
     if (old) { wid = old.id; rec.pub = old.pub || !!req.publish; db.update('awards', 'id', wid, rec); }
     else { wid = db.nextId('awards'); rec.id = wid; rec.paid = false; rec.pub = !!req.publish; db.insert('awards', rec); }
-    if (req.publish && !(old && old.pub) && req.notify) moaAnnounce(db, db.get('awards', 'id', wid), today);
+
     return { id: wid, pub: rec.pub };
   }
   if (a === 'award.pub') {
     var wp = db.get('awards', 'id', +req.id); if (!wp) moaErr('상을 찾을 수 없어요.');
+    if (req.on && !wp.pub && wp.type === 'month' && today < moaAwardDate(wp)) moaErr('이달의 주인공은 '+moaAwardDate(wp)+'부터 발표할 수 있어요.');
 
     db.update('awards', 'id', wp.id, { pub: !!req.on });
-    if (req.on && !wp.pub && req.notify) moaAnnounce(db, db.get('awards', 'id', wp.id), today);
+
     return { ok: 1 };
   }
   if (a === 'award.paid') { var wg = db.get('awards', 'id', +req.id); if (wg) db.update('awards', 'id', wg.id, { paid: !wg.paid }); return { ok: 1 }; }
@@ -1083,12 +1163,13 @@ function moaHandle(req, ctx) {
   if (a === 'notice.save') {
     var t = moaStr(req.t, 60), b = moaText(req.b, 2000), nk = +req.k;
     if (!t) moaErr('제목을 적어 주세요.');
+    if (nk === 3) moaErr('수상자 발표는 명예의 전당에서만 공개해요.');
     if (!Number.isInteger(nk) || nk < 0 || nk >= st.noticeKinds.length) moaErr('공지 종류를 확인해 주세요.');
     var files = (req.files || []).slice(0, 5).map(function (f) { return ctx.upload(f); });
     db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files });
     return { files: files.length };
   }
-  if (a === 'notice.kind') { var nn = db.get('notices', 'id', +req.id), kk = +req.k; if (!nn || !Number.isInteger(kk) || kk < 0 || kk >= st.noticeKinds.length) moaErr('공지 또는 종류를 확인해 주세요.'); db.update('notices', 'id', nn.id, { k: kk }); return { ok: 1 }; }
+  if (a === 'notice.kind') { var nn = db.get('notices', 'id', +req.id), kk = +req.k; if (!nn || kk === 3 || !Number.isInteger(kk) || kk < 0 || kk >= st.noticeKinds.length) moaErr('공지 또는 종류를 확인해 주세요.'); db.update('notices', 'id', nn.id, { k: kk }); return { ok: 1 }; }
   if (a === 'notice.pin') { var n0 = db.get('notices', 'id', +req.id); if (n0) db.update('notices', 'id', n0.id, { pin: !n0.pin }); return { ok: 1 }; }
   if (a === 'notice.del') { db.remove('notices', 'id', +req.id); return { ok: 1 }; }
 
@@ -1203,10 +1284,11 @@ const DICT_URL = 'https://sch-guide.github.io/132-/';
 const KINDS = ['칭찬', '감사', '응원', '격려'];
 const NKINDS = ['공지', '교육 일정', '이벤트', '수상자 발표'];
 function noticeKinds(adm=false){const v=(adm?A:S)?.settings?.noticeKinds;return Array.isArray(v)&&v.length>=4?v:NKINDS;}
+function visibleNoticeKinds(adm=false){return noticeKinds(adm).map((x,i)=>({x,i})).filter(v=>v.i!==3);}
 function noticeLabel(k,adm=false){return noticeKinds(adm)[k] || '기타';}
-function noticeFilters(monthId,kindId,rows,adm=false){const m=$('#'+monthId),k=$('#'+kindId),oldM=m.value,oldK=k.value;const ms=[...new Set([NOW(),...rows.map(n=>String(n.d).slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))])].sort().reverse();m.innerHTML='<option value="">전체 기간</option>'+ms.map(x=>`<option value="${x}">${ymTxt(x)}${x===NOW()?' (이번 달)':''}</option>`).join('');m.value=m.dataset.ready?(ms.includes(oldM)?oldM:''):NOW();m.dataset.ready='1';k.innerHTML='<option value="">전체 종류</option>'+noticeKinds(adm).map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');k.value=oldK;}
-function noticeMatch(n,m,k,q=''){return (!m||String(n.d).slice(0,7)===m)&&(!k||+n.k===+k)&&(!q||[n.t,n.b,...(n.files||[]).map(f=>f.name)].join(' ').toLowerCase().includes(q.toLowerCase()));}
-function drawKindEditor(values){$('#nKindEditor').innerHTML=values.map((x,i)=>`<div class="kind-edit-row"><span>${i+1}</span><input type="text" maxlength="24" aria-label="공지 종류 ${i+1}" value="${esc(x)}"></div>`).join('');}
+function noticeFilters(monthId,kindId,rows,adm=false){const m=$('#'+monthId),k=$('#'+kindId),oldM=m.value,oldK=k.value;const ms=[...new Set([NOW(),...rows.filter(n=>+n.k!==3).map(n=>String(n.d).slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))])].sort().reverse();m.innerHTML='<option value="">전체 기간</option>'+ms.map(x=>`<option value="${x}">${ymTxt(x)}${x===NOW()?' (이번 달)':''}</option>`).join('');m.value=m.dataset.ready?(ms.includes(oldM)?oldM:''):NOW();m.dataset.ready='1';k.innerHTML='<option value="">전체 종류</option>'+visibleNoticeKinds(adm).map(({x,i})=>`<option value="${i}">${esc(x)}</option>`).join('');k.value=oldK==='3'?'':oldK;}
+function noticeMatch(n,m,k,q=''){return +n.k!==3&&(!m||String(n.d).slice(0,7)===m)&&(!k||+n.k===+k)&&(!q||[n.t,n.b,...(n.files||[]).map(f=>f.name)].join(' ').toLowerCase().includes(q.toLowerCase()));}
+function drawKindEditor(values){$('#nKindEditor').innerHTML=values.map((x,i)=>`<div class="kind-edit-row" ${i===3?'hidden style="display:none"':''}><span>${i<3?i+1:i}</span><input type="text" maxlength="24" aria-label="공지 종류 ${i+1}" value="${esc(x)}"></div>`).join('');}
 function readKindEditor(){return [...$('#nKindEditor').querySelectorAll('input')].map(x=>x.value.trim());}
 
 const $ = s => document.querySelector(s);
@@ -1234,13 +1316,13 @@ const clip = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const penIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4z"/></svg>';
 const TIC = { home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', share: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>', drug: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>', fame: '<path d="m15.5 12.9 1.5 8.5a.5.5 0 0 1-.8.5l-3.6-2.7a1 1 0 0 0-1.2 0l-3.6 2.7a.5.5 0 0 1-.8-.5l1.5-8.5"/><circle cx="12" cy="8" r="6"/>', news: '<path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/>', todo: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', posts: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>', award: '<path d="m15.5 12.9 1.5 8.5a.5.5 0 0 1-.8.5l-3.6-2.7a1 1 0 0 0-1.2 0l-3.6 2.7a.5.5 0 0 1-.8-.5l1.5-8.5"/><circle cx="12" cy="8" r="6"/>', anews: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>', set: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>' };
-const tabIc = k => `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIC[k] || ''}</svg>`;
+const tabIc = k => `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIC[k] || (['moments','momentsAdmin'].includes(k)?'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12" r="3"/>':'')}</svg>`;
 const chevR = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>';
 const userIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
 
 const ICONS={crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="m7 10 7 7"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5M18 15c2 .5 3 2 3 4"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',heart:'<path d="M12 20s-7-4.4-8.8-8.6C1.9 8.2 4 5 7.2 5c1.9 0 3.4 1 4.8 2.8C13.4 6 14.9 5 16.8 5 20 5 22.1 8.2 20.8 11.4 19 15.6 12 20 12 20z"/>',sparkle:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5M12 11v6M10 14h4"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.star}</svg>`;
-const COLORS={peach:['#ffe4d6','#3a2620','#c2410c','#fdba8c'],mint:['#d9f2e8','#18332d','#0f766e','#7dd3c0'],lemon:['#fff3bf','#36301a','#a16207','#fcd34d'],lavender:['#ebe4ff','#2a2640','#6d28d9','#c4b5fd'],sky:['#dbeeff','#1c2c3e','#1d4ed8','#93c5fd'],pink:['#ffe0ec','#3a2230','#be185d','#f9a8d4'],sage:['#e4eed6','#263020','#4d7c0f','#bef264'],apricot:['#ffe8c2','#3a2e1c','#b45309','#fdba74']};
+const COLORS={peach:['#F3EBE3','#40372F','#785B49','#D2BBA8'],mint:['#E6EEE9','#263D35','#416657','#ADC3B5'],lemon:['#F5F0E2','#413B2D','#826C3F','#D4C49C'],lavender:['#ECEAF0','#383442','#645D75','#C4BDCF'],sky:['#E7EDF1','#293A46','#526D7D','#B7C8D4'],pink:['#F1E8E8','#413436','#805C64','#D2B8BF'],sage:['#E9EDE3','#303A2C','#596D50','#BAC8AE'],apricot:['#F2EDE5','#40372D','#856B4C','#D0BFA8']};
 const cv=k=>{const c=COLORS[k]||COLORS.mint;return `--c:${c[0]};--ac:${c[2]}`};
 
 /* 감사나무 그림: 잎 자리 고정, 채운 비율만큼 색칠 */
@@ -1354,18 +1436,53 @@ let role = null, pw = sess.get('pw'), preview = false;
 let tab = 'home', aTab = 'todo';
 let user = getUser();
 let cid = store.get('cid', null); if (!cid) { cid = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('cid', cid); }
-let liked = new Set(store.get('liked', [])), reported = new Set(store.get('reported', [])), seen = new Set(store.get('seen', []));
+let liked = new Set(store.get('liked', [])), seen = new Set(store.get('seen', []));
 let fresh = new Set();
+// 수상 발표 읽음 상태: 직원별, 브라우저별로 따로 보관.
+function storyBadgeState(consume = false) {
+  const u = getUser();
+  if (!u || !loggedIn() || preview || isAdminView()) return 0;
+  const key = 'story_seen_v1_' + encodeURIComponent(String(u.sabun));
+  const read = new Set(store.get(key, []).map(String));
+  const published = (S?.awards || []).filter(a => a.pub !== false && a.id != null);
+  const pending = published.filter(a => !read.has(String(a.id)));
+  if (consume && pending.length) {
+    pending.forEach(a => read.add(String(a.id)));
+    store.set(key, [...read]);
+    return 0;
+  }
+  return pending.length;
+}
+
 let wK = 0, wWard = false, nK = 0, aFilt = 'all', fv = 'month', fval = '';
-let authors = {};        // 확인한 쓴 사람
+let authors = Object.create(null);
+let authorPending = new Map();
+let authorEpoch = 0;
+function clearAuthors(){authorEpoch++; authors=Object.create(null); authorPending.clear();}
+function authorText(id){const a=authors[id];return a ? (a.error ? "불러오지 못했어요" : (a.author || "이름 정보 없음")) : "불러오는 중…";}
+async function revealVisibleAuthors(posts){
+  if(!isAdminView() || role!=="admin" || !pw)return;
+  const epoch=authorEpoch, password=pw;
+  const ids=posts.map(p=>p.id);
+  for(const id of ids){
+    if(epoch!==authorEpoch || !isAdminView() || role!=="admin" || aTab!=="posts")return;
+    if(authors[id] || authorPending.has(id))continue;
+    const marker={};authorPending.set(id,marker);
+    try{const r=await api("author",{id,who:role,pw:password});if(epoch===authorEpoch && pw===password && role==="admin")authors[id]={author:r.author};}
+    catch(e){if(epoch===authorEpoch)authors[id]={error:true};}
+    finally{if(authorPending.get(id)===marker)authorPending.delete(id);}
+    if(epoch!==authorEpoch || !isAdminView() || role!=="admin")return;
+    const el=document.querySelector(`#aBody [data-author-name="${Number(id)}"]`);if(el)el.textContent=authorText(id);
+  }
+}
 const TODAY = () => (S && S.today) || (A && A.today) || localToday();
 const NOW = () => ym(TODAY());
 const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
-  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상하기'], ['anews', '알림 · 자료'], ['set', '설정']],
+  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
+  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상하기'], ['momentsAdmin', '사진 · 이야기'], ['anews', '알림 · 자료'], ['set', '설정']],
   edu: [['anews', '오늘의 약물']]
 };
 
@@ -1407,6 +1524,7 @@ function route() {
 function render() {
   if (!S) S = emptyS();
   const adm = isAdminView();
+  if(!adm){clearAuthors(); $('#aBody').replaceChildren();}
   document.body.classList.toggle('adm', adm);
   $('#pvbar').classList.toggle('hidden', !preview);
   $('#footAdmin').classList.toggle('hidden', adm || preview);
@@ -1420,10 +1538,11 @@ function render() {
   else if (preview) $('#topRight').innerHTML = '';
   else $('#topRight').innerHTML = (view !== 'write' ? `<button type="button" class="btn cta" data-t="write">${penIc}마음 전하기</button>` : '') + (user ? `<button type="button" class="who-chip" data-me="1" aria-label="${esc(user.name)} 선생님 로그인 정보"><span class="av">${esc(user.name.slice(0, 1))}</span><span class="nm">${esc(user.name)} 선생님</span></button>` : '');
   // 메뉴
-  if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
-  const unread = S && !adm ? S.notices.filter(n => !seen.has(n.id)).length : 0;
+  if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
+  const unread = S && !adm ? S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).length : 0;
+  const storyUnread = !adm ? storyBadgeState(view === 'fame') : 0;
   const ts = adm ? (role ? TABS[role] : []) : TABS.staff;
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
   $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
@@ -1482,9 +1601,9 @@ function noteHTML(p, i, plain) {
     <div class="to">To. ${esc(toTxt(p))}</div>
     <p class="txt">${esc(p.txt)}</p>
     <div class="meta"><span class="tag">${KINDS[p.k] || ''}</span><span>${md(p.d)}</span></div>
-    <div class="meta" style="margin-top:6px"><span>From. 익명의 동료</span>${plain || preview ? '' : `<span class="acts">
+    <div class="meta" style="margin-top:6px;justify-content:flex-end">${plain || preview ? '' : `<span class="acts">
       <button class="ic${liked.has(p.id) ? ' on' : ''}" data-like="${p.id}" aria-label="공감">${heart}${p.like}</button>
-      <button class="ic${reported.has(p.id) ? ' on' : ''}" data-rep="${p.id}" aria-label="신고">${flag}${reported.has(p.id) ? '신고됨' : '신고'}</button></span>`}</div>
+      <button class="ic" data-rep="${p.id}" aria-label="신고">${flag}신고</button></span>`}</div>
   </article>`;
 }
 const leafSVG = '<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="16" width="50" height="50" rx="5" fill="rgba(255,255,255,.7)" transform="rotate(-8 39 41)"/><path d="M40 54s-12-7-12-15c0-5 5-7 8-5 2 1 3 2 4 4 1-2 2-3 4-4 3-2 8 0 8 5 0 8-12 15-12 15z" fill="var(--ac)"/><circle cx="40" cy="17" r="4" fill="#f2b705"/></svg>';
@@ -1504,7 +1623,7 @@ function treeNums(h) {
 function checkMonth() { if (!S || isAdminView()) return; if (MOAGratitudeTree.currentMonth() !== mNum(NOWH())) loadPublic(true).then(ok => ok && render()); }
 setInterval(checkMonth, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMonth(); });
 
-const sortN = () => S.notices.slice().sort((a, b) => (b.pin - a.pin) || b.d.localeCompare(a.d) || b.id - a.id);
+const sortN = () => S.notices.filter(n=>+n.k!==3).sort((a, b) => (b.pin - a.pin) || b.d.localeCompare(a.d) || b.id - a.id);
 
 /* ===================== 직원 화면 ===================== */
 const segHTML = (n, g) => g <= 40 ? `<div class="seg20" aria-hidden="true">${Array.from({ length: g }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>` : `<div class="meter"><i style="width:${Math.min(100, n / g * 100)}%"></i></div>`;
@@ -1513,7 +1632,7 @@ const bookIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 DRAW.home = () => {
   const t = TODAY(), wd = '일월화수목금토'[new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)).getDay()];
   $('#hDate').textContent = `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일 ${wd}요일`;
-  $('#hHello').innerHTML = `${user ? esc(user.name) + ' 선생님,' : '안녕하세요,'}<br>오늘 132병동 소식이에요`;
+  $('#hHello').innerHTML = `${user ? esc(user.name) + ' 선생님,' : '안녕하세요,'} 오늘 132병동 소식이에요`;
   $('#hTopic').innerHTML = topicHTML();
   const h = NOWH(), { n, g, pct } = treeNums(h), rw = S.settings.rewOn && (S.settings.reward || {})[h];
   $("#hTreeP").textContent = `${+h.slice(5)}월의 감사나무 · ${mTree(h).name}`;
@@ -1523,7 +1642,7 @@ DRAW.home = () => {
   const l = S.posts.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 8);
   $('#hNotes').innerHTML = l.length ? l.map((p, i) => noteHTML(p, i)).join('') : '<p class="empty">아직 마음이 없어요. 첫 마음을 남겨 주세요.</p>';
   const d = S.drugs.find(x => x.ym === NOW());
-  $('#hLib').innerHTML = `<button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button><button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button>`;
+  $('#hLib').innerHTML = `<button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button><button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button>`;
   $('#hNews').innerHTML = sortN().slice(0, 3).map(x => `<button class="li" data-t="news"><div><span class="ltag">${x.pin ? '고정 · ' : ''}${esc(noticeLabel(x.k))}</span><b>${esc(x.t)}${!seen.has(x.id) ? ' <i class="dot" aria-label="새 글"></i>' : ''}</b><small>${md(x.d)}</small></div>${chevR}</button>`).join('') || '<p class="empty sm">새 소식이 없어요.</p>';
 };
 DRAW.share = () => {
@@ -1558,7 +1677,7 @@ function filesHTML(fs) {
   if (!fs || !fs.length) return '';
   return `<div class="files">${fs.map(f => /^(https:|blob:)/.test(f.url) ? `<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></a>` : `<span class="file">${clip}<span>${esc(f.name)}</span></span>`).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
-function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${noticeKinds(true).map((x,i)=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
+function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
 DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 소식이 없어요.</p>'; };
 
 /* 명예의 전당 */
@@ -1567,7 +1686,25 @@ function fOpts() {
   if (fv === 'month') return ms.map(m => [m, ymTxt(m)]);
   const hs = [...new Set([...ms.map(m => half(m + '-01')), ...S.awards.filter(a => a.type === 'half').map(a => a.period)])].sort().reverse();
   if (fv === 'half') return hs.map(h => [h, hTxt(h)]);
-  return [...new Set(hs.map(h => h.slice(0, 4)))].map(y => [y, `${y}년`]);
+  return [...new Set([...hs.map(h => h.slice(0, 4)), ...(momentYears || [])])].sort().reverse().map(y => [y, `${y}년`]);
+}
+function annualPraisePosts(posts, year, name) {
+  return posts.filter(p => String(p.d || '').slice(0,4) === year && +p.k === 0 && p.to && (!p.status || p.status === 'ok') && (name === undefined || String(p.to).trim() === name));
+}
+function annualPraiseLeaders(posts, year) {
+  const counts = new Map();
+  for (const p of annualPraisePosts(posts, year)) {
+    const name = String(p.to).trim(); if (!name) continue;
+    counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  const max = Math.max(0, ...counts.values());
+  return [...counts].filter(([name,n]) => n === max).sort((a,b)=>a[0].localeCompare(b[0],'ko'));
+}
+function annualHonorHTML(year) {
+  const current = TODAY().slice(0,4), leaders = annualPraiseLeaders(S.posts, year);
+  if (year >= current) return `<div class="annual-wait"><p><b>${esc(year)}년 올해의 칭찬왕</b></p><p>한 해가 끝나면 가장 많은 칭찬을 받은 선생님을 공개해요.</p></div>`;
+  if (!leaders.length) return '<div class="annual-wait">해당 연도에 집계할 칭찬 카드가 없어요.</div>';
+  return `<div class="acards">${leaders.map(([name,n])=>`<button type="button" class="annual-winner" data-annual-year="${esc(year)}" data-annual-name="${esc(name)}"><div class="aic">${ico('crown')}</div><div class="an">올해의 칭찬왕${leaders.length>1?' · 공동 수상':''}</div><div class="aw">${esc(name)} 선생님</div><p>받은 칭찬 카드 <strong>${n}건</strong></p><div class="ap">${esc(year)}년 · 칭찬 카드 자세히 보기 →</div></button>`).join('')}</div>`;
 }
 DRAW.fame = () => {
   document.querySelectorAll('[data-fv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fv === fv));
@@ -1576,22 +1713,39 @@ DRAW.fame = () => {
   const pub = S.awards;
   const inR = a => fv === 'month' ? a.period === fval : fv === 'half' ? half(a.period + '-01') === fval : a.period.slice(0, 4) === fval;
   const mc = pub.filter(a => a.type === 'month' && inR(a)).sort((x, y) => y.period.localeCompare(x.period) || x.id - y.id);
-  $('#fHead').textContent = { month: '이달의 주인공', half: '함께한 시간, 특별한 감사', year: '올해의 주인공들' }[fv];
+  $('#fHead').textContent = { month: '이달의 주인공', half: '함께한 시간, 특별한 감사', year: '올해의 칭찬왕' }[fv];
   $('#fSub').textContent = o.find(x => x[0] === fval)[1];
-  $('#fCards').innerHTML = mc.length ? `<div class="acards">${mc.map(a => acardHTML(a)).join('')}</div>` : emptyHTML();
+  $('#fCards').innerHTML = fv === 'year' ? annualHonorHTML(fval) : mc.length ? `<div class="acards">${mc.map(a => acardHTML(a)).join('')}</div>` : emptyHTML();
   const hs = fv === 'month' ? [half(fval + '-01')] : fv === 'half' ? [fval] : [fval + 'H1', fval + 'H2'];
   let hc = pub.filter(a => a.type === 'half' && hs.includes(a.period)), note = '함께한 시간, 특별한 감사.';
   $('#fHead').parentElement.classList.toggle('hidden',fv==='half');
   $('#fCards').classList.toggle('hidden',fv==='half');
-  $('#fAwards').classList.toggle('hidden',fv==='month');
+  $('#fAwards').classList.toggle('hidden',fv!=='half'); $('#yearStories').classList.toggle('hidden',fv!=='year');
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
-  const tr = (S.trees || []).filter(r => /^\d{4}-\d{2}$/.test(r.h) && (fv === 'month' ? r.h === fval : fv === 'half' ? half(r.h + '-01') === fval : r.h.startsWith(fval)));
+  if (fv === 'year') { $('#fAwards').innerHTML=''; if(fval>=TODAY().slice(0,4)){ $('#fHead').textContent='우리의 '+fval+'년'; $('#fCards').innerHTML=`<div class="story-wait"><span>MOA STORY</span><h3>함께라서 빛났던 우리의 시간</h3><p>서로에게 건넨 마음과 함께 웃었던 순간들이<br>한 권의 이야기로 모이고 있어요.</p><strong>${Number(fval)+1}년 1월 1일 공개</strong></div>`; $('#yearStories').replaceChildren(); }else drawMoments('yearStories', fval, true); } else { $('#yearStories').replaceChildren(); }
   requestAnimationFrame(() => paintTrees());
-  $('#fTrees').classList.toggle('hidden',fv!=='year');
-  $('#fTrees').innerHTML = tr.length ? `<div class="sh" style="margin-top:48px"><h3>감사나무 기록</h3><span>달마다 함께 키운 나무예요</span></div><div class="trees">${tr.map(r => `<div class="trec">${treeBox(r.n, r.goal, r.h, 'sm')}<b>${mTxt(r.h)} · ${mTree(r.h).name}</b><span>마음 ${r.n}건 · 목표 ${r.goal}건</span><br>${r.n >= r.goal ? `<span class="ok">나무 완성${r.reward ? ' · ' + esc(r.reward) : ''}</span>` : `<span>${Math.round(r.n / r.goal * 100)}%까지 자랐어요</span>`}</div>`).join('')}</div>` : '';
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
 function closeM() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
+function openAnnualPraise(year, name, month = '') {
+  if (year >= TODAY().slice(0,4) || !annualPraiseLeaders(S.posts, year).some(([n]) => n === name)) return;
+  const all = annualPraisePosts(S.posts, year, name).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  const months = Array.from({length:12}, (_,i) => {const m=String(i+1).padStart(2,'0'); return {m,n:all.filter(p=>String(p.d).slice(5,7)===m).length};});
+  openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
+    <div class="annual-winner"><div class="aic">${ico('crown')}</div><div class="an">${esc(year)}년 올해의 칭찬왕</div><h2 id="mdT" class="aw">${esc(name)} 선생님</h2><p>1년 동안 받은 칭찬 카드 <strong>${all.length}건</strong></p></div>
+    <h3>월별 받은 칭찬</h3><div class="annual-months">${months.map(({m,n})=>`<button type="button" data-annual-filter="${m}" aria-pressed="${month===m}"><span>${+m}월</span><b>${n}건</b></button>`).join('')}</div>
+    <label for="annualMonth">칭찬 카드 조회</label><select id="annualMonth" data-year="${esc(year)}" data-name="${esc(name)}"><option value="">전체 월</option>${months.map(({m,n})=>`<option value="${m}"${month===m?' selected':''}>${+m}월 (${n}건)</option>`).join('')}</select>
+    <p class="hint" id="annualCount" aria-live="polite"></p><div class="board" id="annualNotes"></div>`);
+  drawAnnualPraiseNotes();
+}
+function drawAnnualPraiseNotes() {
+  const select=$('#annualMonth'); if(!select) return;
+  const {year,name}=select.dataset, month=select.value;
+  const posts=annualPraisePosts(S.posts,year,name).filter(p=>!month || String(p.d).slice(5,7)===month).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  $('#annualCount').textContent=`${month ? +month+'월' : '전체'} 칭찬 카드 ${posts.length}건`;
+  $('#annualNotes').innerHTML=posts.length?posts.map((p,i)=>noteHTML(p,i,1)).join(''):'<p class="empty">해당 기간에 받은 칭찬 카드가 없어요.</p>';
+  document.querySelectorAll('[data-annual-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.annualFilter===month)));
+}
 function openAward(id) {
   const a = S.awards.find(x => x.id === +id); if (!a) return;
   const ps = (a.posts || []).map(i => S.posts.find(p => p.id === i)).filter(Boolean);
@@ -1610,24 +1764,52 @@ function openTree() {
    ${segHTML(n, g)}
    <p style="font-weight:700;margin:12px 0 4px">${n >= g ? '나무가 다 자랐어요! 함께해 주셔서 고마워요.' : `나무가 다 자라기까지 마음 ${g - n}건 남았어요.`}</p>
    ${rw ? `<p style="margin:0">함께 채우면: <b>${esc(rw)}</b></p>` : ''}
-   <p class="hint">목표의 30%까지는 새싹, 70%까지는 자라는 나무, 그 이상이면 다 자란 나무가 돼요. 따로 참여하실 건 없어요.<br>달마다 다른 나무가 자라요. 달이 바뀌면 이 나무는 명예의 전당 '감사나무 기록'에 보관되고, 새 달의 나무가 새싹부터 다시 자라기 시작해요.</p>`);
+   <p class="hint">목표의 30%까지는 새싹, 70%까지는 자라는 나무, 그 이상이면 다 자란 나무가 돼요. 따로 참여하실 건 없어요.<br>달이 바뀌면 새 달의 나무가 새싹부터 다시 자라기 시작해요.</p>`);
   requestAnimationFrame(() => paintTrees($('#mdBox')));
 }
 
 /* ===================== 관리자 화면 ===================== */
-const stOf = p => p.status === 'wait' ? '<span class="st wait">기다리는 마음</span>' : p.status === 'hide' ? '<span class="st hide">숨김</span>' : p.rep ? `<span class="st rep">신고 ${p.rep}</span>` : '<span class="st ok">게시 중</span>';
+const stOf = p => p.rep && p.status !== 'hide' ? '<span class="st rep">신고 · 게시 대기</span>' : p.status === 'wait' ? '<span class="st wait">기다리는 마음</span>' : p.status === 'hide' ? '<span class="st hide">숨김</span>' : p.rep ? `<span class="st rep">신고 ${p.rep}</span>` : '<span class="st ok">게시 중</span>';
 const aMonths = () => [...new Set([NOW(), ...A.posts.map(p => ym(p.d))])].sort().reverse();
+function halfAwardPeriods(){
+  const y=+NOW().slice(0,4); return [`${y-1}H2`,`${y}H1`,`${y}H2`];
+}
+function halfAwardCards(){
+  const today=TODAY(), y=+today.slice(0,4);
+  return halfAwardPeriods().map(h=>{
+    const count=A.awards.filter(a=>a.type==='half'&&a.period===h&&a.pub).length;
+    const start=h.slice(0,4)+(h.endsWith('1')?'-06-01':'-12-01');
+    if(h.startsWith(String(y-1))&&(count||!A.posts.some(p=>half(p.d)===h)&&!A.awards.some(a=>a.period===h)))return '';
+    const due=today>=start, label=hTxt(h)+' MOA AWARDS';
+    return `<div class="tcard ${count?'ok':due?'warn':''}"><b>${label}</b><p>${count?`수상자 ${count}명 발표 완료`:due?'수상자를 선정하고 발표해 주세요.':`선정 예정: ${h.endsWith('1')?'6월':'12월'}`}</p><span class="sp"></span><button type="button" class="btn${due&&!count?' gold':''}" data-half-award="${h}">${count?'추가 선정하기':due?'수상자 선정하기':'미리 준비하기'}</button></div>`;
+  }).join('');
+}
 DRAW.todo = () => {
-  const r = A.posts.filter(p => p.rep && p.status !== 'hide').length, w = A.posts.filter(p => p.status === 'wait').length;
-  const aw = A.awards.filter(a => a.type === 'month' && a.period === NOW() && a.pub).length, mo = +NOW().slice(5);
-  const dr = A.drugs.some(d => d.ym === NOW()), t = TODAY(), at = A.topics.filter(x => x.from <= t && t <= x.to)[0];
-  const T = [[r ? 'warn' : 'ok', r ? `신고된 마음 ${r}건` : '신고된 마음 없음', r ? '내용을 보고 숨길지 정해 주세요.' : '지금은 확인할 신고가 없어요.', 'posts', 'rep', r ? '신고 확인하기' : '마음 둘러보기'],
-    ...(w || A.settings.appr ? [[w ? 'warn' : 'ok', w ? `기다리는 마음 ${w}건` : '기다리는 마음 없음', w ? '보고 괜찮으면 게시해 주세요.' : '모두 게시됐어요.', 'posts', 'wait', w ? '확인하기' : '마음 둘러보기']] : []),
-    ['', `${mo}월 상 ${aw}개 발표함`, '좋은 마음을 골라 상을 주세요.', 'award', '', '상 주러 가기'],
-    [dr ? 'ok' : '', dr ? `${mo}월 오늘의 약물 올림` : `${mo}월 오늘의 약물 아직 안 올림`, dr ? '교육 담당이 올려 줘요.' : '교육 담당이 올려 줄 거예요.', 'anews', '', '보러 가기'],
-    [at ? 'ok' : '', at ? '마음 주제 게시 중' : '마음 주제 없음', at ? esc(at.title) : '없어도 괜찮아요. 정하면 홈에 배너로 보여요.', 'set', '', at ? '바꾸기' : '정하러 가기'],
-    ['', '알림 쓰기', '병동 공지, 교육 일정, 행사를 알려요.', 'anews', '', '쓰러 가기']];
-  $('#tdList').innerHTML = T.map(([c, tt, p, g, af, bt]) => `<div class="tcard ${c}"><b>${tt}</b><p>${p}</p><span class="sp"></span><button class="btn${c === 'warn' ? ' gold' : ''}" data-at="${g}"${af ? ` data-af="${af}"` : ''}>${bt}</button></div>`).join('');
+  const today=TODAY(), month=NOW(), mo=+month.slice(5), y=+month.slice(0,4);
+  const r=A.posts.filter(p=>p.rep&&p.status!=='hide').length;
+  const w=A.posts.filter(p=>p.status==='wait'&&!p.rep).length;
+  const aw=A.awards.filter(a=>a.type==='month'&&a.period===month&&a.pub).length;
+  const dr=A.drugs.some(d=>d.ym===month), at=A.topics.find(x=>x.from<=today&&today<=x.to);
+  const card=(title,desc,button,attrs,state='')=>`<div class="tcard ${state}"><b>${title}</b><p>${desc}</p><span class="sp"></span><button type="button" class="btn" ${attrs}>${button}</button></div>`;
+  const current=y+(mo<=6?'H1':'H2');
+  const periods=[...new Set([...A.posts.map(p=>half(p.d)),...A.awards.filter(a=>a.type==='half').map(a=>a.period),current])].filter(h=>/^\d{4}H[12]$/.test(h)&&h<=current).sort().reverse();
+  const due=periods.filter(h=>today>=h.slice(0,4)+(h.endsWith('1')?'-06-01':'-12-01')&&!A.awards.some(a=>a.type==='half'&&a.period===h&&a.pub));
+  const count=A.awards.filter(a=>a.type==='half'&&a.period===current&&a.pub).length;
+  const halfCards=due.length?due.map(h=>card(esc(hTxt(h))+' MOA AWARDS','아직 수상자를 발표하지 않았어요.','수상자 선정하기',`data-half-award="${h}"`,'warn')).join(''):card(esc(hTxt(current))+' MOA AWARDS',count?`수상자 ${count}명 발표 완료`:`${current.endsWith('1')?'6월':'12월'}에 선정해 주세요.`,count?'시상 기록 보기':'미리 준비하기',count?'data-at="award"':`data-half-award="${current}"`,count?'ok':'');
+  const monthDue=today>=lastDay(month);
+  const lateMonths=[...new Set([...A.posts.filter(p=>p.status==='ok'&&p.to).map(p=>ym(p.d)),...A.awards.filter(a=>a.type==='month').map(a=>a.period)])].filter(m=>m<month&&/^\d{4}-\d{2}$/.test(m)&&!A.awards.some(a=>a.type==='month'&&a.period===m&&a.pub)).sort().reverse();
+  const cards=[
+    halfCards,
+    ...lateMonths.map(m=>card(esc(ymTxt(m))+' 이달의 주인공','아직 발표하지 않았어요.','시상하기',`data-month-award="${m}"`,'warn')),
+    card(`${mo}월 이달의 주인공`,aw?`${aw}명 발표 완료`:monthDue?'오늘부터 수상자를 발표할 수 있어요.':`${md(lastDay(month))}부터 발표할 수 있어요.`,aw?'시상 기록 보기':monthDue?'시상하기':'미리 준비하기',`data-month-award="${month}"`,aw?'ok':monthDue?'warn':''),
+    card(`${mo}월 오늘의 약물`,dr?'등록 완료':'교육 담당이 등록할 자료예요.',dr?'자료 보기':'등록 화면 보기','data-at="anews" data-jump="dForm"',dr?'ok':''),
+    card('마음 주제',at?esc(at.title):'현재 게시 중인 주제가 없어요.',at?'주제 바꾸기':'주제 정하기','data-at="set" data-jump="mForm"',at?'ok':''),
+    card('알림 쓰기','병동 공지, 교육 일정, 행사를 알려요.','알림 쓰러 가기','data-at="anews" data-jump="nForm"'),
+    card('사진 · 이야기','함께한 순간의 게시물과 신고를 확인해요.','사진 관리하기','data-at="momentsAdmin"'),
+    ...(w?[card(`게시 대기 마음 ${w}건`,'내용을 확인하고 게시해 주세요.','확인하기','data-at="posts" data-af="wait"','warn')]:[]),
+    card(r?`신고된 마음 ${r}건`:'신고된 마음 없음',r?'게시 대기 중이에요. 확인 후 다시 게시해 주세요.':'지금은 확인할 신고가 없어요.',r?'신고 확인하기':'마음 둘러보기',`data-at="posts" data-af="${r?'rep':'all'}"`,r?'warn':'ok')
+  ];
+  $('#tdList').innerHTML=`<div class="todo admin-check-grid">${cards.join('')}</div>`;
 };
 DRAW.posts = () => {
   fillMonths($('#aM'), aMonths()); const m = $('#aM').value;
@@ -1636,27 +1818,31 @@ DRAW.posts = () => {
   $('#aM').classList.toggle('hidden', aFilt !== 'all');
   const f = aFilt, l = (f === 'all' ? A.posts.filter(p => ym(p.d) === m) : A.posts).filter(p => f === 'all' || (f === 'rep' && p.rep && p.status !== 'hide') || (f === 'wait' && p.status === 'wait') || (f === 'hide' && p.status === 'hide')).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
   $('#aBody').innerHTML = l.length ? l.map(p => `<div class="pcard${p.rep && p.status !== 'hide' ? ' rp' : ''}"><div class="tp"><b>To. ${esc(toTxt(p))}</b><span>${md(p.d)} · ${KINDS[p.k]}</span>${stOf(p)}</div>
+    <div class="sender" style="margin:8px 0"><span>쓴 사람: <b data-author-name="${p.id}">${esc(authorText(p.id))}</b></span></div>
     <p>${esc(p.txt)}</p>
-    <div class="tbtn">${p.status === 'wait' ? `<button class="btn sm" data-ok="${p.id}">게시하기</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.rep && p.status !== 'hide' ? `<button class="btn ghost sm" data-clr="${p.id}">괜찮은 글이에요</button>` : ''}${p.status === 'ok' ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
-    ${authors[p.id] ? `<span class="hint" style="margin:0;align-self:center">쓴 사람: <b>${esc(authors[p.id].author)}</b> (사번 ${esc(authors[p.id].sabun || '-')})</span>` : `<button class="linkbtn" data-who="${p.id}">쓴 사람 보기</button>`}</div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
-  $('#aLog').innerHTML = A.logs.length ? A.logs.map(x => `<li>${esc(x.ts)} ${esc(x.text)}</li>`).join('') : '<li>아직 확인한 기록이 없어요. 쓴 사람을 볼 때마다 여기에 남아요.</li>';
+    ${p.rep ? `<div style="background:#fff5f5;border:1px solid #f0c5c3;border-radius:10px;padding:12px;margin:8px 0 14px"><b style="color:#a52a2a">신고 이유</b>${Array.isArray(p.reportReasons) && p.reportReasons.length ? p.reportReasons.map(r=>`<div style="white-space:pre-wrap;margin-top:8px">${esc(r.reason || '이유 미작성')} <small style="color:var(--sub)">${esc(r.date || '')}</small></div>`).join('') : '<div>등록된 신고 이유가 없어요.</div>'}</div>` : ''}
+    <div class="tbtn">${p.status === 'wait' || (p.rep && p.status === 'ok') ? `<button class="btn sm" data-ok="${p.id}">${p.rep ? '다시 게시하기' : '게시하기'}</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.status === 'ok' && !p.rep ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
+</div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
+  for(const p of l)if(authors[p.id]?.error)delete authors[p.id];
+  void revealVisibleAuthors(l);
 };
 
 /* 상 주기 */
 let ed = { id: 0, type: 'month', period: '', posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 };
 const AW = () => A.awards;
-function aPerOpts() { const ms = aMonths(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set(ms.map(m => half(m + '-01')))].sort().reverse().map(h => [h, hTxt(h)]); }
+function aPerOpts() { const ms = [...new Set([...aMonths(),...AW().filter(a=>a.type==='month').map(a=>a.period)])].sort().reverse(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set([...ms.map(m => half(m + '-01')), ...halfAwardPeriods(), ...AW().filter(a=>a.type==='half').map(a=>a.period)])].sort().reverse().map(h => [h, hTxt(h)]); }
 const inPer = p => ed.type === 'month' ? ym(p.d) === ed.period : half(p.d) === ed.period;
-function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: $('#aShowName').checked, name: $('#aName').value.trim(), icon: ed.icon, color: ed.color, reason: $('#aReason').value.trim(), detail: $('#aDetail').value.trim(), gift: $('#aGift').value.trim(), giftShow: $('#aGiftShow').checked }; }
+function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: ed.showName !== false, name: $('#aName').value.trim(), icon: ed.icon, color: ed.color, reason: $('#aReason').value.trim(), detail: ed.detail || '', gift: $('#aGift').value.trim(), giftShow: $('#aGiftShow').checked }; }
 function aPreview() { const v = Object.assign(formVal(), { paid: false }); $('#aPrev').innerHTML = v.type === 'half' ? `<div style="max-width:380px;margin:auto">${certHTML(v, 1)}</div>` : `<div style="max-width:300px;margin:auto">${acardHTML(v, 1)}</div>`; }
 function resetForm(o = {}) {
   ed = Object.assign({ id: 0, type: 'month', period: NOW(), posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 }, o);
-  ['aWho', 'aName', 'aReason', 'aDetail', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aShowName').checked = true; $('#aGiftShow').checked = false; $('#aNotice').checked = true;
+  ['aWho', 'aName', 'aReason', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aGiftShow').checked = false;
+  $('#aCriterion').value='like'; $('#aCandidateFilter').value='';
   $('#aFormT').textContent = '시상하기';
 }
 function loadForm(a) {
   resetForm({ id: a.id, type: a.type, period: a.period, posts: new Set(a.posts || []), icon: a.icon, color: a.color, manual: 1 });
-  $('#aWho').value = a.who; $('#aShowName').checked = a.showName; $('#aName').value = a.name; $('#aReason').value = a.reason; $('#aDetail').value = a.detail; $('#aGift').value = a.gift; $('#aGiftShow').checked = a.giftShow;
+  $('#aWho').value = a.who; ed.showName = a.showName; $('#aName').value = a.name; $('#aReason').value = a.reason; ed.detail = a.detail || ''; $('#aGift').value = a.gift; $('#aGiftShow').checked = a.giftShow;
   $('#aFormT').textContent = `'${a.name}' 고치기`;
 }
 function autoPick() {
@@ -1665,8 +1851,19 @@ function autoPick() {
   const g = R.find(([re]) => re.test(n)) || [0, 'heart', 'pink']; ed.icon = g[1]; ed.color = g[2];
 }
 function drawAPosts() {
-  const l = A.posts.filter(p => p.status === 'ok' && inPer(p)).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
-  $('#aPosts').innerHTML = l.length ? l.map(p => `<label><input type="checkbox" data-ap="${p.id}"${ed.posts.has(p.id) ? ' checked' : ''}><span>${esc(p.txt)}<small>To. ${esc(toTxt(p))} · ${KINDS[p.k]} · ${md(p.d)}</small></span></label>`).join('') : '<p class="hint" style="padding:10px 0">이 기간에는 마음이 없어요.</p>';
+  const all = A.posts.filter(p => p.status === 'ok' && inPer(p));
+  const panel = $('#aCandidatePanel'), mode = $('#aCriterion').value;
+  panel.classList.toggle('hidden', ed.type !== 'half');
+  const people = new Map();
+  for (const p of all) { if (!p.to) continue; const v = people.get(p.to) || {name:p.to,like:0,praise:0,total:0}; v.like += Math.max(0,Number(p.like)||0); v.praise += Number(+p.k===0); v.total++; people.set(p.to,v); }
+  const filter = $('#aCandidateFilter'), old = filter.value;
+  filter.innerHTML = '<option value="">전체 선생님</option>'+[...people.keys()].sort((a,b)=>a.localeCompare(b,'ko')).map(n=>`<option value="${esc(n)}">${esc(n)} 선생님</option>`).join('');
+  filter.value = people.has(old)?old:'';
+  const rows = [...people.values()].filter(v=>mode==='content'||v[mode]>0).sort((a,b)=>mode==='content'?a.name.localeCompare(b.name,'ko'):b[mode]-a[mode]||a.name.localeCompare(b.name,'ko'));
+  $('#aCandidateHint').textContent = mode==='content'?'선생님을 선택하고 실제 마음 내용을 읽어 보세요. 내용은 자동 평가하지 않아요.':mode==='like'?'받은 마음의 공감 합계 기준입니다.':'받은 칭찬 카드 건수 기준입니다.';
+  $('#aCandidates').innerHTML = rows.length?rows.map((v,i)=>`<button type="button" class="btn ghost" data-candidate="${esc(v.name)}" style="text-align:left;white-space:normal;display:block;padding:12px" aria-pressed="${filter.value===v.name}"><b>${mode==='content'?'':(rows.findIndex(x=>x[mode]===v[mode])+1)+'위 · '}${esc(v.name)} 선생님</b><br><small>공감 ${v.like}개 · 칭찬 ${v.praise}건 · 전체 마음 ${v.total}건</small></button>`).join(''):'<p class="hint">이 기준에 해당하는 후보자가 없어요.</p>';
+  const l = all.filter(p=>ed.type!=='half'||!filter.value||p.to===filter.value).sort((a,b)=>(ed.type==='half'&&mode==='like'?(Number(b.like)||0)-(Number(a.like)||0):0)||b.d.localeCompare(a.d)||b.id-a.id);
+  $('#aPosts').innerHTML = l.length ? l.map(p => `<label><input type="checkbox" data-ap="${p.id}"${ed.posts.has(p.id) ? ' checked' : ''}><span>${esc(p.txt)}<small>To. ${esc(toTxt(p))} · ${KINDS[p.k]} · ${md(p.d)} · 공감 ${Number(p.like)||0}개</small></span></label>`).join('') : '<p class="hint" style="padding:10px 0">이 기간에는 마음이 없어요.</p>';
   const c = {}; A.posts.filter(p => p.status === 'ok' && p.to && inPer(p)).forEach(p => c[p.to] = (c[p.to] || 0) + 1);
   const cs = Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   $('#aRank').innerHTML = cs.length ? cs.map(([n, k]) => `<tr><td>${esc(n)} 선생님</td><td style="text-align:right">${k}개</td></tr>`).join('') : '<tr><td class="hint">이 기간에는 선생님께 온 마음이 없어요.</td></tr>';
@@ -1678,6 +1875,8 @@ DRAW.award = () => {
   $('#aPub').textContent = cur && cur.pub ? '고친 내용 저장' : ed.type === 'half' ? '감사장 발표하기' : '발표하기';
   const o = aPerOpts(); if (!o.some(x => x[0] === ed.period)) ed.period = o[0][0];
   $('#aPer').innerHTML = o.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('#aPer').value = ed.period;
+  const locked=ed.type==='month' && TODAY()<lastDay(ed.period) && !(cur&&cur.pub&&cur.type===ed.type&&cur.period===ed.period);
+  $('#aPub').disabled=locked; if(locked) $('#aPub').textContent=md(lastDay(ed.period))+'부터 발표 가능';
   drawAPosts();
   $('#wNames2').innerHTML = [...new Set(A.posts.filter(p => p.to).map(p => p.to))].map(n => `<option value="${esc(n)}">`).join('');
   $('#aSug').innerHTML = (A.settings.sug || []).map(s => `<button type="button" class="chip" data-sug="${esc(s)}" aria-pressed="${s===$('#aName').value}">${esc(s)}</button>`).join('');
@@ -1686,12 +1885,12 @@ DRAW.award = () => {
   aPreview();
   const l = AW().slice().sort((a, b) => (a.pub - b.pub) || b.period.localeCompare(a.period) || b.id - a.id);
   $('#aList').innerHTML = l.length ? l.map(a => `<div class="arow" style="${cv(a.color)}"><div class="aic">${ico(a.icon)}</div><div><b>${esc(a.name)}</b> · ${esc(a.who)}${a.showName ? '' : ' (이름 비공개)'}<p>${perTxt(a)} · ${a.type === 'half' ? '반기' : '월별'} · <span class="st ${a.pub ? 'pub' : 'wait'}">${a.pub ? '발표됨' : '준비 중'}</span>${a.gift ? ` · 선물 ${esc(a.gift)} ${a.paid ? '줬음' : '아직'}` : ''}</p></div>
-    <div class="tbtn"><button type="button" class="btn ghost sm" data-aed="${a.id}">고치기</button>${a.pub ? `<button type="button" class="btn warn sm" data-aun="${a.id}">발표 취소</button>` : `<button type="button" class="btn gold sm" data-apub="${a.id}">발표하기</button>`}${a.gift ? `<button type="button" class="btn ghost sm" data-apaid="${a.id}">${a.paid ? '선물 안 줬어요로 되돌리기' : '선물 줬어요'}</button>` : ''}${a.pub ? '' : `<button type="button" class="btn warn sm" data-adel="${a.id}">삭제</button>`}</div></div>`).join('') : '<p class="hint">아직 준 상이 없어요.</p>';
+    <div class="tbtn"><button type="button" class="btn ghost sm" data-aed="${a.id}">고치기</button>${a.pub ? `<button type="button" class="btn warn sm" data-aun="${a.id}">발표 취소</button>` : `<button type="button" class="btn gold sm" data-apub="${a.id}" ${a.type==='month'&&TODAY()<lastDay(a.period)?'disabled':''}>${a.type==='month'&&TODAY()<lastDay(a.period)?md(lastDay(a.period))+'부터 발표 가능':'발표하기'}</button>`}${a.gift ? `<button type="button" class="btn ghost sm" data-apaid="${a.id}">${a.paid ? '선물 안 줬어요로 되돌리기' : '선물 줬어요'}</button>` : ''}${a.pub ? '' : `<button type="button" class="btn warn sm" data-adel="${a.id}">삭제</button>`}</div></div>`).join('') : '<p class="hint">아직 준 상이 없어요.</p>';
 };
 
 /* 알림 · 자료 */
 DRAW.anews = () => {
-  $('#nKinds').innerHTML = noticeKinds(true).map((t, i) => `<button type="button" class="chip" data-nk="${i}" aria-pressed="${i === nK}">${esc(t)}</button>`).join(''); if(A.notices){noticeFilters('nAdmMonth','nAdmKind',A.notices,true); if(!$('#nKindEditor').children.length)drawKindEditor(noticeKinds(true));}
+  $('#nKinds').innerHTML = visibleNoticeKinds(true).map(({x:t,i}) => `<button type="button" class="chip" data-nk="${i}" aria-pressed="${i === nK}">${esc(t)}</button>`).join(''); if(A.notices){noticeFilters('nAdmMonth','nAdmKind',A.notices,true); if(!$('#nKindEditor').children.length)drawKindEditor(noticeKinds(true));}
   if (A.notices) $('#nAdm').innerHTML = A.notices.length ? A.notices.filter(n=>noticeMatch(n,$('#nAdmMonth').value,$('#nAdmKind').value)).sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d)||b.id-a.id).map(n => newsItem(n, 1)).join('') : '<p class="empty">올린 알림이 없어요.</p>';
   if (!$('#dYm').value) $('#dYm').value = NOW();
   const l = A.drugs.slice().sort((a, b) => b.ym.localeCompare(a.ym));
@@ -1710,7 +1909,7 @@ DRAW.set = () => {
   $('#tGoal').value = (s.goalH || {})[h] || 20; $('#tGoalP').textContent = `${mTxt(h)}(${mTree(h).name}) 목표예요. 마음이 이만큼 모이면 나무가 다 자라요.`;
   $('#tWard').setAttribute('aria-checked', !!s.ward); $('#tRew').setAttribute('aria-checked', !!s.rewOn);
   $('#tRewTxt').value = (s.reward || {})[h] || ''; $('#tRewTxt').classList.toggle('hidden', !s.rewOn);
-  $('#sAppr').setAttribute('aria-checked', !!s.appr); $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', '); $('#sAw').value = (s.sug || []).join(', ');
+  $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', ');
 };
 
 /* ===================== 관리자 동작 ===================== */
@@ -1727,9 +1926,10 @@ async function saveAward(publish) {
   if (!v.who) return say($('#aMsg'), '받는 분 성함을 적어 주세요.');
   if (!v.name) return say($('#aMsg'), '상 이름을 골라 주세요.');
 
+  if (publish && v.type==='month' && TODAY()<lastDay(v.period) && !AW().some(a=>a.id===ed.id&&a.pub&&a.type===v.type&&a.period===v.period)) return say($('#aMsg'),lastDay(v.period)+'부터 발표할 수 있어요.');
   if (publish && !AW().find(a=>a.id===ed.id && a.pub) && !window.confirm(`${v.who} 선생님의 '${v.name}'을(를) 발표할까요?`)) return;
   await busy(btn, async () => {
-    const r = await act('award.save', { award: v, publish, notify: $('#aNotice').checked }).catch(() => null);
+    const r = await act('award.save', { award: v, publish, notify: false }).catch(() => null);
     if (!r) return;
     resetForm(); render();
     say($('#aMsg'), r.pub ? `'${v.name}'이(가) 명예의 전당에 보여요.` : `'${v.name}'을(를) 저장했어요. 발표하기 전까지 직원에게는 보이지 않아요.`);
@@ -1742,18 +1942,23 @@ function fileToB64(f) { return new Promise((res, rej) => { const r = new FileRea
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,[data-tree]'); if (!b) return; const d = b.dataset;
   if (d.t) { closeM(); return go(d.t); }
-  if (d.at) { if (d.af) aFilt = d.af; aTab = d.at; render(); window.scrollTo(0, 0); return; }
+  if (d.candidate && role === 'admin' && A && ed.type==='half') { if($('#aWho').value!==d.candidate) ed.posts.clear(); $('#aWho').value=d.candidate; $('#aCandidateFilter').value=d.candidate; drawAPosts(); aPreview(); return; }
+  if (d.monthAward && role === 'admin' && A) { resetForm({type:'month',period:d.monthAward}); aTab='award'; render(); window.scrollTo(0,0); return; }
+  if (d.halfAward && role === 'admin' && A) { resetForm({type:'half',period:d.halfAward,icon:'trophy',color:'apricot'}); aTab='award'; render(); window.scrollTo(0,0); return; }
+  if (d.at) { if (d.af) aFilt = d.af; aTab = d.at; render(); window.scrollTo(0, 0); if(d.jump) requestAnimationFrame(()=>document.getElementById(d.jump)?.scrollIntoView({block:'start',behavior:'smooth'})); return; }
   if (d.af) { aFilt = d.af; return DRAW.posts(); }
   if (d.tree) return openTree();
+  if (d.annualYear) return openAnnualPraise(d.annualYear,d.annualName);
+  if (d.annualFilter) { const sel=$('#annualMonth'); if(sel){sel.value=d.annualFilter;drawAnnualPraiseNotes();} return; }
   if (d.open) return openAward(d.open);
   if (d.close) return closeM();
   if (d.me) return openMe();
   if (d.signout) { rawSet(TOKEN_KEY, null); rawSet(ID_KEY, null); location.reload(); return; }
   if (d.retry) { $('#bootErr').classList.add('hidden'); $('#boot').classList.remove('hidden'); return start(); }
   if (d.fv) { fv = d.fv; fval = ''; return DRAW.fame(); }
-  if (d.preview) { preview = true; location.hash = 'home'; return; }
+  if (d.preview) { clearAuthors(); $('#aBody').replaceChildren(); preview = true; location.hash = 'home'; return; }
   if (d.backadmin) { preview = false; location.hash = 'admin'; return; }
-  if (d.logout) { pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
+  if (d.logout) { clearAuthors(); $('#aBody').replaceChildren(); pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
   if (b.id === 'wOne' || b.id === 'wWard') { wWard = b.id === 'wWard'; return DRAW.write(); }
   if (d.wk) { wK = +d.wk; return DRAW.write(); }
   if (d.like) {
@@ -1762,18 +1967,24 @@ document.addEventListener('click', async e => {
     api('like', { id, on }).catch(err => toast(err.message, 1)); return;
   }
   if (d.rep) {
-    const id = +d.rep; if (reported.has(id)) return;
-    openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">이 마음을 신고할까요?</h2><p>신고하면 파트장님이 확인하고 필요하면 숨겨요. 신고한 사람은 아무도 알 수 없어요.</p><div class="tbtn"><button class="btn warn" data-repok="${id}">신고하기</button><button class="btn ghost" data-close="1">취소</button></div>`); return;
+    const id = +d.rep; if (!S?.posts.some(p => +p.id === id)) return;
+    openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">이 마음을 신고할까요?</h2><p>신고하면 직원 화면에서 숨겨지고 파트장님이 다시 게시할 때까지 보이지 않아요. 신고 이유는 관리자만 확인할 수 있어요. 직원 화면에는 공개되지 않아요.</p><label for="reportReason">신고 이유 (선택 사항)</label><textarea id="reportReason" maxlength="300" placeholder="신고하는 이유를 적어 주세요. (최대 300자)"></textarea><p class="hint">환자 이름이나 등록번호 등 개인정보는 적지 말아 주세요.</p><div class="tbtn"><button class="btn warn" data-repok="${id}">신고하기</button><button class="btn ghost" data-close="1">취소</button></div>`); return;
   }
   if (d.repok) {
-    const id = +d.repok; closeM(); reported.add(id); store.set('reported', [...reported]); render();
-    api('report', { id }).then(() => toast('신고했어요. 파트장님이 확인할게요.')).catch(err => toast(err.message, 1)); return;
+    const id = +d.repok, reason = $('#reportReason').value.trim();
+    if (b.disabled || !S?.posts.some(p => +p.id === id)) return;
+    b.disabled = true;
+    try {
+      const result = await api('report', { id, reason });
+      if(S) { S.posts = S.posts.filter(p => +p.id !== id); store.set('cache', S); } closeM(); render();
+      toast((result?.held || result?.status === 'wait') ? '신고했어요. 파트장님이 다시 게시할 때까지 숨겨져요.' : '신고는 접수됐어요. 전체 직원 화면 숨김은 서버 업데이트가 필요해요.', !(result?.held || result?.status === 'wait'));
+    } catch(err) { toast(err.message, 1); } finally { b.disabled = false; } return;
   }
   // 관리자
-  if (d.who) { const r = await act('author', { id: +d.who, who: role }).catch(() => null); if (r) { authors[+d.who] = r; DRAW.posts(); } return; }
+
   if (d.hd) return act('post.status', { id: +d.hd, status: 'hide' }, '숨겼어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.un) return act('post.status', { id: +d.un, status: 'ok' }, '다시 보이게 했어요.').catch(() => {});
-  if (d.ok) return act('post.status', { id: +d.ok, status: 'ok' }, '게시했어요.').catch(() => {});
+  if (d.ok) { if (!window.confirm('이 마음을 직원 화면에 다시 게시할까요?')) return; return act('post.status', { id: +d.ok, status: 'ok' }, '게시했어요.').catch(() => {}); }
   if (d.clr) return act('post.clear', { id: +d.clr }, '신고 표시를 지웠어요.').catch(() => {});
   if (d.amk) { const p = A.posts.find(x => x.id === +d.amk); aTab = 'award'; resetForm({ period: ym(p.d), posts: new Set([p.id]) }); $('#aWho').value = p.to; render(); window.scrollTo(0, 0); return; }
   if (b.id === 'aNew') { resetForm(); return DRAW.award(); }
@@ -1782,11 +1993,11 @@ document.addEventListener('click', async e => {
   if (d.icn) { ed.icon = d.icn; ed.manual = 1; return DRAW.award(); }
   if (d.col) { ed.color = d.col; ed.manual = 1; return DRAW.award(); }
   if (d.aed) { loadForm(AW().find(a => a.id === +d.aed)); DRAW.award(); $('#aForm').scrollIntoView({ block: 'start' }); return; }
-  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: true }, '발표했어요. 명예의 전당과 알림에 보여요.').catch(() => {});
+  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: false }, '발표했어요. 명예의 전당에 보여요.').catch(() => {});
   if (d.aun) return act('award.pub', { id: +d.aun, on: false }, '발표를 취소했어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.apaid) return act('award.paid', { id: +d.apaid }, '선물 표시를 바꿨어요.').catch(() => {});
   if (d.adel) return act('award.del', { id: +d.adel }, '지웠어요.').catch(() => {});
-  if (d.nk) { nK = +d.nk; return DRAW.anews(); }
+  if (d.nk) { nK = +d.nk===3?0:+d.nk; return DRAW.anews(); }
   if (d.npin) return act('notice.pin', { id: +d.npin }, '고정을 바꿨어요.').catch(() => {});
   if (d.ndel) { if (b.dataset.sure) return act('notice.del', { id: +d.ndel }, '알림을 지웠어요.').catch(() => {}); b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지워져요'; return; }
   if (d.ddel) { if (b.dataset.sure) return act('drug.del', { ym: d.ddel }, '지웠어요.').catch(() => {}); b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지워져요'; return; }
@@ -1795,9 +2006,8 @@ document.addEventListener('click', async e => {
   if (d.tdel) { if (tEd === +d.tdel) tEd = 0; return act('topic.del', { id: +d.tdel }, '주제를 지웠어요.').catch(() => {}); }
   if (b.id === 'tWard') return act('settings.save', { patch: { ward: !A.settings.ward } }, '감사나무 설정을 바꿨어요.', $('#tMsg')).catch(() => {});
   if (b.id === 'tRew') return act('settings.save', { patch: { rewOn: !A.settings.rewOn } }, A.settings.rewOn ? '공동 보상을 숨겼어요.' : '공동 보상을 보여 줘요.', $('#tMsg')).catch(() => {});
-  if (b.id === 'sAppr') { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); return; }
   if (b.id === 'sSave') {
-    const patch = { appr: $('#sAppr').getAttribute('aria-checked') === 'true', lim: +$('#sLim').value, ban: $('#sBan').value.split(',').map(s => s.trim()).filter(Boolean), sug: $('#sAw').value.split(',').map(s => s.trim()).filter(Boolean) };
+    const patch = { appr: false, lim: +$('#sLim').value, ban: $('#sBan').value.split(',').map(s => s.trim()).filter(Boolean) };
     return busy(b, () => act('settings.save', { patch }, '운영 규칙을 저장했어요.', $('#tMsg')).catch(() => {}));
   }
 });
@@ -1813,10 +2023,13 @@ $('#nKindAdd').addEventListener('click',()=>{const v=readKindEditor();if(v.lengt
 $('#nKindSave').addEventListener('click',async()=>{const v=readKindEditor(),m=$('#nKindStatus');if(!v.every(Boolean)||new Set(v).size!==v.length){m.textContent='종류 이름을 비우거나 중복할 수 없어요.';return;}if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){m.textContent='서버 업데이트가 필요해요. 관리자에게 문의해 주세요.';return;}try{await act('settings.save',{patch:{noticeKinds:v}});if(JSON.stringify(A.settings.noticeKinds)!==JSON.stringify(v))throw new Error('서버 저장을 확인하지 못했어요.');drawKindEditor(v);m.textContent='저장했어요.';}catch(e){m.textContent=e.message;}});
 $('#nAdm').addEventListener('change',async e=>{const el=e.target;if(!el.matches('[data-nedit]'))return;if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){toast('서버 업데이트가 필요해요.',1);DRAW.anews();return;}try{await act('notice.kind',{id:+el.dataset.nedit,k:+el.value},'공지 종류를 바꿨어요.');}catch(e){DRAW.anews();}});
 
+$('#mdBox').addEventListener('change', e => { if(e.target.id==='annualMonth') drawAnnualPraiseNotes(); });
 $('#fSel').addEventListener('change', e => { fval = e.target.value; DRAW.fame(); });
 $('#aM').addEventListener('change', DRAW.posts);
-$('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); drawAPosts(); aPreview(); });
-$('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { ed.posts.add(id); const p = A.posts.find(x => x.id === id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
+$('#aCriterion').addEventListener('change',drawAPosts);
+$('#aCandidateFilter').addEventListener('change',drawAPosts);
+$('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); $('#aCandidateFilter').value=''; drawAPosts(); aPreview(); });
+$('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { const p = A.posts.find(x => x.id === id); if(ed.type==='half' && $('#aWho').value.trim() && p.to!==$('#aWho').value.trim()){e.target.checked=false;toast('선정한 선생님의 마음만 선택해 주세요.',1);return;} ed.posts.add(id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
 $('#aHalf').addEventListener('change', e => { ed.type = e.target.checked ? 'half' : 'month'; ed.period = ''; ed.posts.clear(); DRAW.award(); });
 $('#aName').addEventListener('input', () => { autoPick(); document.querySelectorAll('[data-sug]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sug===$('#aName').value)); document.querySelectorAll('[data-icn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.icn === ed.icon)); document.querySelectorAll('[data-col]').forEach(x => x.setAttribute('aria-pressed', x.dataset.col === ed.color)); });
 $('#aForm').addEventListener('input', aPreview);
@@ -1879,6 +2092,51 @@ $('#tRewTxt').addEventListener('change', e => { const r = Object.assign({}, A.se
 $('#bKind').innerHTML += KINDS.map((k, i) => `<option value="${i}">${k}</option>`).join('');
 
 $('#fEb').innerHTML = laurel(0) + '<span>MOA · HALL OF FAME</span>' + laurel(1);
+
+let momentYears=[], momentDemo=[], momentSeq=0, momentEpoch=0;
+const momentFilters=Object.create(null);
+async function momentAPI(action, payload={}){
+ if(!DEMO) return api(action,{...payload,...(isAdminView()||preview?{pw}:{})});
+ const admin=role==='admin'&&isAdminView(), name=user?.name||'체험 직원';
+ if(action==='moments.list')return {years:[...new Set(momentDemo.map(x=>x.date.slice(0,4)))],items:momentDemo.filter(x=>(admin||!x.hidden)&&(!payload.year||x.date.startsWith(payload.year))&&(!payload.archive||x.date.slice(0,4)<TODAY().slice(0,4))&& (payload.archive||admin||!x.yearOnly)),next:null};
+ if(action==='moments.create'){if(payload.yearOnly&&!admin)throw Error('관리자 전용'); momentDemo.unshift({id:String(++momentSeq),name,date:payload.date||TODAY(),text:payload.text,photos:payload.photos.map(x=>({url:'data:image/jpeg;base64,'+x.data})),archived:!!payload.yearOnly,yearOnly:!!payload.yearOnly,mine:true,likes:0});return {};}
+ const x=momentDemo.find(x=>x.id===payload.id);if(!x)throw Error('게시물이 없어요.');
+ if(action==='moments.archive'&&admin)x.archived=payload.on;
+ else if(action==='moments.hide'&&admin)x.hidden=payload.on;
+ else if(action==='moments.delete'&&(admin||x.mine))momentDemo=momentDemo.filter(v=>v!==x);
+ else if(action==='moments.react'&&!x.hidden){x.reactions=x.reactions||{};if(x.selected)x.reactions[x.selected]=Math.max(0,(x.reactions[x.selected]||0)-1);x.selected=payload.on?payload.emoji:'';if(x.selected)x.reactions[x.selected]=(x.reactions[x.selected]||0)+1;}
+ else if(action==='moments.report'&&!x.hidden){x.hidden=true;x.report=payload.reason;}
+ else throw Error('권한이 없어요.');return {};
+}
+async function hydrateMomentPhotos(el,epoch){
+ const imgs=[...el.querySelectorAll('img[data-private-photo]:not([src])')];
+ for(const img of imgs){if(epoch!==momentEpoch||!img.isConnected)break;try{const headers={'Content-Type':'text/plain;charset=utf-8'},token=getToken();if(token)headers.Authorization='Bearer '+token;const r=await fetch(API_URL,{method:'POST',headers,cache:'no-store',body:JSON.stringify({action:'moments.photo',id:img.dataset.privatePhoto,...(isAdminView()||preview?{pw}:{})})});if(!r.ok||!r.headers.get('Content-Type')?.startsWith('image/jpeg'))throw Error('사진 조회 실패');const blob=await r.blob();if(epoch!==momentEpoch||!img.isConnected)break;const u=URL.createObjectURL(blob);img.onload=img.onerror=()=>URL.revokeObjectURL(u);img.src=u;}catch{img.alt='사진을 불러오지 못했어요.';}}
+}
+function momentPhotoURL(url){try{const u=new URL(url,location.href);return (u.protocol==='https:'||(DEMO&&/^data:image\/jpeg;base64,/.test(url)))?esc(u.href):'';}catch{return '';}}
+async function drawMoments(id, year='', archive=false, cursor=null){
+ const el=document.getElementById(id);if(!el)return;
+ const epoch=++momentEpoch, admin=id==='momentsAdmin', chosen=year||momentFilters[id]||TODAY().slice(0,4);
+ if(!cursor)el.innerHTML='<p class="moment-status">사진과 이야기를 불러오는 중…</p>';
+ try{
+  const result=await momentAPI('moments.list',{year:chosen,archive,limit:20,cursor});if(epoch!==momentEpoch||el.closest('.hidden'))return;
+  if(!result||!Array.isArray(result.items))throw Error('사진 기능 서버 연결이 필요해요.');
+  momentYears=Array.isArray(result.years)?result.years.filter(y=>/^\d{4}$/.test(y)):[];
+  if(archive){const fs=$('#fSel');for(const y of momentYears)if(!Array.from(fs.options).some(o=>o.value===y)){fs.add(new Option(y+'년',y));}}
+  const controls=archive?`<div class="story-intro"><span>OUR YEAR · ${esc(chosen)}</span><h3>함께한 우리의 ${esc(chosen)}년</h3><p>기억하고 싶은 것은 특별한 날만이 아니에요. 함께했던 모든 하루가 우리의 이야기가 됩니다.</p></div>`:`<div class="moment-controls"><label>연도 <select data-moment-year="${id}">${[...new Set([TODAY().slice(0,4),chosen,...momentYears])].sort().reverse().map(y=>`<option${y===chosen?' selected':''}>${esc(y)}</option>`).join('')}</select></label></div>`;
+  const cards=result.items.map(x=>`<article class="moment-card"><b>${esc(x.name||'병동 소식')}</b> <small>${esc(x.date||'')}</small>${!archive?`<details class="moment-menu"><summary aria-label="게시물 메뉴">···</summary><div>${!admin?`<button class="btn ghost" data-moment-action="report" data-mid="${esc(x.id)}">신고하기</button>`:''}${(admin||x.mine)?`<button class="btn ghost" data-moment-action="delete" data-mid="${esc(x.id)}">삭제하기</button>`:''}</div></details>`:''}${x.hidden?'<p>게시 중단</p>':''}${x.report&&admin?`<p>신고 이유: ${esc(x.report)}</p>`:''}<p>${esc(x.text||'')}</p>${(Array.isArray(x.photos)?x.photos:[]).map(p=>{if(!DEMO&&p.id)return `<img class="moment-photo" data-private-photo="${esc(p.id)}" alt="함께한 순간 사진">`;const u=momentPhotoURL(p.url);return u?`<img class="moment-photo" loading="lazy" referrerpolicy="no-referrer" src="${u}" alt="함께한 순간 사진">`:''}).join('')}<div class="moment-actions">${!archive&&!admin?`<details class="moment-react"><summary>${x.selected||'♡'} 공감하기 · ${Object.values(x.reactions||{}).reduce((a,b)=>a+(Number(b)||0),0)}</summary><div class="moment-actions">${['❤️','👏','😊','🥰','🎉'].map(e=>`<button class="btn ghost" aria-pressed="${x.selected===e}" style="${x.selected===e?'background:#e0f1e6;border-color:#11734f':''}" data-moment-action="react" data-emoji="${e}" data-on="${x.selected!==e}" data-mid="${esc(x.id)}">${e} ${Number(x.reactions?.[e])||0}</button>`).join('')}</div></details>`:''}${admin?`<button class="btn ghost" data-moment-action="hide" data-on="${!x.hidden}" data-mid="${esc(x.id)}">${x.hidden?'다시 게시':'숨기기'}</button>`:''}</div></article>`).join('');
+  const more=result.next?`<button class="btn ghost full" data-moment-more="${id}" data-year="${esc(chosen)}" data-cursor="${esc(result.next)}">더 보기</button>`:'';
+  if(cursor){el.querySelector('[data-moment-more]')?.remove();el.insertAdjacentHTML('beforeend',cards+more);}else el.innerHTML=controls+(cards||'<p class="empty">아직 등록된 이야기가 없어요.</p>')+more;
+   if(!DEMO)hydrateMomentPhotos(el,epoch);
+ }catch(e){if(epoch===momentEpoch)el.innerHTML='<p class="moment-status">사진 기능을 불러오지 못했어요. 서버 연결 또는 업데이트가 필요합니다.</p><button class="btn ghost" data-moment-retry="'+id+'">다시 시도</button>';}
+}
+DRAW.moments=()=>drawMoments('moments');DRAW.momentsAdmin=()=>drawMoments('momentsAdmin');
+function momentRefresh(){if(isAdminView())DRAW.momentsAdmin();else if(tab==='fame')DRAW.fame();else DRAW.moments();}
+function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${TODAY()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
+async function momentCompress(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024)throw Error('JPEG, PNG, WebP 15MB 이하만 가능해요.');const img=await createImageBitmap(f);try{const scale=Math.min(1,1440/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let blob;for(const quality of [.8,.65,.5,.35]){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',quality));if(blob&&blob.size<=500000)break;}if(!blob||blob.size>1500000)throw Error('사진 용량을 줄여 다시 시도해 주세요.');return {type:'image/jpeg',data:await fileToB64(blob)};}finally{img.close();}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='momentForm')return;e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=$('#momentMsg');if(btn.disabled)return;await busy(btn,async()=>{try{const files=[...$('#momentFiles').files],text=$('#momentText').value.trim();if(files.length>5)throw Error('사진은 최대 5장까지 등록할 수 있어요.');if(!text&&!files.length)throw Error('사진 또는 이야기 중 하나를 등록해 주세요.');if(!$('#momentConsent').checked)throw Error('개인정보 확인에 동의해 주세요.');const photos=[];for(const f of files)photos.push(await momentCompress(f));await momentAPI('moments.create',{date:$('#momentDate').value,text,photos,yearOnly:form.dataset.yearOnly==='true'});closeM();toast('등록했어요.');momentRefresh();}catch(e){msg.textContent=e.message;}});});
+document.addEventListener('change',e=>{const id=e.target.dataset.momentYear;if(id){momentFilters[id]=e.target.value;drawMoments(id);}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.momentNew)return momentCompose(d.momentNew==='year');if(d.momentRetry)return d.momentRetry==='yearStories'?DRAW.fame():drawMoments(d.momentRetry);if(d.momentMore)return drawMoments(d.momentMore,d.year,d.momentMore==='yearStories',d.cursor);if(!d.momentAction||b.disabled)return;let reason='';if(d.momentAction==='report'){reason=prompt('신고 이유를 입력해 주세요. (최대 300자)');if(reason===null)return;reason=reason.slice(0,300);}if(d.momentAction==='delete'&&!confirm('이 이야기를 삭제할까요?'))return;await busy(b,async()=>{try{await momentAPI('moments.'+d.momentAction,{id:d.mid,on:d.on==='true',reason,emoji:d.emoji});momentRefresh();}catch(e){toast(e.message,1);}});});
+
 async function start() {
   if (!DEMO && !loggedIn() && !isAdminView() && !pw) { $('#boot').classList.add('hidden'); openLogin(); return; }
   const c = store.get('cache', null); if (c && !DEMO && loggedIn()) { S = c; route(); }
