@@ -616,16 +616,32 @@ details.card>summary,.sum{font-weight:700}
  .hs .note{flex-basis:236px}
  .hello h1,.mhead{font-size:22px}
 }
+
+/* MOA 시상 화면 개선 */
+.hof{--cream:#faf8f2;--ivory:#fffdf7;--gold:#98732e;--goldL:#e3d3ac;background:var(--cream);padding:clamp(18px,4vw,40px)}
+.hofh{margin-bottom:20px}.hofh h2{font-size:clamp(25px,3.7vw,39px)}.per{margin-bottom:24px}.seg2{flex-wrap:wrap;justify-content:center;border-radius:14px}.seg2 button{padding:8px 12px;font-size:15px}.seg2 button[aria-pressed=true]{background:#11734f}.acard{background:var(--c,#e8f4ee);border:1px solid rgba(25,40,35,.14);border-radius:14px;min-height:190px;padding:22px;box-shadow:0 4px 12px #172d2110}.acard::before{display:none}.aic{background:#ffffffb8;box-shadow:none}.acard .aw{font-size:23px}.acard .ap{padding-top:10px}.mawards{margin-top:24px;padding:24px 16px;background:#164b40;border-radius:16px}.mawards .ttl{margin-bottom:14px}.mawards .ttl>svg{height:56px}.waitcert{padding:16px;border:0}.cert{background:#fffdf6}.swatch button{background:var(--c,#e8f4ee)}
+#v-award .card{border:1px solid #d1d6db}#aForm .bigstep{font-size:19px;margin-top:23px}#aForm input[type=text],#aForm textarea,#aForm select{border:1px solid #aebbb5;background:#fff;color:#191f28}#aForm .hint{color:#485a51}#aForm .chip{border:1px solid #aebbb5;min-height:48px;font-size:16px;padding:8px 14px}#aForm .chip[aria-pressed=true]{background:#11734f;color:#fff;border-color:#11734f}.optional{font-size:14px;color:#52645a;font-weight:500}.award-special{background:#e8f4ee;padding:12px;border-radius:10px}.award-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:20px}.award-actions .btn{min-height:54px}.award-news{background:#fbf7eb!important;border:1px solid #e3d3ac!important;border-radius:12px!important;padding:18px!important;margin:8px 0}.award-news .kind{color:#8b6929}.award-news .btn{margin-top:10px}.award-news p{color:#52645a}.moa-slogan{color:#315e4c;font-size:14px}
+@media(max-width:600px){.per{gap:6px}.seg2 button{font-size:13px;padding:6px 9px}.hof{padding:18px 12px}.acards{grid-template-columns:1fr}.award-actions{grid-template-columns:1fr 1fr}.moa-slogan{font-size:12px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<style>
+.moa-slogan{max-width:1080px;margin:auto;padding:0 20px 9px;color:var(--tealD);font-size:13px;font-weight:600;line-height:1.5;letter-spacing:-.02em}.news-filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:end}.news-filters label{margin:0;font-size:14px;flex:1;min-width:130px}.news-filters select,.news-filters input{width:100%;margin-top:4px}.news-total{color:var(--sub);font-size:14px;margin:8px 0}#nList .item,#nAdm .item{border-bottom:1px solid var(--line);padding:20px 0}#nList .item p,#nAdm .item p{color:var(--sub2)}.kind-edit-row{display:flex;gap:8px;align-items:center;margin:8px 0}.kind-edit-row input{flex:1}.kind-edit-row span{min-width:26px;color:var(--sub)}@media(max-width:600px){.moa-slogan{font-size:12px;padding-bottom:8px}.news-filters label{min-width:120px}}
+
+/* MOA 시상 화면 개선 */
+.hof{--cream:#faf8f2;--ivory:#fffdf7;--gold:#98732e;--goldL:#e3d3ac;background:var(--cream);padding:clamp(18px,4vw,40px)}
+.hofh{margin-bottom:20px}.hofh h2{font-size:clamp(25px,3.7vw,39px)}.per{margin-bottom:24px}.seg2{flex-wrap:wrap;justify-content:center;border-radius:14px}.seg2 button{padding:8px 12px;font-size:15px}.seg2 button[aria-pressed=true]{background:#11734f}.acard{background:var(--c,#e8f4ee);border:1px solid rgba(25,40,35,.14);border-radius:14px;min-height:190px;padding:22px;box-shadow:0 4px 12px #172d2110}.acard::before{display:none}.aic{background:#ffffffb8;box-shadow:none}.acard .aw{font-size:23px}.acard .ap{padding-top:10px}.mawards{margin-top:24px;padding:24px 16px;background:#164b40;border-radius:16px}.mawards .ttl{margin-bottom:14px}.mawards .ttl>svg{height:56px}.waitcert{padding:16px;border:0}.cert{background:#fffdf6}.swatch button{background:var(--c,#e8f4ee)}
+#v-award .card{border:1px solid #d1d6db}#aForm .bigstep{font-size:19px;margin-top:23px}#aForm input[type=text],#aForm textarea,#aForm select{border:1px solid #aebbb5;background:#fff;color:#191f28}#aForm .hint{color:#485a51}#aForm .chip{border:1px solid #aebbb5;min-height:48px;font-size:16px;padding:8px 14px}#aForm .chip[aria-pressed=true]{background:#11734f;color:#fff;border-color:#11734f}.optional{font-size:14px;color:#52645a;font-weight:500}.award-special{background:#e8f4ee;padding:12px;border-radius:10px}.award-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:20px}.award-actions .btn{min-height:54px}.award-news{background:#fbf7eb!important;border:1px solid #e3d3ac!important;border-radius:12px!important;padding:18px!important;margin:8px 0}.award-news .kind{color:#8b6929}.award-news .btn{margin-top:10px}.award-news p{color:#52645a}.moa-slogan{color:#315e4c;font-size:14px}
+@media(max-width:600px){.per{gap:6px}.seg2 button{font-size:13px;padding:6px 9px}.hof{padding:18px 12px}.acards{grid-template-columns:1fr}.award-actions{grid-template-columns:1fr 1fr}.moa-slogan{font-size:12px}}
+
+</style></head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
 <header class="top"><div class="in">
   <a class="brand" href="#home" aria-label="MOA 132병동 홈"><span class="wm">MOA</span><span class="ward">132병동</span></a>
   <nav class="tabs" id="tabs" role="tablist" aria-label="메뉴"></nav>
   <div id="topRight"></div>
-</div></header>
+</div><div class="moa-slogan">마음을 모아, 지식을 모아, 함께 성장하는 우리.</div></header>
 <div id="pvbar" class="pvbar hidden">직원에게 보이는 화면을 미리 보고 있어요 <button type="button" data-backadmin="1">관리자 화면으로 돌아가기</button></div>
 
 <main id="main">
@@ -702,7 +718,7 @@ details.card>summary,.sum{font-weight:700}
         <h2>우리 병동을 빛낸 선생님들</h2>
         <p>서로에게 힘이 되어 준 따뜻한 순간을 기억합니다.</p>
       </div>
-      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">월별</button><button type="button" data-fv="half">반기별</button><button type="button" data-fv="year">연도별</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
+      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">이달의 주인공</button><button type="button" data-fv="half">MOA AWARDS</button><button type="button" data-fv="year">명예의 기록</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
       <div class="sh"><h3 id="fHead">이달의 주인공</h3><span id="fSub"></span></div>
       <div id="fCards"></div>
       <div class="mawards" id="fAwards"></div>
@@ -712,7 +728,7 @@ details.card>summary,.sum{font-weight:700}
 
   <!-- 알림 -->
   <section id="v-news" class="hidden">
-    <div class="filter"><h2 class="mhead">병동 소식</h2><select id="nKind" aria-label="알림 종류"><option value="">전체</option></select></div>
+    <h2 class="mhead">병동 소식</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
     <div class="list" id="nList"></div>
   </section>
 
@@ -749,9 +765,10 @@ details.card>summary,.sum{font-weight:700}
   <section id="v-award" class="hidden">
     <div class="two">
       <form class="card" id="aForm" novalidate>
-        <h2 id="aFormT">상 주기</h2>
-        <div class="bigstep"><span class="step">1</span>어떤 마음에 상을 줄까요?</div>
-        <p class="hint" style="margin:0 0 8px">마음을 눌러 고르세요. 받는 분 이름이 저절로 채워져요.</p>
+        <h2 id="aFormT">시상하기</h2>
+<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">평소에는 선택하지 않아도 됩니다.</p>
+        <div class="bigstep"><span class="step">1</span>누구에게 상을 줄까요?</div>
+        <p class="hint" style="margin:0 0 8px">마음을 선택하면 받는 분 이름이 자동 입력됩니다. 이름을 직접 입력해도 됩니다.</p>
         <select id="aPer" aria-label="기간 고르기" style="margin-bottom:8px"></select>
         <div class="plist" id="aPosts"></div>
         <label for="aWho">받는 분</label>
@@ -759,17 +776,18 @@ details.card>summary,.sum{font-weight:700}
         <div class="bigstep"><span class="step">2</span>상 이름을 골라 주세요</div>
         <div class="chips" id="aSug"></div>
         <input type="text" id="aName" maxlength="20" placeholder="또는 직접 쓰기 (예: 밤번 수호천사상)" style="margin-top:10px">
-        <div class="bigstep"><span class="step">3</span>상을 주는 이유를 한 줄로 적어 주세요</div>
+        <div class="bigstep"><span class="step">3</span>시상 이유 <span class="optional">선택 사항</span></div>
+        <p class="hint" style="margin:0 0 8px">시상 이유는 작성하지 않아도 됩니다. 전하고 싶은 말이 있다면 자유롭게 남겨 주세요.</p>
         <input type="text" id="aReason" maxlength="60" placeholder="예: 응급 입원 때 말없이 함께해 줬어요">
         <h3>직원에게는 이렇게 보여요</h3>
         <div class="hof" style="padding:22px;border-radius:18px" id="aPrev"></div>
-        <button type="submit" class="btn gold full" id="aPub">발표하기</button>
-        <div class="msg" id="aMsg" role="status"></div>
-        <details class="more2"><summary class="sum">더 설정하기 (필요할 때만)</summary>
-          <label class="chk"><input type="checkbox" id="aHalf">반기 감사장(MOA AWARDS)으로 주기</label>
+        
+        
+        <details class="more2"><summary class="sum">추가 설정 (필요할 때만)</summary>
+          
           <label class="chk"><input type="checkbox" id="aShowName" checked>받는 분 이름 공개</label>
           <label class="chk"><input type="checkbox" id="aNotice" checked>발표할 때 알림에도 올리기</label>
-          <label for="aDetail">자세한 이유 (카드를 누르면 보여요)</label>
+          <label for="aDetail">추가로 전하고 싶은 말 (선택 사항)</label>
           <textarea id="aDetail" style="min-height:90px"></textarea>
           <label for="aGift">선물</label>
           <input type="text" id="aGift" placeholder="예: 커피 쿠폰">
@@ -777,11 +795,11 @@ details.card>summary,.sum{font-weight:700}
           <label>그림과 색 바꾸기 <span class="hint" style="font-weight:400">(상 이름에 맞춰 저절로 골라져요)</span></label>
           <div class="icons" id="aIcons"></div>
           <div class="swatch" id="aColors" style="margin-top:12px"></div>
-          <button type="button" class="btn ghost full" id="aSave">발표하지 않고 저장만 하기</button>
         </details>
+        <div class="award-actions"><button type="button" class="btn ghost" id="aSave">임시 저장</button><button type="submit" class="btn" id="aPub">발표하기</button></div><div class="msg" id="aMsg" role="status"></div>
       </form>
       <div>
-        <div class="card"><div class="row"><h2 style="margin:0">지금까지 준 상</h2><button type="button" class="btn ghost sm" id="aNew">새로 쓰기</button></div><div class="alist" id="aList" style="margin-top:14px"></div></div>
+        <div class="card"><div class="row"><h2 style="margin:0">수상 기록</h2><button type="button" class="btn ghost sm" id="aNew">새로 쓰기</button></div><div class="alist" id="aList" style="margin-top:14px"></div></div>
         <details class="card" style="margin-top:20px"><summary class="sum">참고: 선생님별 받은 마음 수</summary><p class="hint">관리자에게만 보여요. 상은 이 숫자로 저절로 정해지지 않아요.</p><table><tbody id="aRank"></tbody></table></details>
       </div>
     </div>
@@ -797,7 +815,7 @@ details.card>summary,.sum{font-weight:700}
         <label for="nBody">내용</label>
         <textarea id="nBody" placeholder="직원들에게 알릴 내용을 적어 주세요"></textarea>
         <label>종류</label>
-        <div class="chips" id="nKinds"></div>
+        <div class="chips" id="nKinds"></div><details class="more2"><summary class="sum">공지 종류 관리</summary><p class="hint">이름을 변경하면 기존 공지에도 반영됩니다. 기존 번호를 유지해 분류가 섞이지 않도록 합니다.</p><div id="nKindEditor"></div><div class="tbtn"><button type="button" class="btn ghost sm" id="nKindAdd">종류 추가</button><button type="button" class="btn sm" id="nKindSave">종류 저장</button></div><p id="nKindStatus" class="hint" role="status"></p></details>
         <details class="more2"><summary class="sum">파일 붙이기 · 맨 위 고정 (필요할 때만)</summary>
           <label for="nFile">파일 (한 개 10MB까지, 5개까지)</label>
           <input type="file" id="nFile" multiple>
@@ -818,7 +836,7 @@ details.card>summary,.sum{font-weight:700}
       </form>
     </div>
     <div class="two" style="margin-top:20px">
-      <div class="card adm-only"><h2>올린 알림</h2><div class="list" id="nAdm"></div></div>
+      <div class="card adm-only"><h2>올린 알림</h2><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
       <div class="card"><h2>올린 오늘의 약물</h2><div class="list" id="dAdm"></div></div>
     </div>
   </section>
@@ -853,7 +871,7 @@ details.card>summary,.sum{font-weight:700}
           <div class="set"><div><b>관리자가 보고 나서 게시</b><p>켜면 모든 마음이 '기다리는 마음'으로 들어와요.</p></div><button class="sw" type="button" id="sAppr" role="switch" aria-checked="false" aria-label="관리자가 보고 나서 게시"></button></div>
           <div class="set"><div><b>하루에 쓸 수 있는 마음 수</b></div><select id="sLim" style="width:auto"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
           <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>걸러낼 단어</b><p>이 단어가 들어간 마음은 바로 붙지 않고 기다려요. 쉼표로 구분해요.</p></div><input type="text" id="sBan"></div>
-          <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>상 이름 예시</b><p>상 주기에서 눌러 고를 수 있는 이름이에요. 쉼표로 구분해요.</p></div><input type="text" id="sAw"></div>
+          <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>상 이름 예시</b><p>시상하기에서 눌러 고를 수 있는 이름이에요. 쉼표로 구분해요.</p></div><input type="text" id="sAw"></div>
           <button class="btn full" type="button" id="sSave">운영 규칙 저장</button>
         </details>
       </div>
@@ -903,9 +921,9 @@ var MOA_BOOL = { awards: { showName: 1, giftShow: 1, paid: 1, pub: 1 }, notices:
 var MOA_DEFAULTS = {
   appr: false, lim: 3, ban: ['바보', '짜증', '싫다'],
   sug: ['이달의 칭찬왕','든든한 지원군상','걸어 다니는 백과사전상','인간 햇살상','마음의 비타민상','신규 지킴이상','최고의 팀플레이어상','우리 병동의 히어로상','소소하지만 확실한 감동상'],
-  goalH: {}, ward: true, rewOn: false, reward: {}
+  goalH: {}, ward: true, rewOn: false, reward: {}, noticeKinds: ['공지','교육 일정','이벤트','수상자 발표']
 };
-var MOA_SETTING_KEYS = ['appr','lim','ban','sug','goalH','ward','rewOn','reward'];
+var MOA_SETTING_KEYS = ['appr','lim','ban','sug','goalH','ward','rewOn','reward','noticeKinds'];
 
 function moaNorm(t, o) {
   Object.keys(MOA_NUM[t] || {}).forEach(function (c) { o[c] = o[c] === '' || o[c] == null ? 0 : Number(o[c]); });
@@ -949,7 +967,7 @@ function moaPerTxt(w) {
 }
 function moaAnnounce(db, w, today) {
   db.insert('notices', { id: db.nextId('notices'), k: 3, t: moaPerTxt(w) + ' ' + w.name + ' 발표',
-    b: (w.showName && w.who ? w.who + ' 선생님' : '우리 병동 선생님') + ', 축하드려요!\n' + w.reason + '\n\n명예의 전당에서 자세히 볼 수 있어요.',
+    b: (w.showName && w.who ? w.who + ' 선생님' : '우리 병동 선생님') + ', 축하드려요!' + (w.reason ? '\n' + w.reason : '') + '\n\n명예의 전당에서 자세히 볼 수 있어요.',
     d: today, pin: false, files: [] });
 }
 
@@ -963,7 +981,7 @@ function moaHandle(req, ctx) {
       posts: db.all('posts').filter(function (p) { return p.status === 'ok'; }).map(moaPublicPost),
       awards: db.all('awards').filter(function (w) { return w.pub; }).map(moaPublicAward),
       notices: db.all('notices'), drugs: db.all('drugs'), topics: db.all('topics'),
-      settings: { lim: st.lim, goalH: st.goalH, ward: st.ward, rewOn: st.rewOn, reward: st.reward, appr: st.appr },
+      settings: { lim: st.lim, goalH: st.goalH, ward: st.ward, rewOn: st.rewOn, reward: st.reward, appr: st.appr, noticeKinds: st.noticeKinds },
       trees: moaTrees(db, st, today)
     };
   }
@@ -1038,7 +1056,7 @@ function moaHandle(req, ctx) {
     };
     if (!rec.who) moaErr('받는 분 성함을 적어 주세요.');
     if (!rec.name) moaErr('상 이름을 골라 주세요.');
-    if (req.publish && !rec.reason) moaErr('발표하려면 상을 주는 이유를 한 줄 적어 주세요.');
+
     var old = w.id ? db.get('awards', 'id', +w.id) : null, wid;
     if (old) { wid = old.id; rec.pub = old.pub || !!req.publish; db.update('awards', 'id', wid, rec); }
     else { wid = db.nextId('awards'); rec.id = wid; rec.paid = false; rec.pub = !!req.publish; db.insert('awards', rec); }
@@ -1047,7 +1065,7 @@ function moaHandle(req, ctx) {
   }
   if (a === 'award.pub') {
     var wp = db.get('awards', 'id', +req.id); if (!wp) moaErr('상을 찾을 수 없어요.');
-    if (req.on && !wp.reason) moaErr('상을 주는 이유가 비어 있어요. 고치기에서 적은 뒤 발표해 주세요.');
+
     db.update('awards', 'id', wp.id, { pub: !!req.on });
     if (req.on && !wp.pub && req.notify) moaAnnounce(db, db.get('awards', 'id', wp.id), today);
     return { ok: 1 };
@@ -1062,11 +1080,12 @@ function moaHandle(req, ctx) {
   if (a === 'notice.save') {
     var t = moaStr(req.t, 60), b = moaText(req.b, 2000), nk = +req.k;
     if (!t) moaErr('제목을 적어 주세요.');
-    if (!(nk >= 0 && nk <= 3)) nk = 0;
+    if (!Number.isInteger(nk) || nk < 0 || nk >= st.noticeKinds.length) moaErr('공지 종류를 확인해 주세요.');
     var files = (req.files || []).slice(0, 5).map(function (f) { return ctx.upload(f); });
     db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files });
     return { files: files.length };
   }
+  if (a === 'notice.kind') { var nn = db.get('notices', 'id', +req.id), kk = +req.k; if (!nn || !Number.isInteger(kk) || kk < 0 || kk >= st.noticeKinds.length) moaErr('공지 또는 종류를 확인해 주세요.'); db.update('notices', 'id', nn.id, { k: kk }); return { ok: 1 }; }
   if (a === 'notice.pin') { var n0 = db.get('notices', 'id', +req.id); if (n0) db.update('notices', 'id', n0.id, { pin: !n0.pin }); return { ok: 1 }; }
   if (a === 'notice.del') { db.remove('notices', 'id', +req.id); return { ok: 1 }; }
 
@@ -1085,6 +1104,7 @@ function moaHandle(req, ctx) {
     Object.keys(patch).forEach(function (key) {
       if (MOA_SETTING_KEYS.indexOf(key) < 0) return;
       var v = patch[key];
+      if (key === 'noticeKinds') { if (!Array.isArray(v) || v.length < st.noticeKinds.length || v.length > 20) moaErr('공지 종류는 기존 항목을 유지하며 최대 20개까지 설정해 주세요.'); v = v.map(function(x){return moaStr(x,24);}); if (v.some(function(x){return !x;}) || new Set(v).size !== v.length) moaErr('공지 종류 이름은 비워 두거나 중복할 수 없어요.'); }
       if (key === 'lim') v = Math.max(1, Math.min(10, +v || 3));
       if (key === 'ban' || key === 'sug') v = (v || []).map(function (x) { return moaStr(x, 24); }).filter(Boolean).slice(0, 40);
       if (key === 'appr' || key === 'ward' || key === 'rewOn') v = !!v;
@@ -1179,6 +1199,13 @@ const DEMO = !API_URL;
 const DICT_URL = 'https://sch-guide.github.io/132-/';
 const KINDS = ['칭찬', '감사', '응원', '격려'];
 const NKINDS = ['공지', '교육 일정', '이벤트', '수상자 발표'];
+function noticeKinds(adm=false){const v=(adm?A:S)?.settings?.noticeKinds;return Array.isArray(v)&&v.length>=4?v:NKINDS;}
+function noticeLabel(k,adm=false){return noticeKinds(adm)[k] || '기타';}
+function noticeFilters(monthId,kindId,rows,adm=false){const m=$('#'+monthId),k=$('#'+kindId),oldM=m.value,oldK=k.value;const ms=[...new Set([NOW(),...rows.map(n=>String(n.d).slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))])].sort().reverse();m.innerHTML='<option value="">전체 기간</option>'+ms.map(x=>`<option value="${x}">${ymTxt(x)}${x===NOW()?' (이번 달)':''}</option>`).join('');m.value=m.dataset.ready?(ms.includes(oldM)?oldM:''):NOW();m.dataset.ready='1';k.innerHTML='<option value="">전체 종류</option>'+noticeKinds(adm).map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');k.value=oldK;}
+function noticeMatch(n,m,k,q=''){return (!m||String(n.d).slice(0,7)===m)&&(!k||+n.k===+k)&&(!q||[n.t,n.b,...(n.files||[]).map(f=>f.name)].join(' ').toLowerCase().includes(q.toLowerCase()));}
+function drawKindEditor(values){$('#nKindEditor').innerHTML=values.map((x,i)=>`<div class="kind-edit-row"><span>${i+1}</span><input type="text" maxlength="24" aria-label="공지 종류 ${i+1}" value="${esc(x)}"></div>`).join('');}
+function readKindEditor(){return [...$('#nKindEditor').querySelectorAll('input')].map(x=>x.value.trim());}
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
@@ -1211,7 +1238,7 @@ const userIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const ICONS={crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="m7 10 7 7"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5M18 15c2 .5 3 2 3 4"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',heart:'<path d="M12 20s-7-4.4-8.8-8.6C1.9 8.2 4 5 7.2 5c1.9 0 3.4 1 4.8 2.8C13.4 6 14.9 5 16.8 5 20 5 22.1 8.2 20.8 11.4 19 15.6 12 20 12 20z"/>',sparkle:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5M12 11v6M10 14h4"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.star}</svg>`;
 const COLORS={peach:['#ffe4d6','#3a2620','#c2410c','#fdba8c'],mint:['#d9f2e8','#18332d','#0f766e','#7dd3c0'],lemon:['#fff3bf','#36301a','#a16207','#fcd34d'],lavender:['#ebe4ff','#2a2640','#6d28d9','#c4b5fd'],sky:['#dbeeff','#1c2c3e','#1d4ed8','#93c5fd'],pink:['#ffe0ec','#3a2230','#be185d','#f9a8d4'],sage:['#e4eed6','#263020','#4d7c0f','#bef264'],apricot:['#ffe8c2','#3a2e1c','#b45309','#fdba74']};
-const cv=k=>{const c=COLORS[k]||COLORS.mint;return `--c:light-dark(${c[0]},${c[1]});--ac:light-dark(${c[2]},${c[3]})`};
+const cv=k=>{const c=COLORS[k]||COLORS.mint;return `--c:${c[0]};--ac:${c[2]}`};
 
 /* 감사나무 그림: 잎 자리 고정, 채운 비율만큼 색칠 */
 const SLOTS=(()=>{const a=[];let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;
@@ -1257,10 +1284,10 @@ const whoTxt=a=>a.showName&&a.who?`${a.who} 선생님`:'우리 병동 선생님'
 const giftTxt=a=>a.gift&&a.giftShow?`${a.gift} · ${a.paid?'전달 완료':'전달 준비 중'}`:'';
 const acardHTML=(a,prev)=>`<button type="button" class="acard" style="${cv(a.color)}"${prev?' tabindex="-1"':` data-open="${a.id}"`} aria-label="${esc(a.name)} ${esc(whoTxt(a))} 자세히 보기">
   <div class="aic">${ico(a.icon)}</div><div class="an">${esc(a.name||'상 이름')}</div><div class="aw">${esc(whoTxt(a))}</div>
-  <p class="ar">${esc(a.reason||'선정 사유 한 줄')}</p><div class="ap"><span>${perTxt(a)}</span>${giftTxt(a)?`<b>${esc(giftTxt(a))}</b>`:''}</div></button>`;
+  ${a.reason?`<p class="ar">${esc(a.reason)}</p>`:''}<div class="ap"><span>${perTxt(a)}</span>${giftTxt(a)?`<b>${esc(giftTxt(a))}</b>`:''}</div></button>`;
 const certHTML=(a,prev)=>`<button type="button" class="cert"${prev?' tabindex="-1"':` data-open="${a.id}"`} aria-label="${esc(a.name)} ${esc(whoTxt(a))} 감사장 자세히 보기">
   ${wreath(a.icon)}<div class="lbl">감사장</div><div class="rb">${esc(a.name||'상 이름')}</div><div class="nm">${esc(whoTxt(a))}</div><div class="pd">${perTxt(a)}</div>
-  <p class="rs">${esc(a.reason||'선정 사유 한 줄')}</p><div class="sig"><span>${perTxt(a)} · 132병동 일동${giftTxt(a)?`<br><b>${esc(giftTxt(a))}</b>`:''}</span>${seal}</div></button>`;
+  ${a.reason?`<p class="rs">${esc(a.reason)}</p>`:''}<div class="sig"><span>${perTxt(a)} · 132병동 일동${giftTxt(a)?`<br><b>${esc(giftTxt(a))}</b>`:''}</span>${seal}</div></button>`;
 const emptySVG='<svg viewBox="0 0 280 170" aria-hidden="true"><ellipse cx="140" cy="158" rx="110" ry="9" fill="var(--goldL)" opacity=".5"/><g transform="rotate(-8 80 90)"><rect x="40" y="50" width="78" height="78" rx="6" fill="var(--note)"/><path d="M54 76h48M54 90h40M54 104h30" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g><g transform="rotate(6 200 86)"><rect x="160" y="46" width="78" height="78" rx="6" fill="var(--note2)"/><path d="M174 72h48M174 86h36" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g><rect x="102" y="30" width="78" height="96" rx="6" fill="var(--note3)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="141" cy="30" r="7" fill="var(--pin)"/><path d="M141 92s-15-9-15-19c0-6 6-9 10-6 2 1 4 3 5 5 1-2 3-4 5-5 4-3 10 0 10 6 0 10-15 19-15 19z" fill="var(--rib)" opacity=".85"/><path d="M60 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM224 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--gold)"/></svg>';
 const emptyHTML=()=>`<div class="hempty">${emptySVG}<p class="l1">우리 병동의 다음 주인공을 기다리고 있어요.</p><p class="l2">작은 감사가 모여 특별한 이야기가 됩니다.</p><button class="btn" data-t="write">마음 전하기</button></div>`;
 
@@ -1335,7 +1362,7 @@ const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
   staff: [['home', '홈'], ['share', '마음'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
-  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '상 주기'], ['anews', '알림 · 자료'], ['set', '설정']],
+  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상하기'], ['anews', '알림 · 자료'], ['set', '설정']],
   edu: [['anews', '오늘의 약물']]
 };
 
@@ -1494,7 +1521,7 @@ DRAW.home = () => {
   $('#hNotes').innerHTML = l.length ? l.map((p, i) => noteHTML(p, i)).join('') : '<p class="empty">아직 마음이 없어요. 첫 마음을 남겨 주세요.</p>';
   const d = S.drugs.find(x => x.ym === NOW());
   $('#hLib').innerHTML = `<button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button><button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button>`;
-  $('#hNews').innerHTML = sortN().slice(0, 3).map(x => `<button class="li" data-t="news"><div><span class="ltag">${x.pin ? '고정 · ' : ''}${NKINDS[x.k]}</span><b>${esc(x.t)}${!seen.has(x.id) ? ' <i class="dot" aria-label="새 글"></i>' : ''}</b><small>${md(x.d)}</small></div>${chevR}</button>`).join('') || '<p class="empty sm">새 소식이 없어요.</p>';
+  $('#hNews').innerHTML = sortN().slice(0, 3).map(x => `<button class="li" data-t="news"><div><span class="ltag">${x.pin ? '고정 · ' : ''}${esc(noticeLabel(x.k))}</span><b>${esc(x.t)}${!seen.has(x.id) ? ' <i class="dot" aria-label="새 글"></i>' : ''}</b><small>${md(x.d)}</small></div>${chevR}</button>`).join('') || '<p class="empty sm">새 소식이 없어요.</p>';
 };
 DRAW.share = () => {
   fillMonths($('#bMonth')); const m = $('#bMonth').value, k = $('#bKind').value, t = $('#bTo').value;
@@ -1528,8 +1555,8 @@ function filesHTML(fs) {
   if (!fs || !fs.length) return '';
   return `<div class="files">${fs.map(f => /^(https:|blob:)/.test(f.url) ? `<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></a>` : `<span class="file">${clip}<span>${esc(f.name)}</span></span>`).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
-function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}"><div><h4><span class="kind">${NKINDS[n.k]}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p></div>${adm ? `<div class="tbtn"><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
-DRAW.news = () => { const k = $('#nKind').value; const l = sortN().filter(n => k === '' || n.k === +k); $('#nList').innerHTML = l.length ? l.map(n => newsItem(n)).join('') : '<p class="empty">아직 알림이 없어요.</p>'; };
+function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${noticeKinds(true).map((x,i)=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
+DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 소식이 없어요.</p>'; };
 
 /* 명예의 전당 */
 function fOpts() {
@@ -1546,18 +1573,18 @@ DRAW.fame = () => {
   const pub = S.awards;
   const inR = a => fv === 'month' ? a.period === fval : fv === 'half' ? half(a.period + '-01') === fval : a.period.slice(0, 4) === fval;
   const mc = pub.filter(a => a.type === 'month' && inR(a)).sort((x, y) => y.period.localeCompare(x.period) || x.id - y.id);
-  $('#fHead').textContent = { month: '이달의 주인공', half: '이 반기의 주인공들', year: '올해의 주인공들' }[fv];
+  $('#fHead').textContent = { month: '이달의 주인공', half: '함께한 시간, 특별한 감사', year: '올해의 주인공들' }[fv];
   $('#fSub').textContent = o.find(x => x[0] === fval)[1];
   $('#fCards').innerHTML = mc.length ? `<div class="acards">${mc.map(a => acardHTML(a)).join('')}</div>` : emptyHTML();
   const hs = fv === 'month' ? [half(fval + '-01')] : fv === 'half' ? [fval] : [fval + 'H1', fval + 'H2'];
-  let hc = pub.filter(a => a.type === 'half' && hs.includes(a.period)), note = '한 반기 동안 병동을 빛낸 선생님께 드리는 감사장이에요.';
-  if (!hc.length && fv !== 'year') {
-    const pv = pub.filter(a => a.type === 'half' && a.period < hs[0]).sort((x, y) => y.period.localeCompare(x.period))[0];
-    if (pv) { hc = pub.filter(a => a.type === 'half' && a.period === pv.period); note = `${hTxt(hs[0])} 시상은 반기가 끝나면 발표돼요. 가장 최근 수상을 보여 드려요.`; }
-  }
-  $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>반기별 MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 반기가 끝나면 발표돼요.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
+  let hc = pub.filter(a => a.type === 'half' && hs.includes(a.period)), note = '함께한 시간, 특별한 감사.';
+  $('#fHead').parentElement.classList.toggle('hidden',fv==='half');
+  $('#fCards').classList.toggle('hidden',fv==='half');
+  $('#fAwards').classList.toggle('hidden',fv==='month');
+  $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
   const tr = (S.trees || []).filter(r => /^\d{4}-\d{2}$/.test(r.h) && (fv === 'month' ? r.h === fval : fv === 'half' ? half(r.h + '-01') === fval : r.h.startsWith(fval)));
   requestAnimationFrame(() => paintTrees());
+  $('#fTrees').classList.toggle('hidden',fv!=='year');
   $('#fTrees').innerHTML = tr.length ? `<div class="sh" style="margin-top:48px"><h3>감사나무 기록</h3><span>달마다 함께 키운 나무예요</span></div><div class="trees">${tr.map(r => `<div class="trec">${treeBox(r.n, r.goal, r.h, 'sm')}<b>${mTxt(r.h)} · ${mTree(r.h).name}</b><span>마음 ${r.n}건 · 목표 ${r.goal}건</span><br>${r.n >= r.goal ? `<span class="ok">나무 완성${r.reward ? ' · ' + esc(r.reward) : ''}</span>` : `<span>${Math.round(r.n / r.goal * 100)}%까지 자랐어요</span>`}</div>`).join('')}</div>` : '';
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
@@ -1566,8 +1593,8 @@ function openAward(id) {
   const a = S.awards.find(x => x.id === +id); if (!a) return;
   const ps = (a.posts || []).map(i => S.posts.find(p => p.id === i)).filter(Boolean);
   openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
-   <div class="hd" style="${cv(a.color)}"><div class="aic">${ico(a.icon)}</div><div><div class="an">${esc(a.name)}</div><div class="nm" id="mdT">${esc(whoTxt(a))}</div><div class="hint" style="margin:2px 0 0">${perTxt(a)}${a.type === 'half' ? ' · 반기별 MOA AWARDS' : ' · 이달의 특별상'}</div></div></div>
-   <h3 style="margin-top:0">선정 사유</h3><p class="why">${esc(a.detail || a.reason)}</p>
+   <div class="hd" style="${cv(a.color)}"><div class="aic">${ico(a.icon)}</div><div><div class="an">${esc(a.name)}</div><div class="nm" id="mdT">${esc(whoTxt(a))}</div><div class="hint" style="margin:2px 0 0">${perTxt(a)}${a.type === 'half' ? ' · MOA AWARDS' : ' · 이달의 특별상'}</div></div></div>
+   ${(a.detail || a.reason)?`<h3 style="margin-top:0">시상 이유</h3><p class="why">${esc(a.detail || a.reason)}</p>`:''}
    ${giftTxt(a) ? `<p class="hint">선물: ${esc(giftTxt(a))}</p>` : ''}
    <h3>선정 근거가 된 마음</h3>${ps.length ? `<div class="board">${ps.map((p, i) => noteHTML(p, i, 1)).join('')}</div>` : '<p class="hint">이 상은 한동안의 모습을 보고 드렸어요.</p>'}`);
 }
@@ -1622,7 +1649,7 @@ function aPreview() { const v = Object.assign(formVal(), { paid: false }); $('#a
 function resetForm(o = {}) {
   ed = Object.assign({ id: 0, type: 'month', period: NOW(), posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 }, o);
   ['aWho', 'aName', 'aReason', 'aDetail', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aShowName').checked = true; $('#aGiftShow').checked = false; $('#aNotice').checked = true;
-  $('#aFormT').textContent = '상 주기';
+  $('#aFormT').textContent = '시상하기';
 }
 function loadForm(a) {
   resetForm({ id: a.id, type: a.type, period: a.period, posts: new Set(a.posts || []), icon: a.icon, color: a.color, manual: 1 });
@@ -1650,7 +1677,7 @@ DRAW.award = () => {
   $('#aPer').innerHTML = o.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('#aPer').value = ed.period;
   drawAPosts();
   $('#wNames2').innerHTML = [...new Set(A.posts.filter(p => p.to).map(p => p.to))].map(n => `<option value="${esc(n)}">`).join('');
-  $('#aSug').innerHTML = (A.settings.sug || []).map(s => `<button type="button" class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#aSug').innerHTML = (A.settings.sug || []).map(s => `<button type="button" class="chip" data-sug="${esc(s)}" aria-pressed="${s===$('#aName').value}">${esc(s)}</button>`).join('');
   $('#aIcons').innerHTML = Object.keys(ICONS).map(k => `<button type="button" data-icn="${k}" aria-pressed="${k === ed.icon}" aria-label="그림 ${k}">${ico(k)}</button>`).join('');
   $('#aColors').innerHTML = Object.keys(COLORS).map(k => `<button type="button" data-col="${k}" aria-pressed="${k === ed.color}" style="${cv(k)}" aria-label="색 ${k}"></button>`).join('');
   aPreview();
@@ -1661,8 +1688,8 @@ DRAW.award = () => {
 
 /* 알림 · 자료 */
 DRAW.anews = () => {
-  $('#nKinds').innerHTML = NKINDS.map((t, i) => `<button type="button" class="chip" data-nk="${i}" aria-pressed="${i === nK}">${t}</button>`).join('');
-  if (A.notices) $('#nAdm').innerHTML = A.notices.length ? A.notices.slice().sort((a, b) => (b.pin - a.pin) || b.id - a.id).map(n => newsItem(n, 1)).join('') : '<p class="empty">올린 알림이 없어요.</p>';
+  $('#nKinds').innerHTML = noticeKinds(true).map((t, i) => `<button type="button" class="chip" data-nk="${i}" aria-pressed="${i === nK}">${esc(t)}</button>`).join(''); if(A.notices){noticeFilters('nAdmMonth','nAdmKind',A.notices,true); if(!$('#nKindEditor').children.length)drawKindEditor(noticeKinds(true));}
+  if (A.notices) $('#nAdm').innerHTML = A.notices.length ? A.notices.filter(n=>noticeMatch(n,$('#nAdmMonth').value,$('#nAdmKind').value)).sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d)||b.id-a.id).map(n => newsItem(n, 1)).join('') : '<p class="empty">올린 알림이 없어요.</p>';
   if (!$('#dYm').value) $('#dYm').value = NOW();
   const l = A.drugs.slice().sort((a, b) => b.ym.localeCompare(a.ym));
   $('#dAdm').innerHTML = l.length ? l.map(d => drugHTML(d, 1)).join('') : '<p class="empty">아직 올린 자료가 없어요.</p>';
@@ -1696,7 +1723,8 @@ async function saveAward(publish) {
   const v = formVal(), btn = publish ? $('#aPub') : $('#aSave');
   if (!v.who) return say($('#aMsg'), '받는 분 성함을 적어 주세요.');
   if (!v.name) return say($('#aMsg'), '상 이름을 골라 주세요.');
-  if (publish && !v.reason) return say($('#aMsg'), '발표하려면 상을 주는 이유를 한 줄 적어 주세요.');
+
+  if (publish && !AW().find(a=>a.id===ed.id && a.pub) && !window.confirm(`${v.who} 선생님의 '${v.name}'을(를) 발표할까요?`)) return;
   await busy(btn, async () => {
     const r = await act('award.save', { award: v, publish, notify: $('#aNotice').checked }).catch(() => null);
     if (!r) return;
@@ -1776,12 +1804,18 @@ window.addEventListener('hashchange', route);
 let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => paintTrees(), 150); });
 $('#bMonth').addEventListener('change', DRAW.share); $('#bKind').addEventListener('change', DRAW.share); $('#bTo').addEventListener('change', DRAW.share);
 $('#nKind').addEventListener('change', DRAW.news);
+$('#nMonth').addEventListener('change',DRAW.news);$('#nQuery').addEventListener('input',DRAW.news);
+$('#nAdmMonth').addEventListener('change',DRAW.anews);$('#nAdmKind').addEventListener('change',DRAW.anews);
+$('#nKindAdd').addEventListener('click',()=>{const v=readKindEditor();if(v.length<20)drawKindEditor([...v,'']);});
+$('#nKindSave').addEventListener('click',async()=>{const v=readKindEditor(),m=$('#nKindStatus');if(!v.every(Boolean)||new Set(v).size!==v.length){m.textContent='종류 이름을 비우거나 중복할 수 없어요.';return;}if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){m.textContent='서버 업데이트가 필요해요. 관리자에게 문의해 주세요.';return;}try{await act('settings.save',{patch:{noticeKinds:v}});if(JSON.stringify(A.settings.noticeKinds)!==JSON.stringify(v))throw new Error('서버 저장을 확인하지 못했어요.');drawKindEditor(v);m.textContent='저장했어요.';}catch(e){m.textContent=e.message;}});
+$('#nAdm').addEventListener('change',async e=>{const el=e.target;if(!el.matches('[data-nedit]'))return;if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){toast('서버 업데이트가 필요해요.',1);DRAW.anews();return;}try{await act('notice.kind',{id:+el.dataset.nedit,k:+el.value},'공지 종류를 바꿨어요.');}catch(e){DRAW.anews();}});
+
 $('#fSel').addEventListener('change', e => { fval = e.target.value; DRAW.fame(); });
 $('#aM').addEventListener('change', DRAW.posts);
 $('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); drawAPosts(); aPreview(); });
 $('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { ed.posts.add(id); const p = A.posts.find(x => x.id === id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
 $('#aHalf').addEventListener('change', e => { ed.type = e.target.checked ? 'half' : 'month'; ed.period = ''; ed.posts.clear(); DRAW.award(); });
-$('#aName').addEventListener('input', () => { autoPick(); document.querySelectorAll('[data-icn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.icn === ed.icon)); document.querySelectorAll('[data-col]').forEach(x => x.setAttribute('aria-pressed', x.dataset.col === ed.color)); });
+$('#aName').addEventListener('input', () => { autoPick(); document.querySelectorAll('[data-sug]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sug===$('#aName').value)); document.querySelectorAll('[data-icn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.icn === ed.icon)); document.querySelectorAll('[data-col]').forEach(x => x.setAttribute('aria-pressed', x.dataset.col === ed.color)); });
 $('#aForm').addEventListener('input', aPreview);
 $('#aForm').addEventListener('submit', e => { e.preventDefault(); saveAward(true); });
 $('#wTxt').addEventListener('input', e => $('#wCnt').textContent = `${e.target.value.length} / 200`);
@@ -1840,7 +1874,7 @@ $('#tRewTxt').addEventListener('change', e => { const r = Object.assign({}, A.se
 
 /* ===================== 시작 ===================== */
 $('#bKind').innerHTML += KINDS.map((k, i) => `<option value="${i}">${k}</option>`).join('');
-$('#nKind').innerHTML += NKINDS.map((k, i) => `<option value="${i}">${k}</option>`).join('');
+
 $('#fEb').innerHTML = laurel(0) + '<span>MOA · HALL OF FAME</span>' + laurel(1);
 async function start() {
   if (!DEMO && !loggedIn() && !isAdminView() && !pw) { $('#boot').classList.add('hidden'); openLogin(); return; }
