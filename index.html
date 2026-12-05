@@ -628,6 +628,8 @@ details.card>summary,.sum{font-weight:700}
 .annual-winner{background:#fff5d8;border:1px solid #e5c983;border-radius:16px;padding:24px;color:#30291d;display:grid;gap:8px}.annual-winner .aic{color:#986b1c;background:#fffdf6}.annual-winner .an{color:#986b1c}.annual-winner .aw{font-size:24px;font-weight:800}.annual-winner p{margin:4px 0}.annual-winner .ap{font-size:14px;color:#746247}.annual-wait{padding:22px;border:1px solid #e5d6b0;border-radius:12px;background:#fffdf6;color:#62563d}.annual-wait p{margin:4px 0}.annual-half{margin-top:28px}.annual-half h4{text-align:center;font-size:18px;color:#f3dc9a;margin:0 0 14px}
 
 button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}button.annual-winner:hover{border-color:#aa812d}.annual-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.annual-months button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;min-height:60px;font:inherit;color:var(--ink)}.annual-months button span,.annual-months button b{display:block}.annual-months button[aria-pressed=true]{border-color:var(--brand);background:var(--tealL)}#annualNotes{margin-top:14px}.modal .annual-winner{padding-right:42px}
+
+.ed-deadline-info{padding:14px 0 4px}.ed-deadline-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.ed-deadline-line span{font-size:15px;color:#596a63;font-weight:600}.ed-deadline-line strong{font-size:22px;color:#173f32}.ed-deadline-info .hint{margin:8px 0 12px}.ed-deadline-status{display:inline-flex;align-items:center;border-radius:8px;padding:8px 13px;font-size:16px;font-weight:700}.ed-deadline-status.complete{background:#e3f1e9;color:#126e50}.ed-deadline-status.waiting{background:#f0f2f3;color:#58636b}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -775,7 +777,28 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 @media(max-width:650px){#yearStories .bookleaf{height:500px;padding:24px 16px 30px}#yearStories .snapshot img{height:230px}#yearStories .story-copy{max-height:115px}#yearStories .book-stage{padding:9px 8px 20px}#yearStories .bookleaf h3{font-size:22px}}
 
 </style>
-</head>
+<style>.bookleaf .snapshot img{object-fit:cover}</style>
+<style>
+#rvWork{display:block} #rvOld[hidden],#rvWork[hidden],#reviewHub[hidden],#aForm[hidden],#rvRecordCard[hidden]{display:none!important}.review-switch{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.review-switch>*{flex:1;min-width:135px}.review-person{border:1px solid #dbe3de;border-radius:16px;padding:18px;margin:12px 0;background:white}.review-person h3{margin:0 0 5px;font-size:1.2rem}.review-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.review-counts div{text-align:center;border-radius:9px;padding:10px 3px;color:#26362d}.review-counts b{display:block;font-size:1.35rem}.review-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px;margin:18px 0}.review-notes .note{min-width:0;transform:none}.review-chosen{background:#eef4ef;border-radius:12px;padding:16px;line-height:1.7}.review-chosen strong{font-size:1.25rem}#aSug .chip{background:#f4f6f4;color:#30483b;border:1px solid #d7e0d9;padding:12px 15px}#aSug .chip[aria-pressed=true]{background:#17694c;color:white}#aSug svg{display:none}#rvRecordCard #aList{max-height:none}
+</style><style> #v-posts .pm-tools,#v-award .pm-tools{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0} .pm-tools>*{flex:1;min-width:140px} #aBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start} #aBody .pm-card{border:1px solid #e1e5e3;border-left:5px solid var(--pm);background:white;padding:20px;border-radius:14px;min-width:0} .pm-k0{--pm:#d3b254;--pm-bg:#fff5d6}.pm-k1{--pm:#d49b81;--pm-bg:#fbe8dc}.pm-k2{--pm:#83ad8e;--pm-bg:#e8f3e8}.pm-k3{--pm:#a99bc8;--pm-bg:#eee8f7} .pm-kind{background:var(--pm-bg);color:#26382e!important;padding:5px 10px;border-radius:20px;font-weight:700}.pm-date{margin-left:auto}.pm-message{font-size:1.13rem!important;line-height:1.75!important;white-space:pre-wrap;margin:16px 0!important;overflow-wrap:anywhere}.pm-sender{background:none!important;padding:0!important;margin:8px 0 16px!important;font-size:.95rem}.pm-award{background:#146b4e!important;color:white!important;border-color:#146b4e!important} #rvWork{grid-template-columns:minmax(0,1fr)!important} #rvWork[hidden],#reviewHub[hidden],#rvRecordCard[hidden],#aForm[hidden],#rvOld[hidden]{display:none!important} #rvWork>div:has(#rvRecordCard[hidden]){display:none} #rvRecordCard .arow{margin-bottom:12px} #v-award .review-person{padding:14px;display:block} #v-award .review-counts{display:none} #v-award .review-person .btn{margin-top:10px;margin-right:8px} @media(max-width:780px){#aBody{grid-template-columns:1fr} .pm-tools>*{min-width:125px} #aBody .pm-card{padding:16px}} </style><style>
+#aBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px;max-width:950px;margin:auto}#aBody .pm-card{border:1px solid #e5e8e6;border-left:4px solid var(--pm);padding:22px 24px;box-shadow:none;background:#fff}#aBody .tp{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#aBody .tp>b{font-size:1.25rem}#aBody .pm-message{font-size:1.2rem!important;line-height:1.65!important;margin:13px 0!important;color:#202722}#aBody .pm-sender{color:#67716b;font-size:.9rem;margin:6px 0!important}#aBody .tbtn{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:6px}#aBody .pm-award{order:-1;min-width:112px;min-height:44px}#aBody .simple-hide{background:transparent!important;border:0!important;color:#7b6a67!important;padding:8px!important;font-size:.9rem}#v-posts .filter,#aFs,.simple-search,#pmCount{max-width:950px;margin-left:auto;margin-right:auto}#aFs{display:flex;flex-wrap:wrap;gap:6px}#aFs button{flex:0 1 auto;min-height:44px} .simple-search{margin-top:12px;margin-bottom:8px;color:#52645a}.simple-search summary{cursor:pointer;font-size:.95rem;padding:8px 0}.simple-search .pm-tools{margin-top:8px}#rvRecordCard,#aForm{max-width:820px;margin:auto;width:100%}.simple-record-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 14px}.simple-record-tabs .btn{min-height:52px}.simple-record-hint{margin:10px 0}.simple-link{background:none;border:0;color:#146b4e;font:inherit;font-size:.95rem;text-decoration:underline;cursor:pointer;padding:4px 0}#rvRecordCard .arow{padding:16px;box-shadow:none}#aForm .review-chosen{padding:16px;background:#f3f6f3;border:0}#aForm .pm-type{margin:12px 0}#aForm .chips{gap:8px}#aForm .chip{min-height:44px}#aForm .more2{margin:12px 0}#aForm .award-actions{position:static}#aForm label{margin-top:16px} @media(max-width:600px){#aBody .pm-card{padding:15px}#aBody .pm-message{font-size:1.12rem!important}#aBody .tp>b{font-size:1.1rem}}
+</style><style>.edpanel{max-width:850px;margin:16px auto}.edwide{width:100%;margin-top:10px}.edstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:850px;margin:18px auto}.edstats div{border:1px solid #e0e5e1;border-radius:14px;background:#fff;padding:15px;text-align:center}.edstats strong{display:block;font-size:28px;color:#146b4e}.editem{padding:16px 0;border-bottom:1px solid #e4e8e5}.editem:last-child{border-bottom:0}.editem h3{margin:0 0 7px;font-size:1.1rem}.editem p{margin:7px 0;overflow-wrap:anywhere}.edstatus{font-size:.9rem;color:#146b4e;font-weight:700}.edactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.edactions .btn{font-size:1rem}.edpanel input[type=file]{padding:14px;width:100%;border:1px dashed #abbcb1;border-radius:12px}.edpanel textarea{width:100%}</style><style id="annual-honor-final">
+.bookleaf:has(.honor-folio){padding:clamp(12px,2vw,24px) clamp(10px,2vw,24px) 28px!important;background:#fffefa!important;}
+.bookleaf .honor-folio{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.1vh,13px);width:100%;height:100%;min-height:0;max-width:none;box-sizing:border-box;border:1px solid #b79b65;border-radius:0;background:#fffdf7!important;background-image:radial-gradient(ellipse at 50% 26%,#ffffff 0%,#fffdf7 50%,#f5efe3 100%)!important;color:#292b28!important;padding:clamp(16px,3vw,44px) clamp(18px,3vw,44px);font-family:inherit;text-align:center;cursor:pointer;box-shadow:0 2px 6px #4c3c2012,inset 0 0 0 3px #fffdf7,inset 0 0 0 4px #e2d4b7;overflow:hidden;}
+.bookleaf .honor-frame{position:absolute;inset:11px;border:1px solid #d1bd94;pointer-events:none;z-index:-1;}
+.bookleaf .honor-frame:after{content:'';position:absolute;inset:4px;border:1px solid #e9dfca;}
+.honor-corner{position:absolute;width:39px;height:39px;pointer-events:none;color:#b49a65;z-index:1}.honor-corner.tl{top:8px;left:8px}.honor-corner.tr{top:8px;right:8px;transform:scaleX(-1)}.honor-corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.honor-corner.br{bottom:8px;right:8px;transform:scale(-1)}
+.bookleaf .honor-edition{font:500 clamp(9px,1vw,12px)/1.5 Georgia,serif;letter-spacing:.23em;color:#846a3a;}
+.bookleaf .honor-emblem{width:clamp(68px,9vw,106px);height:auto;max-height:100px;flex-shrink:0;filter:drop-shadow(0 2px 2px #624a2520);}
+.bookleaf .honor-title{font:600 clamp(24px,3.4vw,43px)/1.25 'Noto Serif KR',Batang,serif;letter-spacing:-.055em;color:#262b26;word-break:keep-all;}
+.bookleaf .honor-sub{font-size:clamp(10px,1.3vw,13px);color:#776850;word-break:keep-all;}
+.bookleaf .honor-rule{width:76%;height:1px;background:linear-gradient(90deg,transparent,#b69b63,transparent);margin:5px 0;flex-shrink:0;}
+.bookleaf .honor-name{font:600 clamp(28px,3.7vw,49px)/1.2 'Noto Serif KR',Batang,serif;color:#252b26;letter-spacing:.11em;word-break:keep-all;}.bookleaf .honor-name small{font-size:.43em;font-weight:400;letter-spacing:0;}
+.bookleaf .honor-count{font-size:clamp(11px,1.35vw,14px);color:#776b59;}.bookleaf .honor-count strong{font:400 1.55em Georgia,serif;color:#88652a;}
+.bookleaf .honor-folio p{color:#5a5144!important;font-size:clamp(11px,1.3vw,14px)!important;line-height:1.5;margin:0!important;max-height:65px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;}
+.bookleaf .honor-sign{font:500 10px Georgia,serif;letter-spacing:.18em;color:#806d4c;margin-top:5px;}.bookleaf .honor-read{font-size:12px;color:#79623d;border-bottom:1px solid #c8b68e;padding-bottom:2px;}.bookleaf .honor-folio:focus-visible{outline:3px solid #bba16b;outline-offset:-5px;}
+@media(max-width:650px){.bookleaf:has(.honor-folio){padding:9px 9px 24px!important}.bookleaf .honor-folio{padding:17px 20px;gap:5px}.bookleaf .honor-frame{inset:8px}.bookleaf .honor-emblem{max-height:65px}.bookleaf .honor-title{font-size:clamp(24px,7vw,35px)}.bookleaf .honor-name{font-size:clamp(24px,7vw,34px)}.honor-corner{width:27px;height:27px}}
+</style></head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
 <header class="top"><div class="in">
@@ -854,7 +877,9 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 
   <!-- 명예의 전당 -->
-  <section id="v-fame" class="hidden">
+  <section class="hidden" id="v-edSend"><h2 class="mhead">교육 소통함</h2><p class="hint">교육전담간호사에게 필요한 자료를 전달해 주세요.</p><div class="card edpanel"><h2>오늘의 약물 리스트 보내기</h2><div id="edDeadline" aria-live="polite"></div><form id="edSendForm"><label for="edFile">약물 리스트 첨부</label><input type="file" id="edFile" accept=".xlsx,.xls,.hwp,.hwpx,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png" required><label for="edMemo">전달할 내용 (선택)</label><textarea id="edMemo" rows="2" placeholder="필요한 경우에만 작성해 주세요."></textarea><p class="hint">환자 이름, 등록번호 등 개인정보가 포함된 파일은 보내지 마세요. 파일은 교육전담간호사만 열람할 수 있어요. (최대 10MB)</p><button class="btn edwide" type="submit">교육전담에게 전송</button></form></div></section>
+<section class="hidden" id="v-edInbox"><h2 class="mhead">교육 소통함</h2><p class="hint">병동에서 전달한 약물 리스트를 확인하고 교육자료를 공개하세요.</p><div class="edstats" id="edStats"></div><div class="card edpanel"><div class="row"><h2>받은 약물 리스트</h2><select id="edFilter" aria-label="제출 상태" style="width:auto"><option value="all">전체</option><option value="new">미확인</option><option value="working">제작 중</option><option value="done">완료</option></select></div><div id="edReceived"></div></div><div class="card edpanel"><h2>공개한 교육자료</h2><div id="edPublished"></div></div></section>
+<section id="v-fame" class="hidden">
     <div class="hof">
       <div class="hofh">
         <div class="eb" id="fEb">MOA · HALL OF FAME</div>
@@ -870,7 +895,8 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 
   <section id="v-moments" class="hidden"><div class="filter"><h2 class="mhead">함께한 순간</h2><button class="btn" type="button" data-moment-new="1">+ 순간 남기기</button></div><p class="hint">우리의 평범하고 특별한 하루 · 실명으로 공유해요.</p><div id="moments"></div></section>
-  <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간은 다음 해 1월 1일 모아 스토리에 자동 공개돼요. 신고된 게시물을 관리할 수 있어요.</p><div id="momentsAdmin"></div></section>
+  <section id="v-storyAdmin" class="hidden"><div id="storyAdminHost"></div></section>
+  <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간을 관리할 수 있어요. 연간 앨범은 파트장님이 모아 스토리에서 공개합니다.</p><div id="momentsAdmin"></div></section>
   <!-- 알림 -->
   <section id="v-news" class="hidden">
     <h2 class="mhead">병동 소식</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
@@ -900,17 +926,18 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   <!-- 관리자: 마음 확인 -->
   <section id="v-posts" class="hidden">
     <div class="filter"><h2 class="mhead">마음 확인</h2><select id="aM" aria-label="달 고르기"></select></div>
-    <div class="seg3" id="aFs"></div>
-    <p class="hint" style="margin:0 0 16px">이상한 글은 '숨기기'를 누르면 직원 화면에서 사라져요. 지워지지는 않아서 '다시 보이기'로 되돌릴 수 있어요.</p>
+    <div class="seg3" id="aFs"></div><details class="simple-search"><summary>마음 검색</summary><div class="pm-tools"><input id="pmSearch" placeholder="받는 분 · 쓴 사람 · 마음 내용 검색" aria-label="마음 검색"><select id="pmKind" aria-label="마음 종류"><option value="">모든 마음</option><option value="0">칭찬</option><option value="1">감사</option><option value="2">응원</option><option value="3">격려</option></select></div></details><p id="pmCount" class="hint" aria-live="polite"></p>
+    
     <div class="alist2" id="aBody"></div>
   </section>
 
   <!-- 관리자: 상 주기 -->
   <section id="v-award" class="hidden">
-    <div class="two">
+<div class="card" id="reviewHub"><h2>수상자 선택</h2><p class="hint">선생님을 선택하면 바로 상장을 작성할 수 있어요.</p><div class="review-switch"><button type="button" class="btn" id="rvMonth">이달의 주인공</button><button type="button" class="btn ghost" id="rvHalf">MOA AWARDS</button></div><div class="review-switch" style="margin-top:14px"><select id="rvPeriod" aria-label="시상 기간"></select><select id="rvSort" aria-label="정렬"><option value="name">이름순</option><option value="count">받은 마음 많은 순</option></select></div><div class="review-switch" style="margin-top:12px"><input id="rvSearch" placeholder="선생님 이름 검색" aria-label="선생님 이름 검색"><button type="button" class="btn ghost" id="rvRecords">시상 기록 보기</button></div><p class="hint" id="rvSummary" style="margin:16px 0"></p><div id="rvPeople"></div></div>
+
+    <div class="two" id="rvWork">
       <form class="card" id="aForm" novalidate>
-        <h2 id="aFormT">시상하기</h2>
-<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">상반기(6월)·하반기(12월) 수상자를 선정할 때 사용합니다.</p>
+        <button type="button" class="btn ghost sm" id="rvBack">‹ 시상 관리</button><h2 id="aFormT" style="margin-top:18px">시상하기</h2><div id="rvChosen" class="review-chosen"></div><div class="pm-type"><label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label></div><div id="rvOld" hidden>
         <div class="bigstep"><span class="step">1</span>누구에게 상을 줄까요?</div>
         <p class="hint" style="margin:0 0 8px">마음을 선택하면 받는 분 이름이 자동 입력됩니다. 이름을 직접 입력해도 됩니다.</p>
         <select id="aPer" aria-label="기간 고르기" style="margin-bottom:8px"></select>
@@ -921,17 +948,16 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         </div><div class="plist" id="aPosts"></div>
         <label for="aWho">받는 분</label>
         <input type="text" id="aWho" list="wNames2" maxlength="10" placeholder="선생님 성함" autocomplete="off"><datalist id="wNames2"></datalist>
-        <div class="bigstep"><span class="step">2</span>상 이름을 골라 주세요</div>
+        </div><label for="aName" style="font-size:1.15rem;font-weight:800;margin-top:20px">어떤 상을 전할까요?</label>
         <div class="chips" id="aSug"></div>
         <input type="text" id="aName" maxlength="20" placeholder="또는 직접 쓰기 (예: 밤번 수호천사상)" style="margin-top:10px">
-        <div class="bigstep"><span class="step">3</span>시상 이유 <span class="optional">선택 사항</span></div>
-        <p class="hint" style="margin:0 0 8px">시상 이유는 작성하지 않아도 됩니다. 전하고 싶은 말이 있다면 자유롭게 남겨 주세요.</p>
-        <input type="text" id="aReason" maxlength="60" placeholder="예: 응급 입원 때 말없이 함께해 줬어요">
-        <h3>직원에게는 이렇게 보여요</h3>
-        <div class="hof" style="padding:22px;border-radius:18px" id="aPrev"></div>
+        <label for="aReason">축하 메시지 (선택 사항)</label>
+        
+        <input type="text" id="aReason" maxlength="60" placeholder="수상자에게 전하고 싶은 축하와 격려의 말을 적어 주세요.">
+        <details class="more2"><summary class="sum">상장 미리보기</summary><div class="hof" style="padding:22px;border-radius:18px" id="aPrev"></div></details>
         
         
-        <details class="more2"><summary class="sum">추가 설정 (필요할 때만)</summary>
+        <details class="more2"><summary class="sum">선물 (선택)</summary>
           <label for="aGift">선물 (선택 사항)</label>
           <input type="text" id="aGift" placeholder="선물이 있을 때만 입력">
           <p class="hint">입력한 선물은 상 발표 시 함께 공개돼요. 선물 없이도 시상할 수 있어요.</p>
@@ -939,8 +965,8 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <div class="award-actions"><button type="button" class="btn ghost" id="aSave">임시 저장</button><button type="submit" class="btn" id="aPub">발표하기</button></div><div class="msg" id="aMsg" role="status"></div>
       </form>
       <div>
-        <div class="card"><div class="row"><h2 style="margin:0">수상 기록</h2><button type="button" class="btn ghost sm" id="aNew">새로 쓰기</button></div><div class="alist" id="aList" style="margin-top:14px"></div></div>
-        <details class="card" style="margin-top:20px"><summary class="sum">참고: 선생님별 받은 마음 수</summary><p class="hint">관리자에게만 보여요. 상은 이 숫자로 저절로 정해지지 않아요.</p><table><tbody id="aRank"></tbody></table></details>
+        <div class="card" id="rvRecordCard"><h2>시상 관리</h2><p class="hint">준비한 상을 확인하고 발표하세요.</p><div class="simple-record-tabs"><button type="button" class="btn" id="simpleDraft">준비한 상</button><button type="button" class="btn ghost" id="simplePublished">발표한 상</button></div><div id="publishedFilters" hidden style="margin:16px 0"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px"><div><label for="pubType">시상 구분</label><select id="pubType"><option value="">전체 시상</option><option value="month">이달의 주인공</option><option value="half">MOA AWARDS</option></select></div><div><label for="pubPeriod">시상 기간</label><select id="pubPeriod"><option value="">전체 기간</option></select></div><div><label for="pubName">상 이름</label><select id="pubName"><option value="">전체 상</option></select></div></div></div><div hidden><select id="pmAwardType"><option value="">모든 시상</option><option value="month">월별</option><option value="half">반기</option></select><select id="pmAwardStatus"><option value="draft">준비 중</option><option value="published">발표됨</option></select></div><button type="button" hidden id="aNew">새 상장</button><p class="hint simple-record-hint" id="simpleRecordHint"></p><button type="button" class="simple-link" data-at="posts" data-af="all">마음 확인에서 새 상 준비하기 ›</button><button type="button" id="rvBackRecords" hidden>목록</button><div class="alist" id="aList" style="margin-top:14px"></div></div>
+        <details hidden class="card" style="margin-top:20px"><summary class="sum">참고: 선생님별 받은 마음 수</summary><p class="hint">관리자에게만 보여요. 상은 이 숫자로 저절로 정해지지 않아요.</p><table><tbody id="aRank"></tbody></table></details>
       </div>
     </div>
   </section>
@@ -1502,7 +1528,7 @@ function storyBadgeState(consume = false) {
   if (!u || !loggedIn() || preview || isAdminView()) return 0;
   const key = 'story_seen_v1_' + encodeURIComponent(String(u.sabun));
   const read = new Set(store.get(key, []).map(String));
-  const published = (S?.awards || []).filter(a => a.pub !== false && a.id != null);
+  const published = [...(S?.awards || []).filter(a => a.pub !== false && a.id != null), ...Object.keys(S?.storyRecords||{}).filter(y=>S.storyRecords[y].published).map(y=>({id:"story-"+y}))];
   const pending = published.filter(a => !read.has(String(a.id)));
   if (consume && pending.length) {
     pending.forEach(a => read.add(String(a.id)));
@@ -1539,9 +1565,9 @@ const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
-  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상하기'], ['momentsAdmin', '사진 · 이야기'], ['anews', '알림 · 자료'], ['set', '설정']],
-  edu: [['anews', '오늘의 약물']]
+  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['edSend', '교육 소통함'], ['fame', '명예의 전당'], ['news', '소식']],
+  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림 · 자료'], ['set', '설정']],
+  edu: [['edInbox', '교육 소통함'], ['anews', '교육자료 관리']]
 };
 
 function toast(t, err) {
@@ -1745,7 +1771,7 @@ function fOpts() {
   if (fv === 'month') return ms.map(m => [m, ymTxt(m)]);
   const hs = [...new Set([...ms.map(m => half(m + '-01')), ...S.awards.filter(a => a.type === 'half').map(a => a.period)])].sort().reverse();
   if (fv === 'half') return hs.map(h => [h, hTxt(h)]);
-  return [...new Set([...hs.map(h => h.slice(0, 4)), ...(momentYears || [])])].sort().reverse().map(y => [y, `${y}년`]);
+  return [...new Set([...hs.map(h => h.slice(0, 4)), ...(momentYears || []), ...Object.keys(S.storyRecords||{})])].sort().reverse().map(y => [y, `${y}년`]);
 }
 function annualPraisePosts(posts, year, name) {
   return posts.filter(p => String(p.d || '').slice(0,4) === year && +p.k === 0 && p.to && (!p.status || p.status === 'ok') && (name === undefined || String(p.to).trim() === name));
@@ -1760,8 +1786,8 @@ function annualPraiseLeaders(posts, year) {
   return [...counts].filter(([name,n]) => n === max).sort((a,b)=>a[0].localeCompare(b[0],'ko'));
 }
 function annualHonorHTML(year) {
-  const current = TODAY().slice(0,4), leaders = annualPraiseLeaders(S.posts, year);
-  if (year >= current) return `<div class="annual-wait"><p><b>${esc(year)}년 올해의 칭찬왕</b></p><p>한 해가 끝나면 가장 많은 칭찬을 받은 선생님을 공개해요.</p></div>`;
+  const current = TODAY().slice(0,4), leaders = storyLeaders(year);
+  if (!storyIsPublished(year)) return `<div class="annual-wait"><p><b>${esc(year)}년 올해의 칭찬왕</b></p><p>한 해가 끝나면 가장 많은 칭찬을 받은 선생님을 공개해요.</p></div>`;
   if (!leaders.length) return '<div class="annual-wait">해당 연도에 집계할 칭찬 카드가 없어요.</div>';
   return `<div class="acards">${leaders.map(([name,n])=>`<button type="button" class="annual-winner" data-annual-year="${esc(year)}" data-annual-name="${esc(name)}"><div class="aic">${ico('crown')}</div><div class="an">올해의 칭찬왕${leaders.length>1?' · 공동 수상':''}</div><div class="aw">${esc(name)} 선생님</div><p>받은 칭찬 카드 <strong>${n}건</strong></p><div class="ap">${esc(year)}년 · 칭찬 카드 자세히 보기 →</div></button>`).join('')}</div>`;
 }
@@ -1781,14 +1807,14 @@ DRAW.fame = () => {
   $('#fCards').classList.toggle('hidden',fv==='half');
   $('#fAwards').classList.toggle('hidden',fv!=='half'); $('#yearStories').classList.toggle('hidden',fv!=='year');
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
-  if (fv === 'year') { $('#fAwards').innerHTML=''; if(fval>=TODAY().slice(0,4)){ $('#fHead').textContent='우리의 '+fval+'년'; $('#fCards').innerHTML=`<div class="story-wait"><span>MOA STORY</span><h3>함께라서 빛났던 우리의 시간</h3><p>서로에게 건넨 마음과 함께 웃었던 순간들이<br>한 권의 이야기로 모이고 있어요.</p><strong>${Number(fval)+1}년 1월 1일 공개</strong></div>`; releaseYearAlbum(); $('#yearStories').dataset.loadingYear=''; $('#yearStories').replaceChildren(); }else { $('#fHead').parentElement.classList.add('hidden'); $('#fCards').classList.add('hidden'); drawYearAlbum(fval); } } else { releaseYearAlbum(); $('#yearStories').dataset.loadingYear=''; $('#yearStories').replaceChildren(); }
+  if (fv === 'year') { $('#fAwards').innerHTML=''; if(!storyIsPublished(fval)){ $('#fHead').textContent='우리의 '+fval+'년'; $('#fCards').innerHTML=`<div class="story-wait"><span>MOA STORY</span><h3>함께라서 빛났던 우리의 시간</h3><p>서로에게 건넨 마음과 함께 웃었던 순간들이<br>한 권의 이야기로 모이고 있어요.</p><strong>${fval<TODAY().slice(0,4)?'파트장님 공개 준비 중':Number(fval)+1+'년 1월 공개 예정'}</strong></div>`; releaseYearAlbum(); $('#yearStories').dataset.loadingYear=''; $('#yearStories').replaceChildren(); }else { $('#fHead').parentElement.classList.add('hidden'); $('#fCards').classList.add('hidden'); drawYearAlbum(fval); } } else { releaseYearAlbum(); $('#yearStories').dataset.loadingYear=''; $('#yearStories').replaceChildren(); }
   requestAnimationFrame(() => paintTrees());
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
 function closeM() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
 function openAnnualPraise(year, name, month = '') {
-  if (year >= TODAY().slice(0,4) || !annualPraiseLeaders(S.posts, year).some(([n]) => n === name)) return;
-  const all = annualPraisePosts(S.posts, year, name).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  if ((!storyIsPublished(year) && storyPreviewYear!==year) || !storyLeaders(year).some(([n]) => n === name)) return;
+  const all = storyPraiseNotes(year,name).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
   const months = Array.from({length:12}, (_,i) => {const m=String(i+1).padStart(2,'0'); return {m,n:all.filter(p=>String(p.d).slice(5,7)===m).length};});
   openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
     <div class="annual-winner"><div class="aic">${ico('crown')}</div><div class="an">${esc(year)}년 올해의 칭찬왕</div><h2 id="mdT" class="aw">${esc(name)} 선생님</h2><p>1년 동안 받은 칭찬 카드 <strong>${all.length}건</strong></p></div>
@@ -1800,14 +1826,14 @@ function openAnnualPraise(year, name, month = '') {
 function drawAnnualPraiseNotes() {
   const select=$('#annualMonth'); if(!select) return;
   const {year,name}=select.dataset, month=select.value;
-  const posts=annualPraisePosts(S.posts,year,name).filter(p=>!month || String(p.d).slice(5,7)===month).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  const posts=storyPraiseNotes(year,name).filter(p=>!month || String(p.d).slice(5,7)===month).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
   $('#annualCount').textContent=`${month ? +month+'월' : '전체'} 칭찬 카드 ${posts.length}건`;
   $('#annualNotes').innerHTML=posts.length?posts.map((p,i)=>noteHTML(p,i,1)).join(''):'<p class="empty">해당 기간에 받은 칭찬 카드가 없어요.</p>';
   document.querySelectorAll('[data-annual-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.annualFilter===month)));
 }
 function openAward(id) {
   const a = S.awards.find(x => x.id === +id); if (!a) return;
-  const ps = S.posts.filter(p => (a.posts || []).includes(p.id) || (a.showName && a.who && p.to === a.who && (a.type === 'half' ? half(p.d) === a.period : ym(p.d) === a.period))).sort((x,y)=>String(y.d).localeCompare(String(x.d))||y.id-x.id);
+  const ps = S.posts.filter(p => ((a.showName && a.who) ? (p.to === a.who && (a.type === 'half' ? half(p.d) === a.period : ym(p.d) === a.period)) : (a.posts || []).includes(p.id))).sort((x,y)=>String(y.d).localeCompare(String(x.d))||y.id-x.id);
   openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
    <div class="hd" style="${cv('lemon')}"><div class="aic">${ico(a.type==='half'?'trophy':'medal')}</div><div><div class="an">${esc(a.name)}</div><div class="nm" id="mdT">${esc(whoTxt(a))}</div><div class="hint" style="margin:2px 0 0">${perTxt(a)}${a.type === 'half' ? ' · MOA AWARDS' : ' · 이달의 특별상'}</div></div></div>
    ${(a.detail || a.reason)?`<h3 style="margin-top:0">시상 이유</h3><p class="why">${esc(a.detail || a.reason)}</p>`:''}
@@ -1865,6 +1891,7 @@ DRAW.todo = () => {
     card('마음 주제',at?esc(at.title):'현재 게시 중인 주제가 없어요.',at?'주제 바꾸기':'주제 정하기','data-at="set" data-jump="mForm"',at?'ok':''),
     card('알림 쓰기','병동 공지, 교육 일정, 행사를 알려요.','알림 쓰러 가기','data-at="anews" data-jump="nForm"'),
     card('사진 · 이야기','함께한 순간의 게시물과 신고를 확인해요.','사진 관리하기','data-at="momentsAdmin"'),
+    card('모아 스토리','연간 앨범과 올해의 칭찬왕을 함께 공개해요.','앨범 관리하기','data-at="storyAdmin"'),
     ...(w?[card(`게시 대기 마음 ${w}건`,'내용을 확인하고 게시해 주세요.','확인하기','data-at="posts" data-af="wait"','warn')]:[]),
     card(r?`신고된 마음 ${r}건`:'신고된 마음 없음',r?'게시 대기 중이에요. 확인 후 다시 게시해 주세요.':'지금은 확인할 신고가 없어요.',r?'신고 확인하기':'마음 둘러보기',`data-at="posts" data-af="${r?'rep':'all'}"`,r?'warn':'ok')
   ];
@@ -1875,12 +1902,12 @@ DRAW.posts = () => {
   const nR = A.posts.filter(p => p.rep && p.status !== 'hide').length, nW = A.posts.filter(p => p.status === 'wait').length;
   $('#aFs').innerHTML = [['all', `${+m.slice(5)}월 전체`], ['rep', `신고된 마음 ${nR}`], ['wait', `기다리는 마음 ${nW}`], ['hide', '숨긴 마음']].map(([k, t]) => `<button type="button" data-af="${k}" aria-pressed="${k === aFilt}">${t}</button>`).join('');
   $('#aM').classList.toggle('hidden', aFilt !== 'all');
-  const f = aFilt, l = (f === 'all' ? A.posts.filter(p => ym(p.d) === m) : A.posts).filter(p => f === 'all' || (f === 'rep' && p.rep && p.status !== 'hide') || (f === 'wait' && p.status === 'wait') || (f === 'hide' && p.status === 'hide')).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
-  $('#aBody').innerHTML = l.length ? l.map(p => `<div class="pcard${p.rep && p.status !== 'hide' ? ' rp' : ''}"><div class="tp"><b>To. ${esc(toTxt(p))}</b><span>${md(p.d)} · ${KINDS[p.k]}</span>${stOf(p)}</div>
-    <div class="sender" style="margin:8px 0"><span>쓴 사람: <b data-author-name="${p.id}">${esc(authorText(p.id))}</b></span></div>
-    <p>${esc(p.txt)}</p>
+  const f = aFilt, q = ($('#pmSearch').value||'').trim().toLowerCase(), kind=$('#pmKind').value, l = (f === 'all' ? A.posts.filter(p => ym(p.d) === m) : A.posts).filter(p => f === 'all' || (f === 'rep' && p.rep && p.status !== 'hide') || (f === 'wait' && p.status === 'wait') || (f === 'hide' && p.status === 'hide')).filter(p=>(kind===''||String(p.k)===kind)&&(!q||[toTxt(p),authorText(p.id),p.txt].some(v=>String(v||'').toLowerCase().includes(q)))).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+  $('#pmCount').textContent=`총 ${l.length}개의 마음`;
+  $('#aBody').innerHTML = l.length ? l.map(p => `<div class="pcard pm-card pm-k${p.k}${p.rep && p.status !== 'hide' ? ' rp' : ''}"><div class="tp"><b>${esc(toTxt(p))}</b><span class="pm-kind">${KINDS[p.k]}</span>${p.status==='ok'&&!p.rep?'':stOf(p)}<span class="pm-date">${md(p.d)}</span></div>
+    <p class="pm-message">${esc(p.txt)}</p><div class="sender pm-sender"><span>쓴 사람: <b data-author-name="${p.id}">${esc(authorText(p.id))}</b></span></div>
     ${p.rep ? `<div style="background:#fff5f5;border:1px solid #f0c5c3;border-radius:10px;padding:12px;margin:8px 0 14px"><b style="color:#a52a2a">신고 이유</b>${Array.isArray(p.reportReasons) && p.reportReasons.length ? p.reportReasons.map(r=>`<div style="white-space:pre-wrap;margin-top:8px">${esc(r.reason || '이유 미작성')} <small style="color:var(--sub)">${esc(r.date || '')}</small></div>`).join('') : '<div>등록된 신고 이유가 없어요.</div>'}</div>` : ''}
-    <div class="tbtn">${p.status === 'wait' || (p.rep && p.status === 'ok') ? `<button class="btn sm" data-ok="${p.id}">${p.rep ? '다시 게시하기' : '게시하기'}</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.status === 'ok' && !p.rep ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
+    <div class="tbtn">${p.status === 'wait' || (p.rep && p.status === 'ok') ? `<button class="btn sm" data-ok="${p.id}">${p.rep ? '다시 게시하기' : '게시하기'}</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm simple-hide" data-hd="${p.id}">숨기기</button>`}${p.status === 'ok' && !p.rep && p.to ? `<button class="btn pm-award sm" data-amk="${p.id}">시상하기</button>` : ''}
 </div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
   for(const p of l)if(authors[p.id]?.error)delete authors[p.id];
   void revealVisibleAuthors(l);
@@ -1891,7 +1918,7 @@ let ed = { id: 0, type: 'month', period: '', posts: new Set(), icon: 'crown', co
 const AW = () => A.awards;
 function aPerOpts() { const ms = [...new Set([...aMonths(),...AW().filter(a=>a.type==='month').map(a=>a.period)])].sort().reverse(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set([...ms.map(m => half(m + '-01')), ...halfAwardPeriods(), ...AW().filter(a=>a.type==='half').map(a=>a.period)])].sort().reverse().map(h => [h, hTxt(h)]); }
 const inPer = p => ed.type === 'month' ? ym(p.d) === ed.period : half(p.d) === ed.period;
-function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: ed.showName !== false, name: $('#aName').value.trim(), icon: ed.type==='half'?'trophy':'medal', color: 'lemon', reason: $('#aReason').value.trim(), detail: ed.detail || '', gift: $('#aGift').value.trim(), giftShow: !!$('#aGift').value.trim() }; }
+function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: A.posts.filter(p=>p.status==='ok'&&!p.rep&&p.to===$('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim()&&inPer(p)).map(p=>p.id), who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: ed.showName !== false, name: $('#aName').value.trim(), icon: ed.type==='half'?'trophy':'medal', color: 'lemon', reason: $('#aReason').value.trim(), detail: ed.detail || '', gift: $('#aGift').value.trim(), giftShow: !!$('#aGift').value.trim() }; }
 function aPreview() { const v = Object.assign(formVal(), { paid: false }); $('#aPrev').innerHTML = v.type === 'half' ? `<div style="max-width:380px;margin:auto">${certHTML(v, 1)}</div>` : `<div style="max-width:300px;margin:auto">${acardHTML(v, 1)}</div>`; }
 function resetForm(o = {}) {
   ed = Object.assign({ id: 0, type: 'month', period: NOW(), posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 }, o);
@@ -1931,18 +1958,19 @@ DRAW.award = () => {
   if (!ed.period) ed.period = NOW();
   $('#aHalf').checked = ed.type === 'half';
   const cur = AW().find(a => a.id === ed.id);
-  $('#aPub').textContent = cur && cur.pub ? '고친 내용 저장' : ed.type === 'half' ? '감사장 발표하기' : '발표하기';
+  $('#aPub').textContent = cur && cur.pub ? '고친 내용 저장' : ed.type === 'half' ? '발표하기' : '발표하기';
   const o = aPerOpts(); if (!o.some(x => x[0] === ed.period)) ed.period = o[0][0];
   $('#aPer').innerHTML = o.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('#aPer').value = ed.period;
   const locked=ed.type==='month' && TODAY()<lastDay(ed.period) && !(cur&&cur.pub&&cur.type===ed.type&&cur.period===ed.period);
   $('#aPub').disabled=locked; if(locked) $('#aPub').textContent=md(lastDay(ed.period))+'부터 발표 가능';
   drawAPosts();
   $('#wNames2').innerHTML = [...new Set(A.posts.filter(p => p.to).map(p => p.to))].map(n => `<option value="${esc(n)}">`).join('');
-  $('#aSug').innerHTML = (A.settings.sug || []).map(s => {const g=awardDesign(s);return `<button type="button" class="chip" style="${cv(g.color)}" data-sug="${esc(s)}" aria-pressed="${s===$('#aName').value}">${ico(g.icon)}${esc(s)}</button>`;}).join('');
+  $('#aSug').innerHTML = (A.settings.sug || []).map(s => {return `<button type="button" class="chip" data-sug="${esc(s)}" aria-pressed="${s===$('#aName').value}">${esc(s)}</button>`;}).join('');
   aPreview();
-  const l = AW().slice().sort((a, b) => (a.pub - b.pub) || b.period.localeCompare(a.period) || b.id - a.id);
+  syncPublishedFilters();
+  const l = AW().filter(a=>publishedMatch(a)&&(!$('#pmAwardType').value||a.type===$('#pmAwardType').value)&&(!$('#pmAwardStatus').value||Boolean(a.pub)===($('#pmAwardStatus').value==='published'))).sort((a, b) => (a.pub - b.pub) || b.period.localeCompare(a.period) || b.id - a.id);
   $('#aList').innerHTML = l.length ? l.map(a => `<div class="arow" style="${cv('lemon')}"><div class="aic">${ico(a.type==='half'?'trophy':'medal')}</div><div><b>${esc(a.name)}</b> · ${esc(a.who)}${a.showName ? '' : ' (이름 비공개)'}<p>${perTxt(a)} · ${a.type === 'half' ? '반기' : '월별'} · <span class="st ${a.pub ? 'pub' : 'wait'}">${a.pub ? '발표됨' : '준비 중'}</span>${a.gift ? ` · 선물: ${esc(a.gift)}` : ''}</p></div>
-    <div class="tbtn"><button type="button" class="btn ghost sm" data-aed="${a.id}">고치기</button>${a.pub ? `<button type="button" class="btn warn sm" data-aun="${a.id}">발표 취소</button>` : `<button type="button" class="btn gold sm" data-apub="${a.id}" ${a.type==='month'&&TODAY()<lastDay(a.period)?'disabled':''}>${a.type==='month'&&TODAY()<lastDay(a.period)?md(lastDay(a.period))+'부터 발표 가능':'발표하기'}</button>`}${a.pub ? '' : `<button type="button" class="btn warn sm" data-adel="${a.id}">삭제</button>`}</div></div>`).join('') : '<p class="hint">아직 준 상이 없어요.</p>';
+    <div class="tbtn"><button type="button" class="btn ghost sm" data-aed="${a.id}">고치기</button>${a.pub ? `<button type="button" class="btn warn sm" data-aun="${a.id}">발표 취소</button>` : `<button type="button" class="btn gold sm" data-apub="${a.id}" ${a.type==='month'&&TODAY()<lastDay(a.period)?'disabled':''}>${a.type==='month'&&TODAY()<lastDay(a.period)?md(lastDay(a.period))+'부터 발표 가능':'발표하기'}</button>`}${a.pub ? '' : `<button type="button" class="btn warn sm" data-adel="${a.id}">삭제</button>`}</div></div>`).join('') : '<p class="empty">'+($('#pmAwardStatus').value==='published'?'선택한 조건에 맞는 발표한 상이 없어요.':'준비한 상이 없어요.')+'</p>';
 };
 
 /* 알림 · 자료 */
@@ -1959,7 +1987,7 @@ let tEd = 0, tCol = 'peach';
 DRAW.set = () => {
   if (!$('#mFrom').value) { $('#mFrom').value = NOW() + '-01'; $('#mTo').value = lastDay(NOW()); }
   const t = TODAY(), st = x => x.to < t ? '끝남' : x.from > t ? '예정' : '게시 중';
-  $('#mAdm').innerHTML = A.topics.slice().sort((a, b) => b.from.localeCompare(a.from)).map(x => `<div class="item" style="${cv(x.color)};box-shadow:inset 6px 0 0 var(--c)"><div><h4>${esc(x.title)}</h4><p>${md(x.from)} ~ ${md(x.to)} · <span class="st ${st(x) === '게시 중' ? 'pub' : 'hide'}">${st(x)}</span></p></div><div class="tbtn"><button type="button" class="btn ghost sm" data-ted="${x.id}">고치기</button><button type="button" class="btn warn sm" data-tdel="${x.id}">삭제</button></div></div>`).join('') || '<p class="hint">저장한 주제가 없어요.</p>';
+  $('#mAdm').innerHTML = A.topics.slice().sort((a, b) => b.from.localeCompare(a.from)).map(x => `<div class="item" style="${cv('mint')};box-shadow:inset 6px 0 0 var(--c)"><div><h4>${esc(x.title)}</h4><p>${md(x.from)} ~ ${md(x.to)} · <span class="st ${st(x) === '게시 중' ? 'pub' : 'hide'}">${st(x)}</span></p></div><div class="tbtn"><button type="button" class="btn ghost sm" data-ted="${x.id}">고치기</button><button type="button" class="btn warn sm" data-tdel="${x.id}">삭제</button></div></div>`).join('') || '<p class="hint">저장한 주제가 없어요.</p>';
   $('#mSave').textContent = tEd ? '고친 내용 저장' : '주제 저장';
   const s = A.settings, h = NOWH();
   $('#tGoal').value = (s.goalH || {})[h] || 20; $('#tGoalP').textContent = `${mTxt(h)}(${mTree(h).name}) 목표예요. 마음이 이만큼 모이면 나무가 다 자라요.`;
@@ -1987,9 +2015,9 @@ async function saveAward(publish) {
   await busy(btn, async () => {
     const r = await act('award.save', { award: v, publish, notify: false }).catch(() => null);
     if (!r) return;
-    resetForm(); render();
+    rvMode="records"; rvOpen=""; $('#pmAwardStatus').value=r.pub?"published":"draft"; resetForm(); render();
     say($('#aMsg'), r.pub ? `'${v.name}'이(가) 명예의 전당에 보여요.` : `'${v.name}'을(를) 저장했어요. 발표하기 전까지 직원에게는 보이지 않아요.`);
-    $('#aForm').scrollIntoView({ block: 'start' });
+    toast(r.pub ? '상장을 발표했어요.' : '상장을 임시 저장했어요.'); window.scrollTo(0,0);
   });
 }
 function fileToB64(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('파일을 읽지 못했어요.')); r.readAsDataURL(f); }); }
@@ -2086,7 +2114,7 @@ $('#aCriterion').addEventListener('change',drawAPosts);
 $('#aCandidateFilter').addEventListener('change',drawAPosts);
 $('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); $('#aCandidateFilter').value=''; drawAPosts(); aPreview(); });
 $('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { const p = A.posts.find(x => x.id === id); if(ed.type==='half' && $('#aWho').value.trim() && p.to!==$('#aWho').value.trim()){e.target.checked=false;toast('선정한 선생님의 마음만 선택해 주세요.',1);return;} ed.posts.add(id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
-$('#aHalf').addEventListener('change', e => { ed.type = e.target.checked ? 'half' : 'month'; ed.period = ''; ed.posts.clear(); DRAW.award(); });
+$('#aHalf').addEventListener('change', e => { ed.type = e.target.checked ? 'half' : 'month'; const anchor=ed.type==='half'?half((ed.period.match(/^\d{4}-\d{2}$/)?ed.period:NOW())+'-01'):(ed.period.match(/^\d{4}H[12]$/)?ed.period.slice(0,4)+'-'+(ed.period.endsWith('1')?'06':'12'):NOW()); ed.period=anchor; ed.posts=new Set(A.posts.filter(p=>p.status==='ok'&&!p.rep&&p.to===$('#aWho').value&&(ed.type==='half'?half(p.d):ym(p.d))===anchor).map(p=>p.id)); DRAW.award(); });
 $('#aName').addEventListener('input', () => { autoPick(); document.querySelectorAll('[data-sug]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sug===$('#aName').value)); document.querySelectorAll('[data-icn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.icn === ed.icon)); document.querySelectorAll('[data-col]').forEach(x => x.setAttribute('aria-pressed', x.dataset.col === ed.color)); });
 $('#aForm').addEventListener('input', aPreview);
 $('#aForm').addEventListener('submit', e => { e.preventDefault(); saveAward(true); });
@@ -2110,7 +2138,7 @@ $('#wForm').addEventListener('submit', async e => {
 $('#gForm').addEventListener('submit', async e => {
   e.preventDefault(); const v = $('#gPw').value; if (!v) return say($('#gMsg'), '비밀번호를 넣어 주세요.');
   await busy($('#gBtn'), async () => {
-    try { pw = v; await loadAdmin(); sess.set('pw', v); $('#gPw').value = ''; aTab = role === 'edu' ? 'anews' : 'todo'; await loadPublic(true); render(); }
+    try { pw = v; await loadAdmin(); sess.set('pw', v); $('#gPw').value = ''; aTab = role === 'edu' ? 'edInbox' : 'todo'; await loadPublic(true); render(); }
     catch (err) { pw = null; role = null; say($('#gMsg'), err.message); }
   });
 });
@@ -2192,19 +2220,19 @@ async function drawMoments(id, year='', archive=false, cursor=null){
 let yearAlbumInstance=null, yearAlbumSerial=0;
 function releaseYearAlbum(){if(yearAlbumInstance){yearAlbumInstance.dispose();yearAlbumInstance=null;}yearAlbumSerial++;}
 async function drawYearAlbum(year){
- const host=$('#yearStories');if(!host)return;
+ const host=storyPreviewYear===year&&isAdminView()?$('#storyPreviewHost'):$('#yearStories');if(!host)return;
  if(yearAlbumInstance?.year===year && host.querySelector('.album-shell'))return;
  if(host.dataset.loadingYear===year && host.querySelector('.moment-status'))return;
  releaseYearAlbum();const serial=yearAlbumSerial;host.dataset.loadingYear=year;
  host.innerHTML='<p class="moment-status">우리의 한 해를 펼치는 중…</p>';
  try{
   let items=[],cursor=null;const cursors=new Set();
-  do{const r=await momentAPI('moments.list',{year,archive:true,limit:20,cursor});if(serial!==yearAlbumSerial||fv!=='year'||fval!==year||tab!=='fame')return;if(!r||!Array.isArray(r.items))throw Error('사진 목록을 불러오지 못했어요.');items.push(...r.items.filter(x=>!x.hidden));for(const y of (r.years||[])){if(/^\d{4}$/.test(y)&&!momentYears.includes(y))momentYears.push(y);}cursor=r.next||null;if(cursor&&cursors.has(cursor))throw Error('사진 목록이 반복됩니다.');if(cursor)cursors.add(cursor);}while(cursor);
+  do{const r=await momentAPI('moments.list',{year,archive:true,limit:20,cursor});if(serial!==yearAlbumSerial||!((storyPreviewYear===year&&isAdminView()&&role==='admin'&&aTab==='storyAdmin')||(fv==='year'&&fval===year&&tab==='fame'&&!isAdminView())))return;if(!r||!Array.isArray(r.items))throw Error('사진 목록을 불러오지 못했어요.');items.push(...r.items.filter(x=>!x.hidden));for(const y of (r.years||[])){if(/^\d{4}$/.test(y)&&!momentYears.includes(y))momentYears.push(y);}cursor=r.next||null;if(cursor&&cursors.has(cursor))throw Error('사진 목록이 반복됩니다.');if(cursor)cursors.add(cursor);}while(cursor);
   items.sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).localeCompare(String(b.id)));
-  if(serial!==yearAlbumSerial||fv!=='year'||fval!==year||tab!=='fame')return;
+  if(serial!==yearAlbumSerial||!((storyPreviewYear===year&&isAdminView()&&role==='admin'&&aTab==='storyAdmin')||(fv==='year'&&fval===year&&tab==='fame'&&!isAdminView())))return;
   const pages=[{label:'표지',html:`<div class="eyebrow">MOA STORY · OUR YEARBOOK</div><div class="bigyear">${esc(year)}</div><h3>함께라서 빛났던<br>우리의 시간</h3><p>132병동 · 우리의 이야기</p>`},{label:'프롤로그',html:`<div class="eyebrow">PROLOGUE</div><h3>우리의 평범한 하루가<br>특별한 기억이 되었습니다.</h3><p>돌아보면 특별했던 것은 거창한 순간이 아니라,<br>그 모든 날에 서로가 있었다는 사실입니다.</p>`}];
-  const leaders=annualPraiseLeaders(S.posts,year);
-  for(const [name,n] of leaders)pages.push({label:'올해의 칭찬왕',html:`<div class="eyebrow">ANNUAL HONORS</div><h3>올해의 칭찬왕</h3>${wreath('crown',96,72)}<button type="button" class="annual-winner" data-annual-year="${esc(year)}" data-annual-name="${esc(name)}"><div class="aw">${esc(name)} 선생님</div><div class="ap">받은 칭찬 ${n}건</div><div class="ap">받은 마음 읽기 ›</div></button>`});
+  const leaders=storyLeaders(year);
+  for(const [name,n] of leaders)pages.push({label:'올해의 칭찬왕',html:`<button type="button" class="honor-folio" data-annual-year="${esc(year)}" data-annual-name="${esc(name)}"><span class="honor-frame" aria-hidden="true"></span><svg class="honor-corner tl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 36V2H36M7 29V7H29M2 18Q18 18 18 2M7 19Q23 23 19 7" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 12l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="honor-corner tr" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 36V2H36M7 29V7H29M2 18Q18 18 18 2M7 19Q23 23 19 7" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 12l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="honor-corner bl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 36V2H36M7 29V7H29M2 18Q18 18 18 2M7 19Q23 23 19 7" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 12l3-3 3 3-3 3z" fill="currentColor"/></svg><svg class="honor-corner br" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 36V2H36M7 29V7H29M2 18Q18 18 18 2M7 19Q23 23 19 7" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 12l3-3 3 3-3 3z" fill="currentColor"/></svg><span class="honor-edition">MOA · ${esc(year)} ANNUAL HONORS</span><svg class="honor-emblem" viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id="medal-${esc(year)}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9a793e"/><stop offset=".23" stop-color="#e9d7a4"/><stop offset=".48" stop-color="#b89a57"/><stop offset=".73" stop-color="#f3e3b5"/><stop offset="1" stop-color="#96733b"/></linearGradient></defs><path d="M33 55L20 97l17-8 10 10 6-40M67 55l13 42-17-8-10 10-6-40" fill="#6c293b" stroke="#9b7954" stroke-width=".7"/><circle cx="50" cy="43" r="37" fill="url(#medal-${esc(year)})" stroke="#a28449" stroke-width=".8"/><circle cx="50" cy="43" r="32" fill="none" stroke="#fff3d2" stroke-width=".8"/><circle cx="50" cy="43" r="28" fill="#f2e3b9" stroke="#997a43" stroke-width=".8"/><circle cx="50" cy="43" r="24" fill="none" stroke="#b49a61" stroke-dasharray="1 2.6"/><path d="M34 34l9 8 7-15 7 15 9-8-5 21H39zM39 60h22" fill="none" stroke="#876530" stroke-width="1.9" stroke-linejoin="round"/><path d="M50 10v4M50 72v4M17 43h4M79 43h4" stroke="#fff8df" stroke-width="1.3"/></svg><span class="honor-title">올해의 칭찬왕</span><span class="honor-sub">동료들이 전한 마음으로 선정된 영예</span><span class="honor-rule"></span><span class="honor-name">${esc(name)}<small> 선생님</small></span><span class="honor-count">받은 칭찬 <strong>${n}</strong>건${leaders.length>1?' · 공동 수상':''}</span>${storyHonorExtra(year)}<span class="honor-sign">MOA · 132병동</span><span class="honor-read">받은 마음 읽기 <span aria-hidden="true">›</span></span></button>`});
   if(!leaders.length)pages.push({label:'올해의 칭찬왕',html:'<div class="eyebrow">ANNUAL HONORS</div><h3>올해의 칭찬왕</h3><p>해당 연도의 칭찬 기록이 없어요.</p>'});
   let lastMonth='';
   for(const x of items){const date=String(x.date||''),m=date.slice(5,7);if(m!==lastMonth){lastMonth=m;pages.push({label:+m+'월',html:`<div class="eyebrow">${esc(year)} · ${+m}월</div><h3>${+m}월의 우리</h3><p>함께했던 하루하루가<br>소중한 기억으로 남았습니다.</p>`});}
@@ -2268,7 +2296,7 @@ function turnAlbum(n){if(activeFlip)return;const target=Math.max(0,Math.min(limi
 function attachDrag(stage){let drag=null,suppress=false;stage.addEventListener('pointerdown',e=>{if(activeFlip||e.button!==0||e.target.closest('button:not(.edge)'))return;const edge=e.target.closest('.edge');drag={x:e.clientX,y:e.clientY,id:e.pointerId,f:null,delta:edge?+edge.dataset.turn:0};if(edge)stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.f){if(!drag.delta&&Math.abs(dy)>16&&Math.abs(dy)>Math.abs(dx)){drag=null;return}if(Math.abs(dx)<7||(!drag.delta&&Math.abs(dx)<Math.abs(dy)*1.25))return;const delta=drag.delta||(dx<0?1:-1),n=currentIndex()+delta;if(n<0||n>limitIndex()||dx*delta>0){return}drag.f=beginFlip(n);if(!drag.f){drag=null;return}stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');suppress=true}const f=drag.f;paintFlip(f,Math.max(0,(f.forward?-dx:dx)/(f.w*.95)));e.preventDefault()});function up(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const d=drag,f=d.f;drag=null;stage.classList.remove('dragging');if(f)settleFlip(f,!cancel&&f.progress>.20?1:0);else if(!cancel&&d.delta&&Math.abs(e.clientX-d.x)<8){suppress=true;turnAlbum(currentIndex()+d.delta)}if(suppress)setTimeout(()=>suppress=false,150)}stage.addEventListener('pointerup',e=>up(e));stage.addEventListener('pointercancel',e=>up(e,true));stage.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();return}const edge=e.target.closest('.edge');if(edge){e.preventDefault();turnAlbum(currentIndex()+Number(edge.dataset.turn))}},true)}
 
  const originalMake=makeLeaves;makeLeaves=function(n){const leaves=originalMake(n);for(const leaf of leaves)for(const img of leaf.querySelectorAll('img[data-album-private]')){const id=img.dataset.albumPrivate;if(photos.has(id))img.src=photos.get(id);else getPhoto(id).then(u=>applyPhoto(id,u));}return leaves;};
- function key(e){if(disposed||tab!=='fame'||fv!=='year'||!elBook.isConnected||!$('#modal').classList.contains('hidden')||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turnAlbum(currentIndex()+(e.key==='ArrowRight'?1:-1));}}
+ function key(e){if(disposed||(!(storyPreviewYear===year)&& (tab!=='fame'||fv!=='year'))||!elBook.isConnected||!$('#modal').classList.contains('hidden')||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turnAlbum(currentIndex()+(e.key==='ArrowRight'?1:-1));}}
  function resize(){if(activeFlip)finishFlip(activeFlip,false);if(!disposed&&elBook.isConnected)drawAlbum();}
  const mq=matchMedia('(max-width:650px)');mq.addEventListener('change',resize);document.addEventListener('keydown',key);
  stage.addEventListener('click',e=>{const b=e.target.closest('[data-album-photo],[data-album-demo]');if(!b||activeFlip)return;const img=b.querySelector('img');if(!img?.src)return;openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">함께한 순간</h2><img alt="함께한 순간" style="display:block;width:100%;max-height:75vh;object-fit:contain" src="${esc(img.src)}">`);});
@@ -2296,6 +2324,65 @@ if (DEMO) {
   $('#demobar').classList.remove('hidden');
   $('#demobar').innerHTML = '<b>체험용 화면</b>이에요. 서버에 연결되지 않아 새로고침하면 처음으로 돌아가요. 관리자 체험: 아래 \'관리자\' → 파트장 <b>0000</b> · 교육 담당 <b>1111</b>';
 }
+let rvMode='records',rvOpen='',rvType='month',rvPeriod='',rvInit=false;
+const rvOriginalDraw=DRAW.award;
+function rvEligible(){return A.posts.filter(p=>p.status==='ok'&&!p.rep&&p.to&&(rvType==='month'?ym(p.d)===rvPeriod:half(p.d)===rvPeriod));}
+function rvPeriods(){const vals=new Set([rvType==='month'?NOW():half(TODAY())]);for(const p of A.posts)vals.add(rvType==='month'?ym(p.d):half(p.d));for(const a of AW())if(a.type===rvType)vals.add(a.period);return [...vals].filter(Boolean).sort().reverse();}
+function rvDraw(){if(!A)return;const periods=rvPeriods();if(!periods.includes(rvPeriod))rvPeriod=periods[0];$('#rvMonth').className='btn '+(rvType==='month'?'':'ghost');$('#rvHalf').className='btn '+(rvType==='half'?'':'ghost');$('#rvPeriod').innerHTML=periods.map(v=>`<option value="${esc(v)}">${esc(rvType==='month'?ymTxt(v):hTxt(v))}</option>`).join('');$('#rvPeriod').value=rvPeriod;const all=rvEligible(), map=new Map();for(const p of all){if(!map.has(p.to))map.set(p.to,[]);map.get(p.to).push(p);}const q=$('#rvSearch').value.trim();const entries=[...map].filter(([n])=>n.includes(q)).sort((a,b)=>($('#rvSort').value==='count'?b[1].length-a[1].length:0)||a[0].localeCompare(b[0],'ko'));$('#rvSummary').textContent=`${map.size}명의 선생님께 ${all.length}개의 마음이 전해졌어요. 숫자만으로 수상자를 정하지 않아요.`;$('#rvPeople').innerHTML=entries.length?entries.map(([n,ps])=>{const counts=KINDS.map((_,k)=>ps.filter(p=>+p.k===k).length), awards=AW().filter(a=>a.type===rvType&&a.period===rvPeriod&&a.who===n);return `<div class="review-person"><h3>${esc(n)} 선생님</h3><div class="hint">받은 마음 ${ps.length}개${awards.length?' · '+awards.map(a=>esc(a.name)+(a.pub?' (발표됨)':' (준비 중)')).join(', '):''}</div><div class="review-counts">${counts.map((c,k)=>`<div style="background:${['#fff2c8','#fbe1d5','#e0efe0','#ede5f6'][k]}">${KINDS[k]}<b>${c}</b></div>`).join('')}</div><button class="btn ghost sm" type="button" data-rv-open="${esc(n)}">${rvOpen===n?'받은 마음 접기':'받은 마음 확인하기'}</button><button class="btn sm" type="button" data-rv-award="${esc(n)}">시상하기</button>${rvOpen===n?`<div class="review-notes">${ps.slice().sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>noteHTML(p,i,true)).join('')}</div>`:''}</div>`}).join(''):'<p class="empty">해당 기간에 받은 마음이 없어요.</p>';}
+function rvShow(){ $('#reviewHub').hidden=rvMode!=='people';$('#rvWork').hidden=rvMode==='people';$('#aForm').hidden=rvMode!=='form';$('#rvRecordCard').hidden=rvMode!=='records';if(rvMode==='records'){const published=$('#pmAwardStatus').value==='published';$('#simpleDraft').classList.toggle('ghost',published);$('#simplePublished').classList.toggle('ghost',!published);$('#simpleDraft').setAttribute('aria-pressed',!published);$('#simplePublished').setAttribute('aria-pressed',published);$('#simpleRecordHint').textContent=published?'발표한 상 '+AW().filter(a=>a.pub&&publishedMatch(a)).length+'개':'준비한 상 '+AW().filter(a=>!a.pub).length+'개';}if(rvMode==='people')rvDraw();if(rvMode==='form')$('#rvChosen').innerHTML=`<strong>${esc($('#aWho').value)} 선생님</strong><br>${esc(ed.type==='month'?ymTxt(ed.period):hTxt(ed.period))} · ${ed.type==='month'?'이달의 주인공':'MOA AWARDS'}`;}
+DRAW.award=function(){rvOriginalDraw();if(!rvInit){rvInit=true;rvType=ed.type;rvPeriod=ed.period;}rvShow();};
+function rvBack(){rvMode='records';rvOpen='';rvShow();window.scrollTo(0,0);}
+$('#rvMonth').onclick=()=>{rvType='month';rvPeriod='';rvOpen='';rvDraw()};$('#rvHalf').onclick=()=>{rvType='half';rvPeriod='';rvOpen='';rvDraw()};$('#rvPeriod').onchange=e=>{rvPeriod=e.target.value;rvOpen='';rvDraw()};$('#rvSort').onchange=rvDraw;$('#rvSearch').oninput=rvDraw;$('#rvBack').onclick=rvBack;$('#rvBackRecords').onclick=rvBack;$('#rvRecords').onclick=()=>{rvMode='records';DRAW.award();window.scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.rvOpen){rvOpen=rvOpen===d.rvOpen?'':d.rvOpen;rvDraw();if(rvOpen)b.dataset.rvOpen&&[...document.querySelectorAll('[data-rv-open]')].find(x=>x.dataset.rvOpen===rvOpen)?.scrollIntoView({block:'nearest'});return;}if(d.rvAward){resetForm({type:rvType,period:rvPeriod,posts:new Set(rvEligible().filter(p=>p.to===d.rvAward).map(p=>p.id))});$('#aWho').value=d.rvAward;rvMode='form';DRAW.award();window.scrollTo(0,0);return;}if(d.aed||d.amk){rvMode='form';}else if(d.monthAward||d.halfAward){rvMode='people';rvType=d.halfAward?'half':'month';rvPeriod=d.halfAward||d.monthAward;rvOpen='';}else if(d.at==='award'||b.id==='aNew'){rvMode=b.id==='aNew'?'people':'records';rvOpen='';}},true);
+
+function publishedMatch(a){if($('#pmAwardStatus').value!=='published')return true;return (!$('#pubType').value||a.type===$('#pubType').value)&&(!$('#pubPeriod').value||a.period===$('#pubPeriod').value)&&(!$('#pubName').value||a.name===$('#pubName').value);}
+function syncPublishedFilters(){const on=$('#pmAwardStatus').value==='published';$('#publishedFilters').hidden=!on;if(!on)return;const all=AW().filter(a=>a.pub&&(!$('#pubType').value||a.type===$('#pubType').value));const period=$('#pubPeriod');const old=period.value;const periods=[...new Map(all.map(a=>[a.period,perTxt(a)])).entries()].sort((a,b)=>b[0].localeCompare(a[0]));period.innerHTML='<option value="">전체 기간</option>'+periods.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');period.value=periods.some(([v])=>v===old)?old:'';const name=$('#pubName');const oldName=name.value;const names=[...new Set(all.filter(a=>!period.value||a.period===period.value).map(a=>a.name))].sort((a,b)=>a.localeCompare(b,'ko'));name.innerHTML='<option value="">전체 상</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');name.value=names.includes(oldName)?oldName:'';}
+$('#pubType').onchange=()=>{$('#pubPeriod').value='';$('#pubName').value='';DRAW.award()};$('#pubPeriod').onchange=()=>{$('#pubName').value='';DRAW.award()};$('#pubName').onchange=()=>DRAW.award();
+$('#simpleDraft').onclick=()=>{$('#pmAwardStatus').value='draft';DRAW.award()};$('#simplePublished').onclick=()=>{$('#pmAwardStatus').value='published';DRAW.award()};
+$('#pmSearch').oninput=()=>DRAW.posts();$('#pmKind').onchange=()=>DRAW.posts();$('#pmAwardType').onchange=()=>DRAW.award();$('#pmAwardStatus').onchange=()=>DRAW.award();
+
+let storyPreviewYear='', storyAdminYear='', storyAdminRecords={}, storyAdminYears=[];
+function storyIsPublished(y){return !!S?.storyRecords?.[y]?.published;}
+function storyRecord(y){return isAdminView()&&role==='admin'&&storyPreviewYear===y?(storyAdminRecords[y]||{}):(S?.storyRecords?.[y]||{});}
+function storyLeaders(y){return storyRecord(y).leaders||[];}
+function storyPraiseNotes(y,name){const r=storyRecord(y),source=isAdminView()&&role==='admin'&&storyPreviewYear===y?(A?.posts||[]):(S?.posts||[]);const ps=annualPraisePosts(source,y,name).filter(p=>!p.rep);return r.published&&Array.isArray(r.praiseIds)?ps.filter(p=>r.praiseIds.includes(p.id)):ps;}
+function storyHonorExtra(y){const r=storyRecord(y);return (r.message?`<p class="story-copy">${esc(r.message)}</p>`:'')+(r.gift?`<p>선물 · ${esc(r.gift)}</p>`:'');}
+const originalStoryRender=render;
+render=function(){if(!(isAdminView()&&role==='admin'&&aTab==='storyAdmin')){storyPreviewYear='';if($('#storyPreviewHost'))$('#storyPreviewHost').replaceChildren();}return originalStoryRender();};
+TIC.storyAdmin='<path d="M12 7v14"/><path d="M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/>';
+let storyAdminEpoch=0;
+DRAW.storyAdmin=async()=>{
+ if(!isAdminView()||role!=='admin')return;
+ const host=$('#storyAdminHost'), epoch=++storyAdminEpoch;storyPreviewYear='';releaseYearAlbum();host.innerHTML='<p class="hint">연간 기록을 불러오는 중…</p>';
+ try{const result=await api('story.admin',{pw});if(epoch!==storyAdminEpoch||!isAdminView()||aTab!=='storyAdmin')return;storyAdminRecords=result.records;storyAdminYears=result.years;if(!storyAdminYears.includes(storyAdminYear))storyAdminYear=storyAdminYears[0];drawStoryAdmin();}catch(e){if(epoch===storyAdminEpoch)host.innerHTML=`<p class="hint">${esc(e.message)}</p><button class="btn ghost" data-at="storyAdmin">다시 시도</button>`;}
+};
+function drawStoryAdmin(){
+ const y=storyAdminYear,r=storyAdminRecords[y]||{},leaders=r.leaders||[],can=y<TODAY().slice(0,4),host=$('#storyAdminHost');
+ host.innerHTML=`<div class="card" style="max-width:760px;margin:0 auto 18px;padding:24px"><h2 style="font-size:24px;margin:0 0 6px">모아 스토리 공개</h2><p class="hint">한 해의 사진과 올해의 칭찬왕을 함께 공개합니다.</p><label for="storyAdminYear">연도</label><select id="storyAdminYear">${storyAdminYears.map(v=>`<option value="${esc(v)}" ${v===y?'selected':''}>${esc(v)}년</option>`).join('')}</select><div style="margin:20px 0;padding:18px;background:#f4f7f4;border-radius:12px"><strong style="font-size:19px">${esc(y)}년 우리의 이야기</strong><p>사진 ${Number(r.photos)||0}장 · ${r.published?'공개 완료':can?'공개 준비':'다음 해 1월 공개 예정'}</p></div><h3>올해의 칭찬왕</h3><div style="background:#faf8f1;border:1px solid #ddd3ba;border-radius:12px;padding:20px;text-align:center">${wreath('crown',84,60)}${leaders.length?leaders.map(([name,n])=>`<h3 style="font-size:22px;margin:8px 0">${esc(name)} 선생님</h3><p>받은 칭찬 ${n}건</p>`).join(''):'<p>집계할 칭찬이 없어요.</p>'}<p class="hint">${r.published?'최종 수상자':can?'최종 집계 · 자동 선정':'현재 기준 예상 수상자 · 연말 최종 집계'}${leaders.length>1?' · 공동 수상':''}</p></div>${r.published?`${r.message?`<p>${esc(r.message)}</p>`:''}${r.gift?`<p>선물 · ${esc(r.gift)}</p>`:''}`:`<label>축하 메시지 (선택 사항)<textarea id="storyMessage" rows="3" maxlength="300" placeholder="수상자에게 전하고 싶은 축하와 격려의 말을 적어 주세요.">${esc(r.message||'')}</textarea></label><label>선물 (선택 사항)<input id="storyGift" maxlength="80" placeholder="선물이 있는 경우에만 입력해 주세요." value="${esc(r.gift||'')}"></label>`}<button type="button" class="btn ghost full" id="storyPreview">앨범 미리보기</button>${r.published?'':`<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn ghost" style="flex:1" id="storySave">임시 저장</button><button type="button" class="btn" style="flex:2" id="storyPublish" ${can?'':'disabled'}>모아 스토리 공개</button></div><p class="hint" style="text-align:center">${Number(y)+1}년 1월부터 공개 가능</p>`}</div><div id="storyPreviewHost"></div>`;
+ const values=()=>({year:y,message:$('#storyMessage')?.value.trim()||'',gift:$('#storyGift')?.value.trim()||''});
+ $('#storyAdminYear').onchange=e=>{storyAdminYear=e.target.value;storyPreviewYear='';releaseYearAlbum();drawStoryAdmin();};
+ $('#storyPreview').onclick=()=>{if(!r.published)Object.assign(r,values());storyPreviewYear=y;releaseYearAlbum();drawYearAlbum(y).then(()=>$('#storyPreviewHost')?.scrollIntoView({block:'start',behavior:'smooth'}));};
+ if($('#storySave'))$('#storySave').onclick=()=>busy($('#storySave'),async()=>{try{await api('story.save',{pw,...values()});toast('임시 저장했어요.');}catch(e){toast(e.message,1);}});
+ if($('#storyPublish'))$('#storyPublish').onclick=()=>{if(!can||r.published||!confirm(`${y}년 앨범과 올해의 칭찬왕을 함께 공개할까요?`))return;busy($('#storyPublish'),async()=>{try{await api('story.publish',{pw,...values()});await loadPublic(true);toast('모아 스토리를 공개했어요.');DRAW.storyAdmin();}catch(e){toast(e.message,1);}});};
+}
+// Private education submissions. The R2 object is returned only through the authorized education API.
+TIC.edSend=TIC.edInbox='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>';
+const edStatus={new:'미확인',working:'제작 중',done:'완료'};
+let edRows=[],edEpoch=0;
+function edDue(month){const [y,m]=month.split('-').map(Number);const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();return 15+(3-first+7)%7;}
+function edDeadlineHTML(month){const day=edDue(month),m=Number(month.slice(5,7)),latest=S?.drugSubmission,done=latest?.month===month;return `<div class="ed-deadline-info"><div class="ed-deadline-line"><span>제출 기한</span><strong>${m}월 ${day}일(수)까지</strong></div><p class="hint">매월 셋째 주 수요일 · 오늘의 약물 교육자료 제작을 위해 협조해 주셔서 감사합니다.</p><div class="ed-deadline-status ${done?'complete':'waiting'}">${done?'✓ 제출 완료':'제출 전'}</div>${done?`<p class="hint" style="margin-top:8px">${esc(latest.date.replaceAll('-','.'))} 제출 · ${esc(latest.name)} 선생님</p>`:''}</div>`;}
+DRAW.edSend=()=>{$('#edDeadline').innerHTML=edDeadlineHTML(NOW());$('#edSendForm button[type=submit]').disabled=preview||!getToken();};
+function edInboxRows(){if(!isAdminView()||role!=='edu')return;$('#edStats').innerHTML=Object.entries(edStatus).map(([k,n])=>`<div>${n}<strong>${edRows.filter(r=>r.status===k).length}</strong></div>`).join('');const f=$('#edFilter').value;$('#edReceived').innerHTML=edRows.filter(r=>f==='all'||r.status===f).map(r=>`<div class="editem"><div class="row"><h3>${esc(ymTxt(r.month))} 약물 리스트</h3><span class="edstatus">${edStatus[r.status]}</span></div><p class="hint">${esc(r.name)} 선생님 · ${esc(r.date)}</p><p>${esc(r.fileName)}</p>${r.memo?`<p>${esc(r.memo)}</p>`:''}<div class="edactions"><button class="btn ghost" type="button" data-ed-download="${esc(r.id)}">파일 받기</button>${r.status==='new'?`<button class="btn" type="button" data-ed-start="${esc(r.id)}">확인 및 제작 시작</button>`:r.status==='working'?`<button class="btn" type="button" data-ed-publish="${esc(r.id)}">교육자료 공개</button>`:'<span class="edstatus">공개 완료</span>'}</div></div>`).join('')||'<p class="hint">해당하는 자료가 없어요.</p>';$('#edPublished').innerHTML=(A?.drugs||[]).slice().sort((a,b)=>b.ym.localeCompare(a.ym)).map(d=>drugHTML(d,0)).join('')||'<p class="hint">등록된 자료가 없어요.</p>';}
+DRAW.edInbox=async()=>{if(!isAdminView()||role!=='edu')return;const epoch=++edEpoch;$('#edReceived').innerHTML='<p class="hint">제출 내역을 불러오는 중…</p>';try{const r=await api('drugbox.list',{pw});if(epoch!==edEpoch||!isAdminView()||role!=='edu'||aTab!=='edInbox')return;edRows=r.items;edInboxRows();}catch(e){if(epoch===edEpoch)$('#edReceived').textContent=e.message;}};
+$('#edFilter').onchange=edInboxRows;
+$('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await api('drugbox.submit',{fileName:f.name,data:await fileToB64(f),memo:$('#edMemo').value.trim()});$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;await loadPublic(true);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){toast(e.message,1);}});}
+ if(d.edStart){await busy(b,async()=>{try{await api('drugbox.start',{pw,id:r.id});DRAW.edInbox();}catch(e){toast(e.message,1);}});}
+ if(d.edPublish){openModal(`<button class="x" data-close="1" type="button">×</button><h2 id="mdT">${esc(ymTxt(r.month))} 교육자료 공개</h2><form id="edPublishForm"><label for="edDrive">구글 드라이브 공유 링크</label><input id="edDrive" type="url" required placeholder="https://drive.google.com/..."><button class="btn edwide" type="submit">공개하기</button></form>`);$('#edPublishForm').onsubmit=async ev=>{ev.preventDefault();await busy(ev.target.querySelector('button'),async()=>{try{await api('drugbox.publish',{pw,id:r.id,link:$('#edDrive').value});closeM();await loadAdmin();await loadPublic(true);DRAW.edInbox();toast('교육자료를 공개했어요.');}catch(e){toast(e.message,1);}});};}
+});
+const edHomeDraw=DRAW.home;DRAW.home=()=>{edHomeDraw();const el=$('#hLib');if(el)el.insertAdjacentHTML('beforeend',`<button class="li" data-t="edSend"><span class="lic g">${tabIc('edSend')}</span><div><b>교육 소통함</b><small>약물 리스트 교육전담에게 보내기</small></div>${chevR}</button>`);};
+const edDrugDraw=DRAW.drug;DRAW.drug=()=>{edDrugDraw();const month=NOW(),done=S?.drugSubmission?.month===month;$('#dList').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">약물 리스트 제출</h2>${edDeadlineHTML(month)}<button class="btn" data-t="edSend" style="margin-top:14px">${done?'약물 리스트 추가 제출':'약물 리스트 올리기'}</button></div>`);};
+
 start();
 }
 
