@@ -722,7 +722,7 @@ details.card>summary,.sum{font-weight:700}
       <div class="sh"><h3 id="fHead">이달의 주인공</h3><span id="fSub"></span></div>
       <div id="fCards"></div>
       <div class="mawards" id="fAwards"></div>
-      <div id="fTrees"></div>
+
     </div>
   </section>
 
@@ -748,7 +748,7 @@ details.card>summary,.sum{font-weight:700}
   <!-- 관리자: 할 일 -->
   <section id="v-todo" class="hidden">
     <p class="big" style="margin:4px 0 6px">오늘 확인할 일이에요</p>
-    <p class="hint" style="margin:0 0 20px">빨간 칸부터 확인해 주세요. 버튼을 누르면 바로 그 화면으로 가요.</p>
+    <p class="hint" style="margin:0 0 20px">버튼을 누르면 바로 그 화면으로 가요.</p>
     <div class="todo" id="tdList"></div>
   </section>
 
@@ -758,7 +758,6 @@ details.card>summary,.sum{font-weight:700}
     <div class="seg3" id="aFs"></div>
     <p class="hint" style="margin:0 0 16px">이상한 글은 '숨기기'를 누르면 직원 화면에서 사라져요. 지워지지는 않아서 '다시 보이기'로 되돌릴 수 있어요.</p>
     <div class="alist2" id="aBody"></div>
-    <details class="card" style="margin-top:24px"><summary class="sum">쓴 사람 확인 기록</summary><ul class="log" id="aLog" style="margin-top:10px"></ul></details>
   </section>
 
   <!-- 관리자: 상 주기 -->
@@ -784,11 +783,6 @@ details.card>summary,.sum{font-weight:700}
         
         
         <details class="more2"><summary class="sum">추가 설정 (필요할 때만)</summary>
-          
-          <label class="chk"><input type="checkbox" id="aShowName" checked>받는 분 이름 공개</label>
-          <label class="chk"><input type="checkbox" id="aNotice" checked>발표할 때 알림에도 올리기</label>
-          <label for="aDetail">추가로 전하고 싶은 말 (선택 사항)</label>
-          <textarea id="aDetail" style="min-height:90px"></textarea>
           <label for="aGift">선물</label>
           <input type="text" id="aGift" placeholder="예: 커피 쿠폰">
           <label class="chk"><input type="checkbox" id="aGiftShow">선물을 직원에게 공개</label>
@@ -865,13 +859,11 @@ details.card>summary,.sum{font-weight:700}
         <div class="set"><div><b>병동 전체 응원도 잎으로 세기</b><p>개인 칭찬 순위에는 어떤 경우에도 들어가지 않아요.</p></div><button class="sw" type="button" id="tWard" role="switch" aria-checked="true" aria-label="병동 전체 응원 포함"></button></div>
         <div class="set"><div><b>다 채우면 함께 받는 보상</b><p>켜면 직원 화면 감사나무에 보상이 함께 보여요.</p></div><button class="sw" type="button" id="tRew" role="switch" aria-checked="false" aria-label="공동 보상 보이기"></button></div>
         <input type="text" id="tRewTxt" maxlength="40" placeholder="예: 병동 간식 파티">
-        <p class="hint">1월 소나무부터 12월 전나무까지 달마다 다른 나무가 자라요. 달이 끝나면 그 나무는 명예의 전당 '감사나무 기록'에 저절로 보관돼요.</p>
+
         <div class="msg" id="tMsg" role="status"></div>
         <details class="more2"><summary class="sum">운영 규칙 (처음 한 번만 정하면 돼요)</summary>
-          <div class="set"><div><b>관리자가 보고 나서 게시</b><p>켜면 모든 마음이 '기다리는 마음'으로 들어와요.</p></div><button class="sw" type="button" id="sAppr" role="switch" aria-checked="false" aria-label="관리자가 보고 나서 게시"></button></div>
           <div class="set"><div><b>하루에 쓸 수 있는 마음 수</b></div><select id="sLim" style="width:auto"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
           <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>걸러낼 단어</b><p>이 단어가 들어간 마음은 바로 붙지 않고 기다려요. 쉼표로 구분해요.</p></div><input type="text" id="sBan"></div>
-          <div class="set" style="grid-template-columns:minmax(0,1fr)"><div><b>상 이름 예시</b><p>시상하기에서 눌러 고를 수 있는 이름이에요. 쉼표로 구분해요.</p></div><input type="text" id="sAw"></div>
           <button class="btn full" type="button" id="sSave">운영 규칙 저장</button>
         </details>
       </div>
@@ -1354,7 +1346,26 @@ let cid = store.get('cid', null); if (!cid) { cid = Math.random().toString(36).s
 let liked = new Set(store.get('liked', [])), reported = new Set(store.get('reported', [])), seen = new Set(store.get('seen', []));
 let fresh = new Set();
 let wK = 0, wWard = false, nK = 0, aFilt = 'all', fv = 'month', fval = '';
-let authors = {};        // 확인한 쓴 사람
+let authors = Object.create(null);
+let authorPending = new Map();
+let authorEpoch = 0;
+function clearAuthors(){authorEpoch++; authors=Object.create(null); authorPending.clear();}
+function authorText(id){const a=authors[id];return a ? (a.error ? "불러오지 못했어요" : (a.author || "이름 정보 없음")) : "불러오는 중…";}
+async function revealVisibleAuthors(posts){
+  if(!isAdminView() || role!=="admin" || !pw)return;
+  const epoch=authorEpoch, password=pw;
+  const ids=posts.map(p=>p.id);
+  for(const id of ids){
+    if(epoch!==authorEpoch || !isAdminView() || role!=="admin" || aTab!=="posts")return;
+    if(authors[id] || authorPending.has(id))continue;
+    const marker={};authorPending.set(id,marker);
+    try{const r=await api("author",{id,who:role,pw:password});if(epoch===authorEpoch && pw===password && role==="admin")authors[id]={author:r.author};}
+    catch(e){if(epoch===authorEpoch)authors[id]={error:true};}
+    finally{if(authorPending.get(id)===marker)authorPending.delete(id);}
+    if(epoch!==authorEpoch || !isAdminView() || role!=="admin")return;
+    const el=document.querySelector(`#aBody [data-author-name="${Number(id)}"]`);if(el)el.textContent=authorText(id);
+  }
+}
 const TODAY = () => (S && S.today) || (A && A.today) || localToday();
 const NOW = () => ym(TODAY());
 const NOWH = () => TODAY().slice(0, 7);
@@ -1404,6 +1415,7 @@ function route() {
 function render() {
   if (!S) S = emptyS();
   const adm = isAdminView();
+  if(!adm){clearAuthors(); $('#aBody').replaceChildren();}
   document.body.classList.toggle('adm', adm);
   $('#pvbar').classList.toggle('hidden', !preview);
   $('#footAdmin').classList.toggle('hidden', adm || preview);
@@ -1479,7 +1491,7 @@ function noteHTML(p, i, plain) {
     <div class="to">To. ${esc(toTxt(p))}</div>
     <p class="txt">${esc(p.txt)}</p>
     <div class="meta"><span class="tag">${KINDS[p.k] || ''}</span><span>${md(p.d)}</span></div>
-    <div class="meta" style="margin-top:6px"><span>From. 익명의 동료</span>${plain || preview ? '' : `<span class="acts">
+    <div class="meta" style="margin-top:6px;justify-content:flex-end">${plain || preview ? '' : `<span class="acts">
       <button class="ic${liked.has(p.id) ? ' on' : ''}" data-like="${p.id}" aria-label="공감">${heart}${p.like}</button>
       <button class="ic${reported.has(p.id) ? ' on' : ''}" data-rep="${p.id}" aria-label="신고">${flag}${reported.has(p.id) ? '신고됨' : '신고'}</button></span>`}</div>
   </article>`;
@@ -1582,10 +1594,7 @@ DRAW.fame = () => {
   $('#fCards').classList.toggle('hidden',fv==='half');
   $('#fAwards').classList.toggle('hidden',fv==='month');
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
-  const tr = (S.trees || []).filter(r => /^\d{4}-\d{2}$/.test(r.h) && (fv === 'month' ? r.h === fval : fv === 'half' ? half(r.h + '-01') === fval : r.h.startsWith(fval)));
   requestAnimationFrame(() => paintTrees());
-  $('#fTrees').classList.toggle('hidden',fv!=='year');
-  $('#fTrees').innerHTML = tr.length ? `<div class="sh" style="margin-top:48px"><h3>감사나무 기록</h3><span>달마다 함께 키운 나무예요</span></div><div class="trees">${tr.map(r => `<div class="trec">${treeBox(r.n, r.goal, r.h, 'sm')}<b>${mTxt(r.h)} · ${mTree(r.h).name}</b><span>마음 ${r.n}건 · 목표 ${r.goal}건</span><br>${r.n >= r.goal ? `<span class="ok">나무 완성${r.reward ? ' · ' + esc(r.reward) : ''}</span>` : `<span>${Math.round(r.n / r.goal * 100)}%까지 자랐어요</span>`}</div>`).join('')}</div>` : '';
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
 function closeM() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
@@ -1607,7 +1616,7 @@ function openTree() {
    ${segHTML(n, g)}
    <p style="font-weight:700;margin:12px 0 4px">${n >= g ? '나무가 다 자랐어요! 함께해 주셔서 고마워요.' : `나무가 다 자라기까지 마음 ${g - n}건 남았어요.`}</p>
    ${rw ? `<p style="margin:0">함께 채우면: <b>${esc(rw)}</b></p>` : ''}
-   <p class="hint">목표의 30%까지는 새싹, 70%까지는 자라는 나무, 그 이상이면 다 자란 나무가 돼요. 따로 참여하실 건 없어요.<br>달마다 다른 나무가 자라요. 달이 바뀌면 이 나무는 명예의 전당 '감사나무 기록'에 보관되고, 새 달의 나무가 새싹부터 다시 자라기 시작해요.</p>`);
+   <p class="hint">목표의 30%까지는 새싹, 70%까지는 자라는 나무, 그 이상이면 다 자란 나무가 돼요. 따로 참여하실 건 없어요.<br>달이 바뀌면 새 달의 나무가 새싹부터 다시 자라기 시작해요.</p>`);
   requestAnimationFrame(() => paintTrees($('#mdBox')));
 }
 
@@ -1618,12 +1627,13 @@ DRAW.todo = () => {
   const r = A.posts.filter(p => p.rep && p.status !== 'hide').length, w = A.posts.filter(p => p.status === 'wait').length;
   const aw = A.awards.filter(a => a.type === 'month' && a.period === NOW() && a.pub).length, mo = +NOW().slice(5);
   const dr = A.drugs.some(d => d.ym === NOW()), t = TODAY(), at = A.topics.filter(x => x.from <= t && t <= x.to)[0];
-  const T = [[r ? 'warn' : 'ok', r ? `신고된 마음 ${r}건` : '신고된 마음 없음', r ? '내용을 보고 숨길지 정해 주세요.' : '지금은 확인할 신고가 없어요.', 'posts', 'rep', r ? '신고 확인하기' : '마음 둘러보기'],
+  const T = [
     ...(w || A.settings.appr ? [[w ? 'warn' : 'ok', w ? `기다리는 마음 ${w}건` : '기다리는 마음 없음', w ? '보고 괜찮으면 게시해 주세요.' : '모두 게시됐어요.', 'posts', 'wait', w ? '확인하기' : '마음 둘러보기']] : []),
     ['', `${mo}월 상 ${aw}개 발표함`, '좋은 마음을 골라 상을 주세요.', 'award', '', '상 주러 가기'],
     [dr ? 'ok' : '', dr ? `${mo}월 오늘의 약물 올림` : `${mo}월 오늘의 약물 아직 안 올림`, dr ? '교육 담당이 올려 줘요.' : '교육 담당이 올려 줄 거예요.', 'anews', '', '보러 가기'],
     [at ? 'ok' : '', at ? '마음 주제 게시 중' : '마음 주제 없음', at ? esc(at.title) : '없어도 괜찮아요. 정하면 홈에 배너로 보여요.', 'set', '', at ? '바꾸기' : '정하러 가기'],
-    ['', '알림 쓰기', '병동 공지, 교육 일정, 행사를 알려요.', 'anews', '', '쓰러 가기']];
+    ['', '알림 쓰기', '병동 공지, 교육 일정, 행사를 알려요.', 'anews', '', '쓰러 가기'],
+    [r ? 'warn' : 'ok', r ? `신고된 마음 ${r}건` : '신고된 마음 없음', r ? '내용을 보고 숨길지 정해 주세요.' : '지금은 확인할 신고가 없어요.', 'posts', 'rep', r ? '신고 확인하기' : '마음 둘러보기']];
   $('#tdList').innerHTML = T.map(([c, tt, p, g, af, bt]) => `<div class="tcard ${c}"><b>${tt}</b><p>${p}</p><span class="sp"></span><button class="btn${c === 'warn' ? ' gold' : ''}" data-at="${g}"${af ? ` data-af="${af}"` : ''}>${bt}</button></div>`).join('');
 };
 DRAW.posts = () => {
@@ -1633,10 +1643,12 @@ DRAW.posts = () => {
   $('#aM').classList.toggle('hidden', aFilt !== 'all');
   const f = aFilt, l = (f === 'all' ? A.posts.filter(p => ym(p.d) === m) : A.posts).filter(p => f === 'all' || (f === 'rep' && p.rep && p.status !== 'hide') || (f === 'wait' && p.status === 'wait') || (f === 'hide' && p.status === 'hide')).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
   $('#aBody').innerHTML = l.length ? l.map(p => `<div class="pcard${p.rep && p.status !== 'hide' ? ' rp' : ''}"><div class="tp"><b>To. ${esc(toTxt(p))}</b><span>${md(p.d)} · ${KINDS[p.k]}</span>${stOf(p)}</div>
+    <div class="sender" style="margin:8px 0"><span>쓴 사람: <b data-author-name="${p.id}">${esc(authorText(p.id))}</b></span></div>
     <p>${esc(p.txt)}</p>
     <div class="tbtn">${p.status === 'wait' ? `<button class="btn sm" data-ok="${p.id}">게시하기</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.rep && p.status !== 'hide' ? `<button class="btn ghost sm" data-clr="${p.id}">괜찮은 글이에요</button>` : ''}${p.status === 'ok' ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
-    ${authors[p.id] ? `<span class="hint" style="margin:0;align-self:center">쓴 사람: <b>${esc(authors[p.id].author)}</b> (사번 ${esc(authors[p.id].sabun || '-')})</span>` : `<button class="linkbtn" data-who="${p.id}">쓴 사람 보기</button>`}</div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
-  $('#aLog').innerHTML = A.logs.length ? A.logs.map(x => `<li>${esc(x.ts)} ${esc(x.text)}</li>`).join('') : '<li>아직 확인한 기록이 없어요. 쓴 사람을 볼 때마다 여기에 남아요.</li>';
+</div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
+  for(const p of l)if(authors[p.id]?.error)delete authors[p.id];
+  void revealVisibleAuthors(l);
 };
 
 /* 상 주기 */
@@ -1644,16 +1656,16 @@ let ed = { id: 0, type: 'month', period: '', posts: new Set(), icon: 'crown', co
 const AW = () => A.awards;
 function aPerOpts() { const ms = aMonths(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set(ms.map(m => half(m + '-01')))].sort().reverse().map(h => [h, hTxt(h)]); }
 const inPer = p => ed.type === 'month' ? ym(p.d) === ed.period : half(p.d) === ed.period;
-function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: $('#aShowName').checked, name: $('#aName').value.trim(), icon: ed.icon, color: ed.color, reason: $('#aReason').value.trim(), detail: $('#aDetail').value.trim(), gift: $('#aGift').value.trim(), giftShow: $('#aGiftShow').checked }; }
+function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: ed.showName !== false, name: $('#aName').value.trim(), icon: ed.icon, color: ed.color, reason: $('#aReason').value.trim(), detail: ed.detail || '', gift: $('#aGift').value.trim(), giftShow: $('#aGiftShow').checked }; }
 function aPreview() { const v = Object.assign(formVal(), { paid: false }); $('#aPrev').innerHTML = v.type === 'half' ? `<div style="max-width:380px;margin:auto">${certHTML(v, 1)}</div>` : `<div style="max-width:300px;margin:auto">${acardHTML(v, 1)}</div>`; }
 function resetForm(o = {}) {
   ed = Object.assign({ id: 0, type: 'month', period: NOW(), posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 }, o);
-  ['aWho', 'aName', 'aReason', 'aDetail', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aShowName').checked = true; $('#aGiftShow').checked = false; $('#aNotice').checked = true;
+  ['aWho', 'aName', 'aReason', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aGiftShow').checked = false;
   $('#aFormT').textContent = '시상하기';
 }
 function loadForm(a) {
   resetForm({ id: a.id, type: a.type, period: a.period, posts: new Set(a.posts || []), icon: a.icon, color: a.color, manual: 1 });
-  $('#aWho').value = a.who; $('#aShowName').checked = a.showName; $('#aName').value = a.name; $('#aReason').value = a.reason; $('#aDetail').value = a.detail; $('#aGift').value = a.gift; $('#aGiftShow').checked = a.giftShow;
+  $('#aWho').value = a.who; ed.showName = a.showName; $('#aName').value = a.name; $('#aReason').value = a.reason; ed.detail = a.detail || ''; $('#aGift').value = a.gift; $('#aGiftShow').checked = a.giftShow;
   $('#aFormT').textContent = `'${a.name}' 고치기`;
 }
 function autoPick() {
@@ -1707,7 +1719,7 @@ DRAW.set = () => {
   $('#tGoal').value = (s.goalH || {})[h] || 20; $('#tGoalP').textContent = `${mTxt(h)}(${mTree(h).name}) 목표예요. 마음이 이만큼 모이면 나무가 다 자라요.`;
   $('#tWard').setAttribute('aria-checked', !!s.ward); $('#tRew').setAttribute('aria-checked', !!s.rewOn);
   $('#tRewTxt').value = (s.reward || {})[h] || ''; $('#tRewTxt').classList.toggle('hidden', !s.rewOn);
-  $('#sAppr').setAttribute('aria-checked', !!s.appr); $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', '); $('#sAw').value = (s.sug || []).join(', ');
+  $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', ');
 };
 
 /* ===================== 관리자 동작 ===================== */
@@ -1726,7 +1738,7 @@ async function saveAward(publish) {
 
   if (publish && !AW().find(a=>a.id===ed.id && a.pub) && !window.confirm(`${v.who} 선생님의 '${v.name}'을(를) 발표할까요?`)) return;
   await busy(btn, async () => {
-    const r = await act('award.save', { award: v, publish, notify: $('#aNotice').checked }).catch(() => null);
+    const r = await act('award.save', { award: v, publish, notify: false }).catch(() => null);
     if (!r) return;
     resetForm(); render();
     say($('#aMsg'), r.pub ? `'${v.name}'이(가) 명예의 전당에 보여요.` : `'${v.name}'을(를) 저장했어요. 발표하기 전까지 직원에게는 보이지 않아요.`);
@@ -1748,9 +1760,9 @@ document.addEventListener('click', async e => {
   if (d.signout) { rawSet(TOKEN_KEY, null); rawSet(ID_KEY, null); location.reload(); return; }
   if (d.retry) { $('#bootErr').classList.add('hidden'); $('#boot').classList.remove('hidden'); return start(); }
   if (d.fv) { fv = d.fv; fval = ''; return DRAW.fame(); }
-  if (d.preview) { preview = true; location.hash = 'home'; return; }
+  if (d.preview) { clearAuthors(); $('#aBody').replaceChildren(); preview = true; location.hash = 'home'; return; }
   if (d.backadmin) { preview = false; location.hash = 'admin'; return; }
-  if (d.logout) { pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
+  if (d.logout) { clearAuthors(); $('#aBody').replaceChildren(); pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
   if (b.id === 'wOne' || b.id === 'wWard') { wWard = b.id === 'wWard'; return DRAW.write(); }
   if (d.wk) { wK = +d.wk; return DRAW.write(); }
   if (d.like) {
@@ -1767,7 +1779,7 @@ document.addEventListener('click', async e => {
     api('report', { id }).then(() => toast('신고했어요. 파트장님이 확인할게요.')).catch(err => toast(err.message, 1)); return;
   }
   // 관리자
-  if (d.who) { const r = await act('author', { id: +d.who, who: role }).catch(() => null); if (r) { authors[+d.who] = r; DRAW.posts(); } return; }
+
   if (d.hd) return act('post.status', { id: +d.hd, status: 'hide' }, '숨겼어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.un) return act('post.status', { id: +d.un, status: 'ok' }, '다시 보이게 했어요.').catch(() => {});
   if (d.ok) return act('post.status', { id: +d.ok, status: 'ok' }, '게시했어요.').catch(() => {});
@@ -1779,7 +1791,7 @@ document.addEventListener('click', async e => {
   if (d.icn) { ed.icon = d.icn; ed.manual = 1; return DRAW.award(); }
   if (d.col) { ed.color = d.col; ed.manual = 1; return DRAW.award(); }
   if (d.aed) { loadForm(AW().find(a => a.id === +d.aed)); DRAW.award(); $('#aForm').scrollIntoView({ block: 'start' }); return; }
-  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: true }, '발표했어요. 명예의 전당과 알림에 보여요.').catch(() => {});
+  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: false }, '발표했어요. 명예의 전당에 보여요.').catch(() => {});
   if (d.aun) return act('award.pub', { id: +d.aun, on: false }, '발표를 취소했어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.apaid) return act('award.paid', { id: +d.apaid }, '선물 표시를 바꿨어요.').catch(() => {});
   if (d.adel) return act('award.del', { id: +d.adel }, '지웠어요.').catch(() => {});
@@ -1792,9 +1804,8 @@ document.addEventListener('click', async e => {
   if (d.tdel) { if (tEd === +d.tdel) tEd = 0; return act('topic.del', { id: +d.tdel }, '주제를 지웠어요.').catch(() => {}); }
   if (b.id === 'tWard') return act('settings.save', { patch: { ward: !A.settings.ward } }, '감사나무 설정을 바꿨어요.', $('#tMsg')).catch(() => {});
   if (b.id === 'tRew') return act('settings.save', { patch: { rewOn: !A.settings.rewOn } }, A.settings.rewOn ? '공동 보상을 숨겼어요.' : '공동 보상을 보여 줘요.', $('#tMsg')).catch(() => {});
-  if (b.id === 'sAppr') { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); return; }
   if (b.id === 'sSave') {
-    const patch = { appr: $('#sAppr').getAttribute('aria-checked') === 'true', lim: +$('#sLim').value, ban: $('#sBan').value.split(',').map(s => s.trim()).filter(Boolean), sug: $('#sAw').value.split(',').map(s => s.trim()).filter(Boolean) };
+    const patch = { appr: false, lim: +$('#sLim').value, ban: $('#sBan').value.split(',').map(s => s.trim()).filter(Boolean) };
     return busy(b, () => act('settings.save', { patch }, '운영 규칙을 저장했어요.', $('#tMsg')).catch(() => {}));
   }
 });
