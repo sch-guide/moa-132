@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#ffffff">
 <title>MOA · 132병동</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230f766e'/%3E%3Crect x='6' y='11' width='17' height='17' rx='3' fill='%23ffe7d6' transform='rotate(-8 14 19)'/%3E%3Crect x='21' y='8' width='17' height='17' rx='3' fill='%23fff3c4' transform='rotate(7 30 16)'/%3E%3Crect x='13' y='19' width='18' height='18' rx='3' fill='%23e3f4ef'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230f766e'/%3E%3Crect x='6' y='11' width='17' height='17' rx='3' fill='%23ffe7d6' transform='rotate(-8 14 19)'/%3E%3Crect x='21' y='8' width='17' height='17' rx='3' fill='%23fff3c4' transform='rotate(7 30 16)'/%3E%3Crect x='13' y='19' width='18' height='18' rx='3' fill='%23e3f4ef'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gaegu:wght@400;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%2311734f'/%3E%3Cpath d='M22 31s-8-4.8-8-10.2c0-3.1 3.1-4.7 5.5-3.1 1 .7 1.9 1.6 2.5 2.6.6-1 1.5-1.9 2.5-2.6 2.4-1.6 5.5 0 5.5 3.1C30 26.2 22 31 22 31z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%2311734f'/%3E%3Cpath d='M22 31s-8-4.8-8-10.2c0-3.1 3.1-4.7 5.5-3.1 1 .7 1.9 1.6 2.5 2.6.6-1 1.5-1.9 2.5-2.6 2.4-1.6 5.5 0 5.5 3.1C30 26.2 22 31 22 31z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-pen-script@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.1/700.css">
 <script>
 /* ▼▼ 설정 안내서 5단계: MOA 서버(moa-api) 주소를 따옴표 ' ' 안에 붙여 넣으세요.
    비워 두면 서버 없이 둘러보는 체험용 화면이 열려요. ▼▼ */
@@ -368,20 +369,262 @@ td.c{max-width:340px;overflow-wrap:anywhere}
 body.edu .adm-only{display:none!important}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}.toast{transition:none}}
 .drug h4{flex:1 1 9em}
+
+/* ===== MOA 디자인 B · Modern Community =====
+   흰 바탕 · 딥 그린 · 휴대폰은 아래 탭 + 떠 있는 마음 전하기 버튼 · 포스트잇은 손글씨 */
+:root{color-scheme:light;
+--bg:#ffffff;--paper:#ffffff;--ink:#191f28;--sub:#6b7684;--sub2:#4e5968;--line:#e5e8eb;--line2:#d1d6db;--gray:#f2f4f6;
+--teal:#11734f;--tealD:#0c5c3f;--tealL:#e8f4ee;--brand:#11734f;
+--red:#e5484d;--pin:#11734f;--rib:#c2551c;--r:12px;
+--pen:#26324a;--hand:"Nanum Pen Script","Pretendard Variable",cursive}
+body{background:#fff;color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hidden{display:none!important}
+
+/* 머리글 */
+.top{position:sticky;top:0;z-index:30;background:#fff;color:var(--ink);padding:0;border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;height:60px;display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:inherit;flex:none}
+.brand .wm{font-size:22px;font-weight:800;color:var(--brand);letter-spacing:-.01em;line-height:1}
+.brand .ward{font-size:13px;font-weight:600;color:var(--sub)}
+.tabs{display:flex;gap:2px;margin:0 0 0 16px;overflow:visible}
+.tabs button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--sub2);font-size:15px;font-weight:600;padding:0 14px;min-height:44px;border-radius:10px;opacity:1;position:relative;white-space:nowrap}
+.tabs button:hover{background:var(--gray)}
+.tabs button[aria-selected=true]{background:var(--gray);color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]::after{display:none}
+.tabs .ti{display:none;width:24px;height:24px}
+.tabs .bd{background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;text-align:center}
+#topRight{margin-left:auto;display:flex;align-items:center;gap:8px}
+#topRight .cta{min-height:44px;padding:0 16px;font-size:15px}
+#topRight .cta svg{width:18px;height:18px}
+.who-chip{display:flex;align-items:center;gap:8px;border:0;background:none;min-height:44px;padding:0 4px;color:var(--ink);font-size:14.5px;font-weight:600}
+.who-chip .av{width:36px;height:36px;border-radius:50%;background:var(--tealL);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px}
+.adm-bar{display:flex;gap:6px}
+.adm-bar button{border:0;background:var(--brand);color:#fff;font-weight:600;font-size:14.5px;min-height:44px;padding:0 14px;border-radius:10px}
+.adm-bar button.ghost{background:var(--gray);color:var(--ink)}
+.pvbar{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-size:14.5px}
+.pvbar button{background:#fff;color:var(--ink);border:0;border-radius:8px;min-height:36px;padding:0 12px;font-weight:700;margin-left:8px}
+.demobar{background:#fff8e1;color:#5b4a14;padding:10px 20px;font-size:13.5px;text-align:center;border-bottom:1px solid #f1e3b5}
+.demobar b{color:#5b4a14}
+
+/* 공통 */
+main{max-width:1080px;margin:0 auto;padding:28px 20px 96px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+h3{letter-spacing:-.01em}
+.mhead{font-size:26px;font-weight:700;letter-spacing:-.025em;margin:0}
+.hint{color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;text-decoration:none;box-shadow:none;transition:background .15s}
+.btn:hover{background:var(--tealD)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.ghost{background:var(--gray);color:var(--ink);border:0}
+.btn.ghost:hover{background:var(--line)}
+.btn.warn{background:#fff;color:#c7322f;border:1px solid #f0c5c3}
+.btn.warn:hover{background:#fff5f5}
+.btn.gold{background:var(--ink);color:#fff}
+.btn.gold:hover{background:#000}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14.5px;border-radius:10px}
+.btn[disabled]{opacity:.55}
+select,input[type=text],input[type=password],input[type=month],input[type=url],input[type=number],input[type=date],textarea{border:1px solid var(--line2);background:#fff;border-radius:12px;min-height:48px;font-size:16px;color:var(--ink);padding:10px 14px}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+label{font-weight:700;font-size:15px}
+.chips{gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:15px;color:var(--sub2)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.step{background:var(--brand);color:#fff}
+.msg{background:var(--tealL);color:var(--tealD);border-radius:12px;font-weight:600}
+.empty{color:var(--sub);text-align:center;padding:40px 16px}
+.empty.sm{padding:16px 0;text-align:left}
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.filter select{width:auto;min-height:44px;border-radius:999px;padding:0 36px 0 16px;font-size:15px;font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:middle;margin-left:2px}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:none;padding:0;margin-right:8px}
+.spin{border-color:var(--line);border-top-color:var(--brand)}
+.toast{background:var(--ink);color:#fff;border-radius:14px;font-weight:600}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px 40px;color:var(--sub);font-size:13.5px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+.foot a{color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
+
+/* 홈 */
+.hello p{margin:0;color:var(--sub);font-size:14.5px}
+.hello h1{font-size:26px;line-height:1.4;margin:4px 0 20px;letter-spacing:-.025em}
+.topic{background:color-mix(in srgb,var(--c) 70%,#fff);border-radius:16px;padding:20px 22px;margin:0 0 8px;display:flex;align-items:center;gap:16px;grid-template-columns:none}
+.topic>div{flex:1;min-width:0}
+.topic .tk{color:var(--ac);font-size:13.5px;font-weight:700}
+.topic h3{font-size:18px;margin:3px 0 2px;line-height:1.4}
+.topic p{margin:0;color:var(--sub2);font-size:15px;line-height:1.55}
+.topic svg{display:none}
+.topic .btn{margin-top:14px!important}
+.topic.sm{margin:0 0 20px;padding:16px 18px}
+.hsec{padding:28px 0;border-bottom:1px solid var(--line);min-width:0}
+.hsh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:44px}
+.hsh h2{margin:0}
+.hmeta{color:var(--sub);font-size:14px}
+.hmore{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--sub);font-size:14.5px;min-height:44px;padding:0}
+.hmore svg{width:18px;height:18px}
+.hs{display:flex;gap:16px;overflow-x:auto;padding:10px 4px 18px;margin:0 -4px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hs .note{flex:0 0 250px;scroll-snap-align:start}
+.hgrid{display:grid;grid-template-columns:1.25fr 1fr;column-gap:40px}
+.treew{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.treew-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.gtree{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6%}
+.gtree img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.gtree.err img{display:none}
+.gtree.err::after{content:"나무 이미지를 불러오지 못했어요";color:var(--sub);font-size:13px;text-align:center;padding:12px}
+.gtree.big{width:min(100%,320px);margin:14px auto 4px}
+.trec .gtree{margin-bottom:8px}
+.tstage{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--tealL);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tbig{margin:0 0 12px;color:var(--sub);font-size:15px}
+.tbig b{font-size:34px;color:var(--ink);letter-spacing:-.02em;margin-right:2px;font-variant-numeric:tabular-nums}
+.tbig em{font-style:normal;color:var(--brand);font-weight:700;margin-left:6px}
+.seg20{display:flex;gap:3px}
+.seg20 i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.seg20 i.on{background:var(--brand)}
+.meter{height:10px;background:var(--line);border-radius:5px}
+.meter i{background:var(--brand);border-radius:5px}
+.tnote{margin:12px 0 6px;color:var(--sub2);font-size:15px;line-height:1.5}
+.tnote b{color:var(--ink)}
+.treew .more{display:inline-flex;align-items:center;gap:2px;color:var(--sub);font-size:14px;font-weight:600;min-height:32px}
+.treew .more svg,.chev{width:18px;height:18px;flex:none}
+.treew:hover .more{color:var(--ink)}
+.lst{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;border:0;background:none;text-align:left;min-height:68px;color:inherit;font:inherit}
+.li>div{flex:1;min-width:0}
+.li b{display:block;font-size:16px;font-weight:600;line-height:1.45}
+.li small{color:var(--sub);font-size:14px}
+.li .chev{color:#b0b8c1}
+.li:hover b{text-decoration:underline;text-underline-offset:3px}
+.lic{width:44px;height:44px;border-radius:12px;background:var(--gray);display:grid;place-items:center;color:var(--sub2);flex:none}
+.lic svg{width:22px;height:22px}
+.lic.g{background:var(--tealL);color:var(--brand)}
+.ltag{display:block;font-size:13px;font-weight:700;color:var(--brand)}
+
+/* 포스트잇 (손글씨) */
+.board{display:block;columns:4 230px;column-gap:18px;margin-top:4px}
+.board .note{break-inside:avoid;margin-bottom:20px}
+.note{position:relative;padding:24px 18px 10px;border-radius:2px 2px 3px 3px;color:var(--pen);transform:rotate(var(--r,0deg));
+ background-color:#fbefb4;
+ background-image:linear-gradient(to bottom,rgba(0,0,0,.045) 0,rgba(0,0,0,.045) 16px,rgba(0,0,0,0) 16px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+ box-shadow:0 1px 1px rgba(40,30,10,.1),0 10px 14px -10px rgba(40,30,10,.38)}
+.note.k0{background-color:#fbefb4}.note.k1{background-color:#fbe0d0}.note.k2{background-color:#d9eedd}.note.k3{background-color:#d8e7f7}
+.note.ward{background-color:#e6e1f5}
+.note::before{display:none}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(225deg,rgba(255,255,255,0) 45%,rgba(0,0,0,.06) 50%,rgba(255,255,255,.35) 56%,rgba(255,255,255,0) 70%);pointer-events:none}
+.note:hover{transform:rotate(var(--r,0deg))}
+.note .to{font-family:var(--hand);font-size:22px;line-height:1.2;font-weight:400;color:var(--pen)}
+.note .txt{font-family:var(--hand);font-size:24px;line-height:1.32;margin:6px 0 10px;color:var(--pen);letter-spacing:0;word-break:keep-all}
+.note .meta{font-size:12.5px;color:rgba(38,50,74,.62);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.note .tag{background:rgba(255,255,255,.55);color:var(--pen);font-weight:600;border-radius:4px;padding:1px 7px;font-size:12px}
+.note .acts{display:flex;gap:2px}
+.note .ic{display:inline-flex;align-items:center;gap:4px;border:0;background:none;min-height:40px;padding:0 6px;font-size:13px;font-weight:600;color:rgba(38,50,74,.7);border-radius:8px}
+.note .ic:hover{background:rgba(255,255,255,.4)}
+.note .ic svg{width:16px;height:16px}
+.note .ic.on{color:#b4361a}
+.note.won{outline:2px solid var(--rib);outline-offset:-2px;padding-top:48px}
+.ribbon{background:var(--rib);font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13px;border-radius:0 8px 8px 0}
+
+/* 마음 전하기 */
+.narrow{max-width:640px;margin:0 auto}
+#v-write .card{border:0;padding:0}
+#v-write h2{font-size:26px;margin-bottom:16px}
+.sender{background:var(--gray);border-radius:12px}
+.seg button{border:1px solid var(--line2);border-radius:14px;background:#fff;min-height:64px}
+.seg button[aria-pressed=true]{border-color:var(--brand);background:var(--tealL);box-shadow:inset 0 0 0 1px var(--brand)}
+.wbtn{box-shadow:none}
+
+/* 자료실 */
+.libh{margin-bottom:14px}
+.segc{display:grid;grid-template-columns:1fr 1fr;background:var(--gray);border-radius:12px;padding:4px;margin-bottom:24px;max-width:420px}
+.segc button{border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;color:var(--sub);font-size:15.5px}
+.segc [aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sub2{font-size:18px;margin:0}
+.drug{border:1px solid var(--line);border-radius:16px;padding:16px 18px;gap:16px}
+.drug .cal{background:var(--tealL);color:var(--brand);border-radius:14px}
+.drug.now{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:none}
+.frame .bar{background:var(--gray);border-bottom:1px solid var(--line)}
+
+/* 병동 소식 */
+#nList.list,#nAdm.list{gap:0}
+.item{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;box-shadow:none;background:none}
+.item h4{font-size:17px;line-height:1.45}
+.item.pin{box-shadow:none;background:none}
+.file{border:1px solid var(--line);border-radius:12px;background:#fff}
+
+/* 명예의 전당 */
+.hof{border-radius:20px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:#fff}
+.trees{gap:14px}
+.trec{border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;background:#fff}
+
+/* 창 */
+.modal{background:rgba(10,15,20,.48);z-index:60}
+.modal .box{border-radius:20px;border:0}
+.modal .x{border-radius:50%}
+.login .lg{width:56px;height:56px;border-radius:16px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:.02em;margin:0 auto 12px}
+
+/* 관리자 */
+.tcard{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.tcard.warn{border-color:#f0c5c3;background:#fff8f7;box-shadow:none}
+.tcard.ok{background:#f6fbf8}
+.pcard{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.pcard.rp{border-color:#f0c5c3;box-shadow:none}
+.seg3 button{border:1px solid var(--line2);border-radius:999px;background:#fff;min-height:44px}
+.seg3 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw[aria-checked=true]{background:var(--brand)}
+.arow{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:none}
+.plist{border:1px solid var(--line);border-radius:14px}
+.plist label:has(input:checked){background:var(--tealL)}
+.icons button[aria-pressed=true]{border-color:var(--brand);background:var(--tealL);color:var(--brand)}
+.swatch button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+details.card>summary,.sum{font-weight:700}
+
+/* 떠 있는 마음 전하기 버튼 */
+.fab{display:none}
+
+/* 휴대폰 · 태블릿: 아래 탭 */
+@media(max-width:1023px){
+ .top .in{height:56px;padding:0 8px 0 20px}
+ #topRight .cta,#v-share .wbtn{display:none}
+ .who-chip .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:#fff;border-top:1px solid var(--line);padding:2px 0 env(safe-area-inset-bottom)}
+ .tabs button{flex-direction:column;gap:3px;justify-content:center;min-height:58px;padding:0;font-size:11.5px;font-weight:600;color:#8b95a1;border-radius:0;background:none!important}
+ .tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
+ .tabs .ti{display:block}
+ .tabs .bd{position:absolute;top:5px;left:calc(50% + 6px);margin:0;font-size:10px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+ .fab{display:flex;position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:41;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 8px 20px -8px rgba(17,115,79,.7)}
+ .fab svg{width:22px;height:22px}
+ .fab.hidden{display:none!important}
+ main{padding:20px 20px 150px}
+ .foot{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+ body.adm main{padding-bottom:110px}
+}
+@media(max-width:760px){
+ .hgrid{grid-template-columns:1fr}
+ .board{columns:2;column-gap:12px}
+ .board .note{margin-bottom:14px;padding:22px 13px 6px}
+ .board .note.won{padding-top:46px}
+ .board .note .txt{font-size:22px}
+ .hello h1,.mhead{font-size:23px}
+ .card{padding:20px}
+}
+@media(max-width:480px){
+ .topic{flex-direction:column;align-items:stretch}
+ .treew-in{grid-template-columns:1fr;gap:14px}
+
+ .hs .note{flex-basis:236px}
+ .hello h1,.mhead{font-size:22px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
 <header class="top"><div class="in">
-  <div class="row">
-    <a class="brand" href="#home" style="text-decoration:none;color:inherit">
-      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="20" height="20" rx="3" fill="#ffe7d6" transform="rotate(-8 14 19)"/><rect x="20" y="6" width="20" height="20" rx="3" fill="#fff3c4" transform="rotate(7 30 16)"/><rect x="12" y="18" width="20" height="20" rx="3" fill="#e3f4ef"/><circle cx="22" cy="18" r="3" fill="#f2b705"/></svg>
-      <div><div class="wm">MOA<small>· 132병동</small></div><p class="slogan">마음을 모아, 지식을 모아, 함께 성장하는 우리.</p></div>
-    </a>
-    <div id="topRight"></div>
-  </div>
+  <a class="brand" href="#home" aria-label="MOA 132병동 홈"><span class="wm">MOA</span><span class="ward">132병동</span></a>
   <nav class="tabs" id="tabs" role="tablist" aria-label="메뉴"></nav>
+  <div id="topRight"></div>
 </div></header>
 <div id="pvbar" class="pvbar hidden">직원에게 보이는 화면을 미리 보고 있어요 <button type="button" data-backadmin="1">관리자 화면으로 돌아가기</button></div>
 
@@ -391,26 +634,15 @@ body.edu .adm-only{display:none!important}
 
   <!-- 홈 -->
   <section id="v-home" class="hidden">
+    <div class="hello"><p id="hDate"></p><h1 id="hHello"></h1></div>
     <div id="hTopic"></div>
-    <div class="hero">
-      <div class="card">
-        <p class="big">오늘도 함께해 주셔서 고마워요</p>
-        <p class="hint" style="margin:0">잠깐 들러 마음을 나누고, 필요한 실무 자료를 찾아보세요.</p>
-        <div class="quick">
-          <button class="main" data-t="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>마음 전하기</button>
-          <button data-t="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>간호사전</button>
-          <button data-t="drug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 8.5 5 7"/></svg>오늘의 약물</button>
-        </div>
-      </div>
-      <button type="button" class="card treew" data-tree="1" aria-label="우리의 감사나무 자세히 보기">
-        <div class="row"><h2 style="margin:0">우리의 감사나무</h2><span class="hint" id="hTreeP" style="margin:0"></span></div>
-        <div class="treew-in"><div class="tree" id="hTree"></div><div id="hTreeInfo"></div></div>
-      </button>
+    <section class="hsec notes"><div class="hsh"><h2>최근 마음</h2><button class="hmore" data-t="share">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="hs" id="hNotes"></div></section>
+    <div class="hgrid">
+      <section class="hsec"><div class="hsh"><h2>우리의 감사나무</h2><span class="hmeta" id="hTreeP"></span></div>
+        <button type="button" class="treew" data-tree="1" aria-label="우리의 감사나무 자세히 보기"><div class="treew-in"><div id="hTree"></div><div id="hTreeInfo"></div></div></button></section>
+      <section class="hsec"><div class="hsh"><h2>실무 자료</h2></div><div class="lst" id="hLib"></div></section>
     </div>
-    <div class="two">
-      <div class="card"><h2>최근 마음</h2><ul class="mini" id="hNotes"></ul><button class="more" data-t="share">마음 나누기 →</button></div>
-      <div class="card"><h2>병동 소식</h2><ul class="mini" id="hNews"></ul><button class="more" data-t="news">알림 전체 →</button></div>
-    </div>
+    <section class="hsec"><div class="hsh"><h2>병동 소식</h2><button class="hmore" data-t="news">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="lst" id="hNews"></div></section>
   </section>
 
   <!-- 마음 나누기 -->
@@ -446,7 +678,8 @@ body.edu .adm-only{display:none!important}
 
   <!-- 간호사전 -->
   <section id="v-dict" class="hidden">
-    <div class="filter"><h2 class="mhead">132병동 간호사전</h2><a class="btn" id="dictOpen" href="https://sch-guide.github.io/132-/" target="_blank" rel="noopener">새 창에서 열기</a></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="false">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="true">간호사전</button></div>
+    <div class="filter"><h2 class="sub2">132병동 간호사전</h2><a class="btn ghost" id="dictOpen" href="https://sch-guide.github.io/132-/" target="_blank" rel="noopener">새 창에서 열기</a></div>
     <div class="frame" id="dictFrame">
       <div class="bar"><b>132병동 간호사전</b><span class="hint" style="margin:0">운영 중인 간호사전이 그대로 열려요</span></div>
       <iframe id="dictIf" title="132병동 간호사전" style="width:100%;height:min(78vh,900px);border:0;display:block" loading="lazy"></iframe>
@@ -456,7 +689,7 @@ body.edu .adm-only{display:none!important}
 
   <!-- 오늘의 약물 -->
   <section id="v-drug" class="hidden">
-    <div class="filter"><h2 class="mhead">오늘의 약물</h2></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="true">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="false">간호사전</button></div>
     <div class="list" id="dList"></div>
     <p class="hint">누르면 구글 드라이브 자료가 열려요. 병동에 붙은 QR로 들어가는 것과 같은 자료예요.</p>
   </section>
@@ -479,7 +712,7 @@ body.edu .adm-only{display:none!important}
 
   <!-- 알림 -->
   <section id="v-news" class="hidden">
-    <div class="filter"><h2 class="mhead">알림</h2><select id="nKind" aria-label="알림 종류"><option value="">전체</option></select></div>
+    <div class="filter"><h2 class="mhead">병동 소식</h2><select id="nKind" aria-label="알림 종류"><option value="">전체</option></select></div>
     <div class="list" id="nList"></div>
   </section>
 
@@ -609,12 +842,12 @@ body.edu .adm-only{display:none!important}
         <div class="list" id="mAdm"></div>
       </form>
       <div class="card">
-        <h2>감사나무 <span class="hint" style="font-weight:400">· 반기마다 새로 자라요</span></h2>
-        <div class="set"><div><b>이번 반기 목표 마음 수</b><p id="tGoalP">마음이 이만큼 모이면 나무가 완성돼요.</p></div><input type="number" id="tGoal" min="5" max="1000" style="width:110px"></div>
+        <h2>감사나무 <span class="hint" style="font-weight:400">· 달마다 다른 나무가 자라요</span></h2>
+        <div class="set"><div><b>이번 달 목표 마음 수</b><p id="tGoalP">마음이 이만큼 모이면 나무가 완성돼요.</p></div><input type="number" id="tGoal" min="5" max="1000" style="width:110px"></div>
         <div class="set"><div><b>병동 전체 응원도 잎으로 세기</b><p>개인 칭찬 순위에는 어떤 경우에도 들어가지 않아요.</p></div><button class="sw" type="button" id="tWard" role="switch" aria-checked="true" aria-label="병동 전체 응원 포함"></button></div>
         <div class="set"><div><b>다 채우면 함께 받는 보상</b><p>켜면 직원 화면 감사나무에 보상이 함께 보여요.</p></div><button class="sw" type="button" id="tRew" role="switch" aria-checked="false" aria-label="공동 보상 보이기"></button></div>
         <input type="text" id="tRewTxt" maxlength="40" placeholder="예: 병동 간식 파티">
-        <p class="hint">반기가 끝나면 그 반기 나무는 명예의 전당 '감사나무 기록'에 저절로 보관돼요.</p>
+        <p class="hint">1월 소나무부터 12월 전나무까지 달마다 다른 나무가 자라요. 달이 끝나면 그 나무는 명예의 전당 '감사나무 기록'에 저절로 보관돼요.</p>
         <div class="msg" id="tMsg" role="status"></div>
         <details class="more2"><summary class="sum">운영 규칙 (처음 한 번만 정하면 돼요)</summary>
           <div class="set"><div><b>관리자가 보고 나서 게시</b><p>켜면 모든 마음이 '기다리는 마음'으로 들어와요.</p></div><button class="sw" type="button" id="sAppr" role="switch" aria-checked="false" aria-label="관리자가 보고 나서 게시"></button></div>
@@ -627,12 +860,13 @@ body.edu .adm-only{display:none!important}
     </div>
   </section>
 </main>
+<button type="button" class="fab hidden" id="fab" data-t="write" aria-label="마음 전하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4z"/></svg><span>마음 전하기</span></button>
 <footer class="foot"><span>MOA · 132병동</span><a href="#admin" id="footAdmin">관리자</a></footer>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="box" id="mdBox"></div></div>
 <div class="modal login hidden" id="login" role="dialog" aria-modal="true" aria-labelledby="lgT">
   <form class="box" id="lgForm" novalidate>
-    <svg class="lg" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="20" height="20" rx="3" fill="#ffe7d6" transform="rotate(-8 14 19)"/><rect x="20" y="6" width="20" height="20" rx="3" fill="#fff3c4" transform="rotate(7 30 16)"/><rect x="12" y="18" width="20" height="20" rx="3" fill="#e3f4ef"/><circle cx="22" cy="18" r="3" fill="#f2b705"/></svg>
+    <div class="lg" aria-hidden="true">MOA</div>
     <h2 id="lgT" style="text-align:center;margin-bottom:6px">MOA 로그인</h2>
     <p class="hint" style="text-align:center;margin:0 0 6px">간호사전과 같은 로그인이에요. 한 번 로그인하면 간호사전도 바로 열려요.</p>
     <label for="lgName">성명</label>
@@ -681,6 +915,7 @@ function moaNorm(t, o) {
   });
   return o;
 }
+function moaSeason(d) { var y = +d.slice(0, 4), m = +d.slice(5, 7); return m === 12 ? y + 'S4' : m <= 2 ? (y - 1) + 'S4' : y + 'S' + (m <= 5 ? 1 : m <= 8 ? 2 : 3); }
 function moaHalf(d) { return d.slice(0, 4) + 'H' + (+d.slice(5, 7) <= 6 ? 1 : 2); }
 function moaStr(v, max) { v = (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim(); return max ? v.slice(0, max) : v; }
 function moaText(v, max) { v = (v == null ? '' : String(v)).replace(/\r/g, '').trim(); return max ? v.slice(0, max) : v; }
@@ -691,14 +926,14 @@ function moaSettings(db) {
   return s;
 }
 function moaLeaves(db, st, h) {
-  return db.all('posts').filter(function (p) { return p.status === 'ok' && moaHalf(p.d) === h && (p.to || st.ward); }).length;
+  return db.all('posts').filter(function (p) { return p.status === 'ok' && p.d.slice(0, 7) === h && (p.to || st.ward); }).length;
 }
 function moaTrees(db, st, today) {
-  var now = moaHalf(today), hs = {};
-  db.all('posts').forEach(function (p) { if (p.d) hs[moaHalf(p.d)] = 1; });
-  Object.keys(st.goalH || {}).forEach(function (h) { hs[h] = 1; });
+  var now = today.slice(0, 7), hs = {};
+  db.all('posts').forEach(function (p) { if (p.d) hs[p.d.slice(0, 7)] = 1; });
+  Object.keys(st.goalH || {}).forEach(function (h) { if (/^\d{4}-\d{2}$/.test(h)) hs[h] = 1; });
   return Object.keys(hs).filter(function (h) { return h < now; }).sort().reverse().map(function (h) {
-    return { h: h, n: moaLeaves(db, st, h), goal: (st.goalH || {})[h] || 30, reward: (st.reward || {})[h] || '' };
+    return { h: h, n: moaLeaves(db, st, h), goal: (st.goalH || {})[h] || 20, reward: (st.reward || {})[h] || '' };
   });
 }
 function moaPublicPost(p) { return { id: p.id, d: p.d, to: p.to, k: p.k, txt: p.txt, like: p.like }; }
@@ -910,7 +1145,7 @@ function moaDemoSeed() {
     ],
     drugs: [{ ym: m0, link: 'https://drive.google.com/' }, { ym: m1, link: 'https://drive.google.com/' }],
     topics: [{ id: 1, title: '고마웠던 동료에게 짧은 인사를', guide: '한마디도 충분해요. 오늘 떠오르는 선생님께 남겨 보세요.', from: m0 + '-01', to: m0 + '-28', color: 'peach' }],
-    settings: [{ key: 'rewOn', value: true }, { key: 'reward', value: (function () { var o = {}; o[moaHalf(day(0))] = '병동 간식 파티'; return o; })() }, { key: 'goalH', value: (function () { var o = {}; o[moaHalf(day(0))] = 20; return o; })() }],
+    settings: [{ key: 'rewOn', value: true }, { key: 'reward', value: (function () { var o = {}; o[day(0).slice(0, 7)] = '병동 간식 파티'; return o; })() }, { key: 'goalH', value: (function () { var o = {}; o[day(0).slice(0, 7)] = 20; return o; })() }],
     logs: []
   };
 }
@@ -967,6 +1202,10 @@ const flag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const medal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>';
 const clip = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7L10.2 17.7a1.7 1.7 0 0 1-2.4-2.4L15.5 7.6"/></svg>';
 const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const penIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4z"/></svg>';
+const TIC = { home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', share: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>', drug: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>', fame: '<path d="m15.5 12.9 1.5 8.5a.5.5 0 0 1-.8.5l-3.6-2.7a1 1 0 0 0-1.2 0l-3.6 2.7a.5.5 0 0 1-.8-.5l1.5-8.5"/><circle cx="12" cy="8" r="6"/>', news: '<path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/>', todo: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', posts: '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>', award: '<path d="m15.5 12.9 1.5 8.5a.5.5 0 0 1-.8.5l-3.6-2.7a1 1 0 0 0-1.2 0l-3.6 2.7a.5.5 0 0 1-.8-.5l1.5-8.5"/><circle cx="12" cy="8" r="6"/>', anews: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>', set: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>' };
+const tabIc = k => `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIC[k] || ''}</svg>`;
+const chevR = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>';
 const userIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
 
 const ICONS={crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="m7 10 7 7"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5M18 15c2 .5 3 2 3 4"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',heart:'<path d="M12 20s-7-4.4-8.8-8.6C1.9 8.2 4 5 7.2 5c1.9 0 3.4 1 4.8 2.8C13.4 6 14.9 5 16.8 5 20 5 22.1 8.2 20.8 11.4 19 15.6 12 20 12 20z"/>',sparkle:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5M12 11v6M10 14h4"/>'};
@@ -975,18 +1214,32 @@ const COLORS={peach:['#ffe4d6','#3a2620','#c2410c','#fdba8c'],mint:['#d9f2e8','#
 const cv=k=>{const c=COLORS[k]||COLORS.mint;return `--c:light-dark(${c[0]},${c[1]});--ac:light-dark(${c[2]},${c[3]})`};
 
 /* 감사나무 그림: 잎 자리 고정, 채운 비율만큼 색칠 */
-const SLOTS=(()=>{const a=[];let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
-  for(let i=0;i<60;i++){const ang=r()*Math.PI*2,rad=Math.sqrt(r());a.push([200+Math.cos(ang)*rad*150,150+Math.sin(ang)*rad*105,r()*80-40])}
-  return a.sort((x,y)=>y[1]-x[1]||x[0]-y[0])})();
+const SLOTS=(()=>{const a=[];let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<90;i++){const ang=r()*Math.PI*2,rad=Math.pow(r(),.6);a.push([200+Math.cos(ang)*rad*158,132+Math.sin(ang)*rad*96,15+r()*11,r()])}
+  return a.sort((x,y)=>Math.hypot(x[0]-200,(x[1]-150)*1.4)-Math.hypot(y[0]-200,(y[1]-150)*1.4))})();
+let treeN=0;
 function treeSVG(n,goal,small){
-  const f=Math.min(SLOTS.length,Math.round(Math.min(n/goal,1)*SLOTS.length));
-  const cols=['var(--note)','var(--note2)','var(--note3)','#9ad1c4','#ffc9a6'];
-  return `<svg viewBox="0 0 400 360" role="img" aria-label="감사나무, 목표의 ${Math.round(Math.min(n/goal,1)*100)}% 채움">
-    <ellipse cx="200" cy="340" rx="140" ry="14" fill="var(--line)"/>
-    <path d="M186 342 C190 290 188 250 176 210 L194 206 C200 240 204 220 206 200 L222 204 C214 250 214 300 218 342Z" fill="var(--bark)"/>
-    <path d="M196 230 C170 200 140 190 120 170 M206 214 C230 190 260 175 285 160 M200 205 C198 180 200 160 205 120" stroke="var(--bark)" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <ellipse cx="200" cy="150" rx="168" ry="120" fill="var(--tealL)" opacity=".55"/>
-    ${SLOTS.map(([x,y,r],i)=>i<f?`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"><path d="M0 -13 C10 -8 10 8 0 13 C-10 8 -10 -8 0 -13Z" fill="${cols[i%5]}" stroke="var(--teal)" stroke-width="1.4"/></g>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--line)"/>`).join('')}
+  const p=Math.min(n/(goal||1),1),f=Math.round(p*SLOTS.length),k='t'+(++treeN);
+  const br=[['M200 318 C198 270 196 236 186 200 C176 170 150 150 120 132',13],['M196 236 C214 196 238 170 276 140',12],['M190 214 C190 180 196 140 204 96',10],
+    ['M150 154 C128 146 102 148 82 140',6],['M128 138 C118 118 118 100 112 84',5],['M240 172 C264 168 296 170 322 158',6],['M262 152 C270 128 268 110 276 88',5],
+    ['M200 140 C178 120 168 100 160 76',5],['M202 124 C222 108 238 92 246 66',5],['M178 190 C160 186 140 192 122 196',5]];
+  const g=['#3a7536','#448540','#4f9147','#356b33'];
+  return `<svg viewBox="0 0 400 360" role="img" aria-label="감사나무, 목표의 ${Math.round(p*100)}% 자람">
+  <defs>
+   <linearGradient id="${k}b" x1="0" x2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset=".45" stop-color="#8a5f3f"/><stop offset="1" stop-color="#4b301e"/></linearGradient>
+   <radialGradient id="${k}l" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9ccf7d"/><stop offset=".55" stop-color="#5d9e4b"/><stop offset="1" stop-color="#346b30"/></radialGradient>
+   <radialGradient id="${k}s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="326" rx="${110+p*60}" ry="16" fill="url(#${k}s)"/>
+  <path d="M182 330 C188 300 190 262 186 226 L214 226 C210 262 212 300 220 330 C210 326 192 326 182 330Z" fill="url(#${k}b)"/>
+  <path d="M182 330 C174 332 166 334 160 334 M220 330 C228 332 238 333 244 333" stroke="#5a3a24" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M194 300 C196 280 194 262 196 244 M206 316 C207 296 204 276 206 256" stroke="#3e2818" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/>
+  ${br.map(([d,w])=>`<path d="${d}" stroke="url(#${k}b)" stroke-width="${w}" stroke-linecap="round" fill="none"/>`).join('')}
+  <g>${SLOTS.map(([x,y,r],i)=>i<f?`<circle cx="${(x+3).toFixed(1)}" cy="${(y+5).toFixed(1)}" r="${(r*1.05).toFixed(1)}" fill="#24502a"/>`:'').join('')}</g>
+  <g>${SLOTS.map(([x,y,r,t],i)=>{if(i>=f)return'';let o='';for(let j=0;j<7;j++){const a=(j/7)*6.283+t*6,d=j?r*.52:0,rr=j?r*.56:r*.7;o+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d*.85).toFixed(1)}" r="${rr.toFixed(1)}"/>`}return `<g fill="${g[i%4]}">${o}</g>`}).join('')}</g>
+  <g fill="url(#${k}l)">${SLOTS.map(([x,y,r,t],i)=>i<f?`<circle cx="${(x-r*.25).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.62).toFixed(1)}"/>`:'').join('')}</g>
+  <g fill="#c7e8a6" opacity=".45">${SLOTS.map(([x,y,r,t],i)=>i<f&&t>.4?`<circle cx="${(x-r*.42).toFixed(1)}" cy="${(y-r*.5).toFixed(1)}" r="${(r*.22).toFixed(1)}"/>`:'').join('')}</g>
+  ${SLOTS.map(([x,y,r,t],i)=>i<f&&i%7===3?`<g transform="translate(${(x+r*.15).toFixed(1)} ${(y+r*.2).toFixed(1)}) rotate(${(t*40-20).toFixed(0)})"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1.5" fill="${['#fff3b3','#ffe0d2','#fde68a'][i%3]}" stroke="rgba(0,0,0,.15)" stroke-width=".6"/></g>`:'').join('')}
   </svg>`;
 }
 
@@ -1010,6 +1263,26 @@ const certHTML=(a,prev)=>`<button type="button" class="cert"${prev?' tabindex="-
   <p class="rs">${esc(a.reason||'선정 사유 한 줄')}</p><div class="sig"><span>${perTxt(a)} · 132병동 일동${giftTxt(a)?`<br><b>${esc(giftTxt(a))}</b>`:''}</span>${seal}</div></button>`;
 const emptySVG='<svg viewBox="0 0 280 170" aria-hidden="true"><ellipse cx="140" cy="158" rx="110" ry="9" fill="var(--goldL)" opacity=".5"/><g transform="rotate(-8 80 90)"><rect x="40" y="50" width="78" height="78" rx="6" fill="var(--note)"/><path d="M54 76h48M54 90h40M54 104h30" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g><g transform="rotate(6 200 86)"><rect x="160" y="46" width="78" height="78" rx="6" fill="var(--note2)"/><path d="M174 72h48M174 86h36" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g><rect x="102" y="30" width="78" height="96" rx="6" fill="var(--note3)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="141" cy="30" r="7" fill="var(--pin)"/><path d="M141 92s-15-9-15-19c0-6 6-9 10-6 2 1 4 3 5 5 1-2 3-4 5-5 4-3 10 0 10 6 0 10-15 19-15 19z" fill="var(--rib)" opacity=".85"/><path d="M60 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM224 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--gold)"/></svg>';
 const emptyHTML=()=>`<div class="hempty">${emptySVG}<p class="l1">우리 병동의 다음 주인공을 기다리고 있어요.</p><p class="l2">작은 감사가 모여 특별한 이야기가 됩니다.</p><button class="btn" data-t="write">마음 전하기</button></div>`;
+
+(function(g){
+const trees = [{"month": 1, "name": "전나무", "files": ["assets/gratitude-trees/01-fir-1.webp", "assets/gratitude-trees/01-fir-2.webp", "assets/gratitude-trees/01-fir-3.webp"]}, {"month": 2, "name": "동백나무", "files": ["assets/gratitude-trees/02-camellia-1.webp", "assets/gratitude-trees/02-camellia-2.webp", "assets/gratitude-trees/02-camellia-3.webp"]}, {"month": 3, "name": "매화나무", "files": ["assets/gratitude-trees/03-plum-1.webp", "assets/gratitude-trees/03-plum-2.webp", "assets/gratitude-trees/03-plum-3.webp"]}, {"month": 4, "name": "벚나무", "files": ["assets/gratitude-trees/04-cherry-1.webp", "assets/gratitude-trees/04-cherry-2.webp", "assets/gratitude-trees/04-cherry-3.webp"]}, {"month": 5, "name": "이팝나무", "files": ["assets/gratitude-trees/05-fringe-1.webp", "assets/gratitude-trees/05-fringe-2.webp", "assets/gratitude-trees/05-fringe-3.webp"]}, {"month": 6, "name": "느티나무", "files": ["assets/gratitude-trees/06-zelkova-1.webp", "assets/gratitude-trees/06-zelkova-2.webp", "assets/gratitude-trees/06-zelkova-3.webp"]}, {"month": 7, "name": "자귀나무", "files": ["assets/gratitude-trees/07-silk-1.webp", "assets/gratitude-trees/07-silk-2.webp", "assets/gratitude-trees/07-silk-3.webp"]}, {"month": 8, "name": "배롱나무", "files": ["assets/gratitude-trees/08-crape-myrtle-1.webp", "assets/gratitude-trees/08-crape-myrtle-2.webp", "assets/gratitude-trees/08-crape-myrtle-3.webp"]}, {"month": 9, "name": "사과나무", "files": ["assets/gratitude-trees/09-apple-1.webp", "assets/gratitude-trees/09-apple-2.webp", "assets/gratitude-trees/09-apple-3.webp"]}, {"month": 10, "name": "은행나무", "files": ["assets/gratitude-trees/10-ginkgo-1.webp", "assets/gratitude-trees/10-ginkgo-2.webp", "assets/gratitude-trees/10-ginkgo-3.webp"]}, {"month": 11, "name": "단풍나무", "files": ["assets/gratitude-trees/11-maple-1.webp", "assets/gratitude-trees/11-maple-2.webp", "assets/gratitude-trees/11-maple-3.webp"]}, {"month": 12, "name": "소나무", "files": ["assets/gratitude-trees/12-pine-1.webp", "assets/gratitude-trees/12-pine-2.webp", "assets/gratitude-trees/12-pine-3.webp"]}];
+function currentMonth(date=new Date()){return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric'}).format(date));}
+function getTree({count=0,goal=20,month=currentMonth(),basePath=''}={}){if(!Number.isInteger(month)||month<1||month>12||!Number.isFinite(count)||count<0||!Number.isFinite(goal)||goal<=0)throw new RangeError('Invalid tree data');const progress=Math.min(100,count/goal*100),stage=progress<=30?1:progress<=70?2:3;return {...trees[month-1],count,goal,progress,stage,remaining:Math.max(0,goal-count),completed:count>=goal,image:(basePath?basePath.replace(/\/$/,'')+'/':'')+trees[month-1].files[stage-1]};}
+g.MOAGratitudeTree={trees,currentMonth,getTree};})(globalThis);
+/* ===== 이달의 감사나무 V5: 월별 12종 × 성장 3단계 이미지 (gratitude-tree.js 의 getTree 사용) =====
+   id 'YYYY-MM' (한국 시간 기준 달) · 실제 유효 마음 수와 관리자 목표로 단계(0~30% · ~70% · 그 이상)를 정해요.
+   이미지 자체에 크기 차이가 있으므로 CSS로 확대·축소하지 않아요. */
+const TREE_BASE = (window.MOA_TREE_BASE || '').replace(/\/$/, '');
+const STAGE_TXT = ['', '새싹', '자라는 중', '다 자란 나무'];
+const mNum = id => +id.slice(5, 7);
+const mTxt = id => `${id.slice(0, 4)}년 ${+id.slice(5, 7)}월`;
+const mTree = id => MOAGratitudeTree.trees[(mNum(id) || 1) - 1];
+function treeInfo(n, goal, id) { return MOAGratitudeTree.getTree({ month: mNum(id) || 1, count: Math.max(0, +n || 0), goal: Math.max(1, +goal || 1), basePath: TREE_BASE }); }
+function treeBox(n, goal, id, cls, eager) {
+  const t = treeInfo(n, goal, id);
+  return `<div class="gtree${cls ? ' ' + cls : ''}" data-stage="${t.stage}"><img src="${t.image}" alt="${mTxt(id)} ${t.name} · 성장 ${t.stage}단계(${STAGE_TXT[t.stage]})" width="480" height="480" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.parentNode.classList.add('err')"></div>`;
+}
+function paintTrees() {}
 
 
 /* ===================== 로그인 (간호사전과 같은 출입증) ===================== */
@@ -1057,11 +1330,11 @@ let wK = 0, wWard = false, nK = 0, aFilt = 'all', fv = 'month', fval = '';
 let authors = {};        // 확인한 쓴 사람
 const TODAY = () => (S && S.today) || (A && A.today) || localToday();
 const NOW = () => ym(TODAY());
-const NOWH = () => half(TODAY());
+const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음 나누기'], ['dict', '간호사전'], ['drug', '오늘의 약물'], ['fame', '명예의 전당'], ['news', '알림']],
+  staff: [['home', '홈'], ['share', '마음'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
   admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '상 주기'], ['anews', '알림 · 자료'], ['set', '설정']],
   edu: [['anews', '오늘의 약물']]
 };
@@ -1098,7 +1371,7 @@ async function loadAdmin() {
 function route() {
   const h = location.hash.replace('#', '');
   if (h === 'admin') { preview = false; }
-  else { tab = TABS.staff.some(t => t[0] === h) || h === 'write' ? h : 'home'; }
+  else { tab = TABS.staff.some(t => t[0] === h) || h === 'write' || h === 'dict' ? h : 'home'; }
   render();
 }
 function render() {
@@ -1115,15 +1388,17 @@ function render() {
   // 위쪽
   if (adm) $('#topRight').innerHTML = role ? `<div class="adm-bar"><button type="button" data-preview="1">직원 화면 보기</button><button type="button" class="ghost" data-logout="1">나가기</button></div>` : '';
   else if (preview) $('#topRight').innerHTML = '';
-  else $('#topRight').innerHTML = user ? `<button type="button" class="who-chip" data-me="1" aria-label="내 로그인 정보">${userIc}${esc(user.name)} 선생님</button>` : '';
+  else $('#topRight').innerHTML = (view !== 'write' ? `<button type="button" class="btn cta" data-t="write">${penIc}마음 전하기</button>` : '') + (user ? `<button type="button" class="who-chip" data-me="1" aria-label="${esc(user.name)} 선생님 로그인 정보"><span class="av">${esc(user.name.slice(0, 1))}</span><span class="nm">${esc(user.name)} 선생님</span></button>` : '');
   // 메뉴
   if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
   const unread = S && !adm ? S.notices.filter(n => !seen.has(n.id)).length : 0;
   const ts = adm ? (role ? TABS[role] : []) : TABS.staff;
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${k}" aria-selected="${k === view || (view === 'write' && k === 'share')}">${n}${k === 'news' && unread ? `<span class="bd">${unread}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : ''}</button>`).join('');
+  $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
   (DRAW[view] || (() => {}))();
+  requestAnimationFrame(() => paintTrees());
   $('#tabs [aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (!adm && !preview && !loggedIn()) openLogin();
 }
@@ -1172,7 +1447,7 @@ const sortP = l => l.sort((a, b) => (!!awardOf(b) - !!awardOf(a)) || b.d.localeC
 function fillMonths(sel, list) { const v = sel.value, ms = list || months(); sel.innerHTML = ms.map((m, i) => `<option value="${m}">${ymTxt(m)}${m === NOW() ? ' (이번 달)' : ''}</option>`).join(''); if (ms.includes(v)) sel.value = v; }
 function noteHTML(p, i, plain) {
   const a = plain ? null : awardOf(p);
-  return `<article class="note${a ? ' won' : ''}${!p.to && !a ? ' ward' : ''}" style="--r:${a ? 0 : [-1.2, .8, -.4, 1.1, -.8, .5][i % 6]}deg">
+  return `<article class="note k${p.k}${a ? ' won' : ''}${!p.to && !a ? ' ward' : ''}" style="--r:${a ? 0 : [-1.2, .8, -.4, 1.1, -.8, .5][i % 6]}deg">
     ${a ? `<div class="ribbon">${medal}${esc(a.name)}</div>` : ''}
     <div class="to">To. ${esc(toTxt(p))}</div>
     <p class="txt">${esc(p.txt)}</p>
@@ -1188,22 +1463,38 @@ function topicHTML(sm) {
   const x = activeTopic(); if (!x) return '';
   return `<div class="topic${sm ? ' sm' : ''}" style="${cv(x.color)}"><div><div class="tk">이달의 마음 주제</div><h3>${esc(x.title)}</h3>${x.guide ? `<p>${esc(x.guide)}</p>` : ''}${sm ? '' : '<button class="btn" data-t="write" style="margin-top:14px">마음 전하기</button>'}</div>${leafSVG}</div>`;
 }
-const goalH = h => (S.settings.goalH || {})[h] || 30;
-const leavesH = h => S.posts.filter(p => half(p.d) === h && (p.to || S.settings.ward)).length;
-function treeNums(h) { const n = leavesH(h), g = goalH(h); return { n, g, pct: Math.min(100, Math.round(n / g * 100)) }; }
-const hRange = h => h.endsWith('1') ? '1월 ~ 6월' : '7월 ~ 12월';
+const goalH = h => (S.settings.goalH || {})[h] || 20;
+const leavesH = h => S.posts.filter(p => p.d.slice(0, 7) === h && (p.to || S.settings.ward)).length;
+function treeNums(h) {
+  const n = leavesH(h), g = goalH(h), t = treeInfo(n, g, h); let pct = Math.floor(t.progress);
+  if (t.stage === 2 && pct <= 30) pct = 31; if (t.stage === 3 && pct <= 70) pct = 71;
+  return { n, g, pct, stage: t.stage };
+}
+/* 한국 시간으로 달이 바뀌면 새 달 나무로 다시 계산 */
+function checkMonth() { if (!S || isAdminView()) return; if (MOAGratitudeTree.currentMonth() !== mNum(NOWH())) loadPublic(true).then(ok => ok && render()); }
+setInterval(checkMonth, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMonth(); });
+
 const sortN = () => S.notices.slice().sort((a, b) => (b.pin - a.pin) || b.d.localeCompare(a.d) || b.id - a.id);
 
 /* ===================== 직원 화면 ===================== */
+const segHTML = (n, g) => g <= 40 ? `<div class="seg20" aria-hidden="true">${Array.from({ length: g }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>` : `<div class="meter"><i style="width:${Math.min(100, n / g * 100)}%"></i></div>`;
+const pillIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>';
+const bookIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
 DRAW.home = () => {
+  const t = TODAY(), wd = '일월화수목금토'[new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)).getDay()];
+  $('#hDate').textContent = `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일 ${wd}요일`;
+  $('#hHello').innerHTML = `${user ? esc(user.name) + ' 선생님,' : '안녕하세요,'}<br>오늘 132병동 소식이에요`;
   $('#hTopic').innerHTML = topicHTML();
-  const h = NOWH(), { n, g, pct } = treeNums(h);
-  $('#hTreeP').textContent = hTxt(h);
-  $('#hTree').innerHTML = treeSVG(n, g);
-  $('#hTreeInfo').innerHTML = `<div class="tnum"><div><span>모인 마음</span><b>${n}건</b></div><div><span>목표</span><b>${g}건</b></div><div class="pct"><span>달성률</span><b>${pct}%</b></div></div><div class="meter"><i style="width:${pct}%"></i></div><span class="more">자세히 보기 →</span>`;
-  const l = S.posts.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 3);
-  $('#hNotes').innerHTML = l.map(p => `<li>${esc(p.txt.length > 40 ? p.txt.slice(0, 40) + '…' : p.txt)}<small>To. ${esc(toTxt(p))} · ${md(p.d)}</small></li>`).join('') || '<li>아직 마음이 없어요. 첫 마음을 남겨 주세요.</li>';
-  $('#hNews').innerHTML = sortN().slice(0, 3).map(n => `<li><span class="kind">${NKINDS[n.k]}</span>${esc(n.t)}${!seen.has(n.id) ? '<span class="new">새 글</span>' : ''}<small>${md(n.d)}</small></li>`).join('') || '<li>새 소식이 없어요.</li>';
+  const h = NOWH(), { n, g, pct } = treeNums(h), rw = S.settings.rewOn && (S.settings.reward || {})[h];
+  $("#hTreeP").textContent = `${+h.slice(5)}월의 감사나무 · ${mTree(h).name}`;
+  const tv = treeInfo(n, g, h);
+  $('#hTree').innerHTML = treeBox(n, g, h, '', 1);
+  $('#hTreeInfo').innerHTML = `<span class="tstage">성장 ${tv.stage}/3단계 · ${STAGE_TXT[tv.stage]}</span><p class="tbig"><b>${n}</b>/${g}건 <em>${pct}%</em></p>${segHTML(n, g)}<p class="tnote">${n >= g ? '나무가 다 자랐어요! 함께해 주셔서 고마워요.' : `<b>${g - n}건</b> 더 모이면 ${rw ? esc(rw) : '나무가 다 자라요'}`}</p><span class="more">자세히 보기${chevR}</span>`;
+  const l = S.posts.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 8);
+  $('#hNotes').innerHTML = l.length ? l.map((p, i) => noteHTML(p, i)).join('') : '<p class="empty">아직 마음이 없어요. 첫 마음을 남겨 주세요.</p>';
+  const d = S.drugs.find(x => x.ym === NOW());
+  $('#hLib').innerHTML = `<button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button><button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button>`;
+  $('#hNews').innerHTML = sortN().slice(0, 3).map(x => `<button class="li" data-t="news"><div><span class="ltag">${x.pin ? '고정 · ' : ''}${NKINDS[x.k]}</span><b>${esc(x.t)}${!seen.has(x.id) ? ' <i class="dot" aria-label="새 글"></i>' : ''}</b><small>${md(x.d)}</small></div>${chevR}</button>`).join('') || '<p class="empty sm">새 소식이 없어요.</p>';
 };
 DRAW.share = () => {
   fillMonths($('#bMonth')); const m = $('#bMonth').value, k = $('#bKind').value, t = $('#bTo').value;
@@ -1265,8 +1556,9 @@ DRAW.fame = () => {
     if (pv) { hc = pub.filter(a => a.type === 'half' && a.period === pv.period); note = `${hTxt(hs[0])} 시상은 반기가 끝나면 발표돼요. 가장 최근 수상을 보여 드려요.`; }
   }
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>반기별 MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 반기가 끝나면 발표돼요.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
-  const tr = (S.trees || []).filter(r => fv === 'year' ? r.h.startsWith(fval) : fv === 'half' ? r.h === fval : true);
-  $('#fTrees').innerHTML = tr.length ? `<div class="sh" style="margin-top:48px"><h3>감사나무 기록</h3><span>반기마다 함께 키운 나무예요</span></div><div class="trees">${tr.map(r => `<div class="trec"><div class="tree">${treeSVG(r.n, r.goal)}</div><b>${hTxt(r.h)}</b><span>마음 ${r.n}건 · 목표 ${r.goal}건</span><br>${r.n >= r.goal ? `<span class="ok">나무 완성${r.reward ? ' · ' + esc(r.reward) : ''}</span>` : `<span>${Math.round(r.n / r.goal * 100)}%까지 자랐어요</span>`}</div>`).join('')}</div>` : '';
+  const tr = (S.trees || []).filter(r => /^\d{4}-\d{2}$/.test(r.h) && (fv === 'month' ? r.h === fval : fv === 'half' ? half(r.h + '-01') === fval : r.h.startsWith(fval)));
+  requestAnimationFrame(() => paintTrees());
+  $('#fTrees').innerHTML = tr.length ? `<div class="sh" style="margin-top:48px"><h3>감사나무 기록</h3><span>달마다 함께 키운 나무예요</span></div><div class="trees">${tr.map(r => `<div class="trec">${treeBox(r.n, r.goal, r.h, 'sm')}<b>${mTxt(r.h)} · ${mTree(r.h).name}</b><span>마음 ${r.n}건 · 목표 ${r.goal}건</span><br>${r.n >= r.goal ? `<span class="ok">나무 완성${r.reward ? ' · ' + esc(r.reward) : ''}</span>` : `<span>${Math.round(r.n / r.goal * 100)}%까지 자랐어요</span>`}</div>`).join('')}</div>` : '';
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
 function closeM() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
@@ -1282,13 +1574,14 @@ function openAward(id) {
 function openTree() {
   const h = NOWH(), { n, g, pct } = treeNums(h), rw = S.settings.rewOn && (S.settings.reward || {})[h];
   openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
-   <h2 id="mdT" style="margin:4px 0 2px">우리의 감사나무</h2><p class="hint" style="margin:0">${hTxt(h)} · ${hRange(h)}</p>
-   <div class="tree" style="max-height:340px;margin-top:10px">${treeSVG(n, g)}</div>
-   <div class="tstat"><div><b>${n}</b><span>모인 마음</span></div><div><b>${g}</b><span>목표</span></div><div><b>${pct}%</b><span>달성률</span></div></div>
-   <div class="meter"><i style="width:${pct}%"></i></div>
-   <p style="font-weight:700;margin:10px 0 4px">${n >= g ? '나무가 다 자랐어요! 함께해 주셔서 고마워요.' : `나무가 다 자라기까지 마음 ${g - n}건 남았어요.`}</p>
+   <h2 id="mdT" style="margin:4px 0 2px">우리의 감사나무</h2><p class="hint" style="margin:0">${mTxt(h)}의 나무 · ${mTree(h).name}</p>
+   ${treeBox(n, g, h, 'big', 1)}
+   <div class="tstat"><div><b>${n}</b><span>모인 마음</span></div><div><b>${g}</b><span>목표</span></div><div><b>${pct}%</b><span>자란 만큼</span></div></div>
+   ${segHTML(n, g)}
+   <p style="font-weight:700;margin:12px 0 4px">${n >= g ? '나무가 다 자랐어요! 함께해 주셔서 고마워요.' : `나무가 다 자라기까지 마음 ${g - n}건 남았어요.`}</p>
    ${rw ? `<p style="margin:0">함께 채우면: <b>${esc(rw)}</b></p>` : ''}
-   <p class="hint">마음 나누기에 마음이 하나 붙을 때마다 잎이 저절로 하나씩 자라요. 따로 참여하실 건 없어요.<br>반기가 끝나면 이 나무는 명예의 전당 '감사나무 기록'에 보관돼요.</p>`);
+   <p class="hint">목표의 30%까지는 새싹, 70%까지는 자라는 나무, 그 이상이면 다 자란 나무가 돼요. 따로 참여하실 건 없어요.<br>달마다 다른 나무가 자라요. 달이 바뀌면 이 나무는 명예의 전당 '감사나무 기록'에 보관되고, 새 달의 나무가 새싹부터 다시 자라기 시작해요.</p>`);
+  requestAnimationFrame(() => paintTrees($('#mdBox')));
 }
 
 /* ===================== 관리자 화면 ===================== */
@@ -1384,7 +1677,7 @@ DRAW.set = () => {
   $('#mAdm').innerHTML = A.topics.slice().sort((a, b) => b.from.localeCompare(a.from)).map(x => `<div class="item" style="${cv(x.color)};box-shadow:inset 6px 0 0 var(--c)"><div><h4>${esc(x.title)}</h4><p>${md(x.from)} ~ ${md(x.to)} · <span class="st ${st(x) === '게시 중' ? 'pub' : 'hide'}">${st(x)}</span></p></div><div class="tbtn"><button type="button" class="btn ghost sm" data-ted="${x.id}">고치기</button><button type="button" class="btn warn sm" data-tdel="${x.id}">삭제</button></div></div>`).join('') || '<p class="hint">저장한 주제가 없어요.</p>';
   $('#mSave').textContent = tEd ? '고친 내용 저장' : '주제 저장';
   const s = A.settings, h = NOWH();
-  $('#tGoal').value = (s.goalH || {})[h] || 30; $('#tGoalP').textContent = `${hTxt(h)} 목표예요. 마음이 이만큼 모이면 나무가 완성돼요.`;
+  $('#tGoal').value = (s.goalH || {})[h] || 20; $('#tGoalP').textContent = `${mTxt(h)}(${mTree(h).name}) 목표예요. 마음이 이만큼 모이면 나무가 다 자라요.`;
   $('#tWard').setAttribute('aria-checked', !!s.ward); $('#tRew').setAttribute('aria-checked', !!s.rewOn);
   $('#tRewTxt').value = (s.reward || {})[h] || ''; $('#tRewTxt').classList.toggle('hidden', !s.rewOn);
   $('#sAppr').setAttribute('aria-checked', !!s.appr); $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', '); $('#sAw').value = (s.sug || []).join(', ');
@@ -1480,6 +1773,7 @@ document.addEventListener('click', async e => {
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeM(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
 window.addEventListener('hashchange', route);
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => paintTrees(), 150); });
 $('#bMonth').addEventListener('change', DRAW.share); $('#bKind').addEventListener('change', DRAW.share); $('#bTo').addEventListener('change', DRAW.share);
 $('#nKind').addEventListener('change', DRAW.news);
 $('#fSel').addEventListener('change', e => { fval = e.target.value; DRAW.fame(); });
@@ -1541,7 +1835,7 @@ $('#mForm').addEventListener('submit', async e => {
     if (r) { const f = $('#mFrom').value, t = $('#mTo').value; tEd = 0; $('#mTitle').value = ''; $('#mDesc').value = ''; DRAW.set(); say($('#mMsg'), f <= TODAY() && TODAY() <= t ? '저장했어요. 지금 홈과 마음 전하기 화면에 배너로 보여요.' : '저장했어요. 정한 기간이 되면 배너로 보여요.'); }
   });
 });
-$('#tGoal').addEventListener('change', e => { const v = Math.max(5, Math.min(1000, +e.target.value || 30)); e.target.value = v; const g = Object.assign({}, A.settings.goalH, { [NOWH()]: v }); act('settings.save', { patch: { goalH: g } }, `이번 반기 목표를 마음 ${v}건으로 정했어요.`, $('#tMsg')).catch(() => {}); });
+$('#tGoal').addEventListener('change', e => { const v = Math.max(5, Math.min(1000, +e.target.value || 20)); e.target.value = v; const g = Object.assign({}, A.settings.goalH, { [NOWH()]: v }); act('settings.save', { patch: { goalH: g } }, `이번 달 목표를 마음 ${v}건으로 정했어요.`, $('#tMsg')).catch(() => {}); });
 $('#tRewTxt').addEventListener('change', e => { const r = Object.assign({}, A.settings.reward, { [NOWH()]: e.target.value.trim() }); act('settings.save', { patch: { reward: r } }, '공동 보상을 저장했어요.', $('#tMsg')).catch(() => {}); });
 
 /* ===================== 시작 ===================== */
