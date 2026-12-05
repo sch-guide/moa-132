@@ -1049,7 +1049,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   <section id="v-anews" class="hidden">
     <div class="notice-admin-grid adm-only">
 <form class="card adm-only" id="nForm" novalidate>
-        <h2>알림 쓰기</h2><p class="hint notice-intro">제목과 내용을 입력하고 알림을 올려 주세요.</p>
+        <h2 id="nFormTitle">알림 쓰기</h2><p class="hint notice-intro">제목과 내용을 입력하고 알림을 올려 주세요.</p>
         <label for="nTitle">제목</label>
         <input type="text" id="nTitle" maxlength="60" placeholder="예: 1월 병동 교육 일정">
         <label for="nBody">내용</label>
@@ -1064,7 +1064,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
           <p id="nFileError" role="alert" hidden></p>
           <label class="chk"><input type="checkbox" id="nPin">맨 위에 고정하기</label>
         </details>
-        <button class="btn full" type="submit" id="nSend">알림 올리기</button>
+        <button class="btn full" type="submit" id="nSend">알림 올리기</button><button type="button" class="btn ghost full" id="nCancelEdit" hidden>수정 취소</button>
         <progress id="nProgress" max="100" value="0" hidden style="width:100%;accent-color:#126e50"></progress><div class="msg" id="nMsg" role="status"></div>
       </form>
 <div class="card adm-only"><h2>올린 알림</h2><p class="hint notice-intro">직원들에게 공개한 알림을 확인하고 관리해요.</p><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
@@ -1330,7 +1330,14 @@ function moaHandle(req, ctx) {
     if (nk === 3) moaErr('수상자 발표는 명예의 전당에서만 공개해요.');
     if (!Number.isInteger(nk) || nk < 0 || nk >= st.noticeKinds.length) moaErr('공지 종류를 확인해 주세요.');
     var files = (req.files || []).slice(0, 10).map(function (f) { return ctx.upload(f); });
-    db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files });
+    if(req.id){
+      var old=db.get('notices','id',+req.id); if(!old || +old.k===3) moaErr('수정할 알림을 찾을 수 없어요.');
+      var prev=old.files||[], keep=req.keep||[];
+      if(!Array.isArray(keep)||new Set(keep).size!==keep.length||keep.some(i=>!Number.isInteger(i)||i<0||i>=prev.length)) moaErr('기존 첨부파일을 다시 확인해 주세요.');
+      files=keep.map(i=>prev[i]).concat(files);
+      if(files.length>10||files.reduce((n,f)=>n+(Number(f.size)||0),0)>50*1024*1024) moaErr('첨부파일은 10개, 합계 50MB까지 가능해요.');
+      db.update('notices','id',old.id,{k:nk,t:t,b:b,pin:!!req.pin,files:files});
+    }else { db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files }); }
     return { files: files.length };
   }
   if (a === 'notice.kind') { var nn = db.get('notices', 'id', +req.id), kk = +req.k; if (!nn || kk === 3 || !Number.isInteger(kk) || kk < 0 || kk >= st.noticeKinds.length) moaErr('공지 또는 종류를 확인해 주세요.'); db.update('notices', 'id', nn.id, { k: kk }); return { ok: 1 }; }
@@ -1708,10 +1715,10 @@ function render() {
   if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
   const unread = S && !adm ? S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).length : 0;
   const storyUnread = !adm ? storyBadgeState(view === 'fame') : 0;
-  const groupTabs = [['todo','홈'],['posts','마음'],['award','시상'],['momentsAdmin','사진'],['storyAdmin','스토리'],['anews','알림']];
-  const activeGroup = ({topic:'posts',set:'anews'})[view] || view;
+  const groupTabs = [['todo','홈'],['posts','마음'],['award','시상'],['momentsAdmin','사진'],['anews','알림'],['set','설정']];
+  const activeGroup = ({topic:'posts',storyAdmin:'award'})[view] || view;
   const ts = adm ? (role === 'admin' ? groupTabs : role ? TABS[role] : []) : TABS.staff;
-  const subTabs = adm && role === 'admin' ? ({posts:[['posts','마음 확인'],['topic','마음 주제']],anews:[['anews','알림 관리'],['set','운영 설정']]})[activeGroup] : null;
+  const subTabs = adm && role === 'admin' ? ({posts:[['posts','마음 확인'],['topic','마음 주제']],award:[['award','시상 관리'],['storyAdmin','모아 스토리']]})[activeGroup] : null;
   const nav = $('#adminSubnav');
   nav.hidden = !subTabs;
   nav.innerHTML = subTabs ? subTabs.map(([k,n])=>`<button type="button" data-at="${k}" aria-pressed="${k===view}">${n}</button>`).join('') : '';
@@ -1875,7 +1882,7 @@ function filesHTML(fs) {
     return `<div class="file-mobile-row"><span class="file">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></span><div class="file-mobile-actions">${preview?`<a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener">열기</a>`:''}<a class="btn ghost sm" href="${esc(download)}" download="${esc(f.name)}" rel="noopener">다운로드</a></div>${preview?'':'<small class="hint">다운로드 후 해당 문서 앱에서 열어 주세요.</small>'}</div>`;
   }).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
-function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
+function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><button type="button" class="btn ghost sm" data-nchange="${n.id}">수정하기</button><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
 DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 알림이 없어요.</p>'; };
 
 /* 명예의 전당 */
@@ -2156,7 +2163,7 @@ document.addEventListener('click', async e => {
   if (d.fv) { fv = d.fv; fval = ''; return DRAW.fame(); }
   if (d.preview) { clearAuthors(); $('#aBody').replaceChildren(); preview = true; location.hash = 'home'; return; }
   if (d.backadmin) { preview = false; location.hash = 'admin'; return; }
-  if (d.logout) { clearMomentCache(); clearAuthors(); $('#aBody').replaceChildren(); pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
+  if (d.logout) { if(!noticeSending)resetNoticeEdit(); clearMomentCache(); clearAuthors(); $('#aBody').replaceChildren(); pw = null; role = null; A = null; sess.set('pw', null); document.body.classList.remove('edu'); location.hash = 'home'; return; }
   if (b.id === 'wOne' || b.id === 'wWard') { wWard = b.id === 'wWard'; return DRAW.write(); }
   if (d.wk) { wK = +d.wk; return DRAW.write(); }
   if (d.like) {
@@ -2196,6 +2203,7 @@ document.addEventListener('click', async e => {
   if (d.apaid) return act('award.paid', { id: +d.apaid }, '선물 표시를 바꿨어요.').catch(() => {});
   if (d.adel) return act('award.del', { id: +d.adel }, '지웠어요.').catch(() => {});
   if (d.nk) { nK = +d.nk===3?0:+d.nk; return DRAW.anews(); }
+  if (d.nchange) { const n=A?.notices?.find(x=>+x.id===+d.nchange); if(n&&!noticeSending) startNoticeEdit(n); return; }
   if (d.npin) return act('notice.pin', { id: +d.npin }, '고정을 바꿨어요.').catch(() => {});
   if (d.ndel) { if (b.dataset.sure) return act('notice.del', { id: +d.ndel }, '알림을 지웠어요.').catch(() => {}); b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지워져요'; return; }
   if (d.ddel) { if (b.dataset.sure) return act('drug.del', { ym: d.ddel }, '지웠어요.').catch(() => {}); b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지워져요'; return; }
@@ -2273,11 +2281,15 @@ function noticeUpload(f,onProgress){return new Promise((resolve,reject)=>{
   x.onload=()=>{try{const j=JSON.parse(x.responseText);if(!j.ok)throw Error(j.error||'첨부 실패');resolve(j.data);}catch(e){reject(e);}};
   x.onerror=()=>reject(Error('인터넷 연결을 확인해 주세요.'));x.ontimeout=()=>reject(Error('파일 전송 시간이 초과됐어요.'));x.send(fd);
 });}
-let noticeSelectedFiles=[];let noticeSending=false;
+let noticeSelectedFiles=[];let noticeSending=false;let noticeEditId=0;
+function resetNoticeEdit(){noticeEditId=0;noticeSelectedFiles=[];$('#nTitle').value='';$('#nBody').value='';$('#nPin').checked=false;$('#nFile').value='';$('#nFormTitle').textContent='알림 쓰기';$('#nSend').textContent='알림 올리기';$('#nCancelEdit').hidden=true;nK=0;noticeFileError('');drawNoticeSelected();}
+function startNoticeEdit(n){noticeEditId=+n.id;noticeSelectedFiles=(n.files||[]).map((f,i)=>({...f,existingIndex:i}));$('#nTitle').value=n.t;$('#nBody').value=n.b;$('#nPin').checked=!!n.pin;nK=+n.k;$('#nFormTitle').textContent='알림 수정하기';$('#nSend').textContent='수정 저장';$('#nCancelEdit').hidden=false;$('#nFile').closest('details').open=true;noticeFileError('');drawNoticeSelected();DRAW.anews();$('#nForm').scrollIntoView({block:'start',behavior:'smooth'});}
+$('#nCancelEdit').addEventListener('click',()=>{if(!noticeSending){resetNoticeEdit();DRAW.anews();}});
+
 function noticeFileError(message){const el=$('#nFileError');el.textContent=message;el.hidden=!message;}
 function noticeFileLimit(files){
   if(files.length>10)return '파일은 최대 10개까지 첨부할 수 있어요. 일부 파일을 빼고 다시 선택해 주세요.';
-  const big=files.find(f=>f.size>30*1024*1024);
+  const big=files.find(f=>f.existingIndex===undefined&&f.size>30*1024*1024);
   if(big)return '“'+big.name+'”의 용량이 너무 커요. 파일 한 개는 30MB까지 첨부할 수 있어요.';
   if(files.reduce((n,f)=>n+f.size,0)>50*1024*1024)return '선택한 파일의 용량 합계가 50MB를 넘었어요. 일부 파일을 빼 주세요.';
   return '';
@@ -2310,7 +2322,7 @@ $('#nForm').addEventListener('submit', async e => {
   await busy($('#nSend'),async()=>{
     const files=[];let committed=false; noticeSending=true;drawNoticeSelected();p.hidden=false;p.value=0;
     try{
-      say(m,'첨부파일 준비 중…');const prepared=[];for(const f of fs)prepared.push(await noticeCompress(f));
+      say(m,'첨부파일 준비 중…');const prepared=[];for(const f of fs)if(f.existingIndex===undefined)prepared.push(await noticeCompress(f));
       const total=prepared.reduce((n,f)=>n+f.size,0)||1;let sent=0;
       for(const [i,f] of prepared.entries()){
         if(DEMO)files.push({name:f.name,size:f.size,url:URL.createObjectURL(f),img:f.type.startsWith('image/')});
@@ -2318,11 +2330,11 @@ $('#nForm').addEventListener('submit', async e => {
         sent+=f.size;p.value=Math.min(99,Math.floor(sent/total*99));
       }
       say(m,'알림 등록 중…');
-      await api('notice.save',{pw,k:nK,t,b:bd,pin:$('#nPin').checked,files});committed=true;p.value=100;
-      $('#nTitle').value='';$('#nBody').value='';$('#nPin').checked=false;$('#nFile').value='';noticeSelectedFiles=[];noticeFileError('');drawNoticeSelected();say(m,'알림을 올렸어요.');
+      const editing=noticeEditId;const keep=fs.filter(f=>f.existingIndex!==undefined).map(f=>f.existingIndex);await api('notice.save',{pw,id:editing,keep,k:nK,t,b:bd,pin:$('#nPin').checked,files});committed=true;p.value=100;
+      resetNoticeEdit();say(m,editing?'수정한 알림을 저장했어요.':'알림을 올렸어요.');
       try{await loadAdmin();render();loadPublic(true).catch(()=>{});}catch(err){say(m,'알림은 등록됐어요. 목록을 새로고침해 주세요.');}
     }catch(err){say(m,err.message||'등록하지 못했어요.');if(!committed&&!DEMO&&files.length)try{await api('notice.cleanup',{pw,files});}catch(e){}}
-    finally{p.hidden=true;noticeSending=false;drawNoticeSelected();}
+    finally{p.hidden=true;noticeSending=false;drawNoticeSelected();$('#nCancelEdit').disabled=false;setTimeout(()=>{$('#nSend').textContent=noticeEditId?'수정 저장':'알림 올리기';},0);}
   });
 });
 $('#dForm').addEventListener('submit', async e => {
