@@ -551,7 +551,7 @@ label{font-weight:700;font-size:15px}
 .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:none}
 .frame .bar{background:var(--gray);border-bottom:1px solid var(--line)}
 
-/* 병동 소식 */
+/* 병동 알림 */
 #nList.list,#nAdm.list{gap:0}
 .item{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;box-shadow:none;background:none}
 .item h4{font-size:17px;line-height:1.45}
@@ -854,7 +854,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 #v-topic #mForm,#v-set>.two{max-width:760px;margin-inline:auto}
 #v-set>.two{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1023px){
- body.adm #tabs{grid-auto-flow:column;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:0;padding:3px 4px max(4px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.05);overflow:visible}
+ body.adm #tabs{grid-auto-flow:column;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:0;padding:3px 4px max(4px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.05);overflow:visible}
  body.adm.edu #tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.adm #tabs:empty{display:none}
  body.adm #tabs button{min-width:0;width:100%;min-height:56px;padding:4px 1px;font-size:13px;line-height:1.2;gap:3px;white-space:nowrap;border-radius:9px}
@@ -894,7 +894,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
     <section class="hsec notes"><div class="hsh"><h2>최근 마음</h2><button class="hmore" data-t="share">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="hs" id="hNotes"></div></section>
     <div class="hgrid">
       <section class="hsec"><div class="hsh"><h2>실무 자료</h2></div><div class="lst" id="hLib"></div></section>
-      <section class="hsec"><div class="hsh"><h2>병동 소식</h2><button class="hmore" data-t="news">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="lst" id="hNews"></div></section>
+      <section class="hsec"><div class="hsh"><h2>병동 알림</h2><button class="hmore" data-t="news">전체보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="lst" id="hNews"></div></section>
     </div>
   </section>
 
@@ -970,7 +970,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간을 관리할 수 있어요. 연간 앨범은 파트장님이 모아 스토리에서 공개합니다.</p><div id="momentsAdmin"></div></section>
   <!-- 알림 -->
   <section id="v-news" class="hidden">
-    <h2 class="mhead">병동 소식</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
+    <h2 class="mhead">병동 알림</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
     <div class="list" id="nList"></div>
   </section>
 
@@ -1640,8 +1640,8 @@ const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
-  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림 · 자료'], ['set', '설정'], ['topic', '마음 주제']],
+  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '알림']],
+  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림'], ['set', '설정'], ['topic', '마음 주제']],
   edu: [['edInbox', '약물 리스트 관리'], ['anews', '교육자료 관리']]
 };
 
@@ -1702,15 +1702,15 @@ function render() {
   if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
   const unread = S && !adm ? S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).length : 0;
   const storyUnread = !adm ? storyBadgeState(view === 'fame') : 0;
-  const groupTabs = [['todo','홈'],['posts','마음'],['award','시상'],['momentsAdmin','사진'],['anews','더보기']];
-  const activeGroup = ({topic:'posts',storyAdmin:'award',set:'anews'})[view] || view;
+  const groupTabs = [['todo','홈'],['posts','마음'],['award','시상'],['momentsAdmin','사진'],['storyAdmin','스토리'],['anews','알림']];
+  const activeGroup = ({topic:'posts',set:'anews'})[view] || view;
   const ts = adm ? (role === 'admin' ? groupTabs : role ? TABS[role] : []) : TABS.staff;
-  const subTabs = adm && role === 'admin' ? ({posts:[['posts','마음 확인'],['topic','마음 주제']],award:[['award','시상 관리'],['storyAdmin','모아 스토리']],anews:[['anews','알림 관리'],['set','운영 설정']]})[activeGroup] : null;
+  const subTabs = adm && role === 'admin' ? ({posts:[['posts','마음 확인'],['topic','마음 주제']],anews:[['anews','알림 관리'],['set','운영 설정']]})[activeGroup] : null;
   const nav = $('#adminSubnav');
   nav.hidden = !subTabs;
   nav.innerHTML = subTabs ? subTabs.map(([k,n])=>`<button type="button" data-at="${k}" aria-pressed="${k===view}">${n}</button>`).join('') : '';
   if(adm && role==='admin'){ TIC.todo=TIC.home; }
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === (adm && role === 'admin' ? activeGroup : view) || (view === 'write' && k === 'share') || ((view === 'dict' || view === 'edSend') && k === 'drug')}">${tabIc(adm && role==='admin' && k==='anews' ? 'moreAdmin' : k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === (adm && role === 'admin' ? activeGroup : view) || (view === 'write' && k === 'share') || ((view === 'dict' || view === 'edSend') && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
   $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
@@ -1801,7 +1801,7 @@ const bookIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 DRAW.home = () => {
   const t = TODAY(), wd = '일월화수목금토'[new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)).getDay()];
   $('#hDate').textContent = `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일 ${wd}요일`;
-  $('#hHello').innerHTML = `${user ? esc(user.name) + ' 선생님,' : '안녕하세요,'} 오늘 132병동 소식이에요`;
+  $('#hHello').innerHTML = `${user ? esc(user.name) + ' 선생님,' : '안녕하세요,'} 오늘 132병동 알림이에요`;
   $('#hTopic').innerHTML = topicHTML();
   const h = NOWH(), { n, g, pct } = treeNums(h), rw = S.settings.rewOn && (S.settings.reward || {})[h];
   $("#hTreeP").textContent = `${+h.slice(5)}월의 감사나무 · ${mTree(h).name}`;
@@ -1870,7 +1870,7 @@ function filesHTML(fs) {
   }).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
 function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
-DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 소식이 없어요.</p>'; };
+DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 알림이 없어요.</p>'; };
 
 /* 명예의 전당 */
 function fOpts() {
@@ -2362,7 +2362,7 @@ async function drawMoments(id, year='', archive=false, cursor=null){
   momentYears=Array.isArray(result.years)?result.years.filter(y=>/^\d{4}$/.test(y)):[];
   if(archive){const fs=$('#fSel');for(const y of momentYears)if(!Array.from(fs.options).some(o=>o.value===y)){fs.add(new Option(y+'년',y));}}
   const controls=archive?`<div class="story-intro"><span>OUR YEAR · ${esc(chosen)}</span><h3>함께한 우리의 ${esc(chosen)}년</h3><p>기억하고 싶은 것은 특별한 날만이 아니에요. 함께했던 모든 하루가 우리의 이야기가 됩니다.</p></div>`:`<div class="moment-controls"><label>연도 <select data-moment-year="${id}">${[...new Set([localToday().slice(0,4),chosen,...momentYears.filter(y=>y>=localToday().slice(0,4)||y>='2026')])].sort().reverse().map(y=>`<option${y===chosen?' selected':''}>${esc(y)}</option>`).join('')}</select></label><label>월 <select data-moment-month="${id}"><option value="">전체 월</option>${Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<option value="${m}"${m===month?' selected':''}>${+m}월</option>`).join('')}</select></label></div>`;
-  const cards=result.items.map(x=>`<article class="moment-card"><b>${esc(x.name||'병동 소식')}</b> <small>${esc(x.date||'')}</small>${!archive?`<details class="moment-menu"><summary aria-label="게시물 메뉴">···</summary><div>${!admin?`<button class="btn ghost" data-moment-action="report" data-mid="${esc(x.id)}">신고하기</button>`:''}${(!admin&&x.mine&&!x.hidden)?`<button class="btn ghost" data-moment-action="edit" data-mid="${esc(x.id)}">수정하기</button>`:''}${(admin||x.mine)?`<button class="btn ghost" data-moment-action="delete" data-mid="${esc(x.id)}">삭제하기</button>`:''}</div></details>`:''}${x.hidden?'<p>게시 중단</p>':''}${x.report&&admin?`<p>신고 이유: ${esc(x.report)}</p>`:''}<p>${esc(x.text||'')}</p>${momentGallery(x.photos)}<div class="moment-actions">${!archive&&!admin?`<details class="moment-react"><summary aria-label="공감하기"><span class="moment-heart" aria-hidden="true">${x.selected||'♡'}</span><span>공감 ${Object.values(x.reactions||{}).reduce((a,b)=>a+(Number(b)||0),0)}</span></summary><div class="moment-actions">${['❤️','👏','😊','🥰','🎉'].map(e=>`<button class="btn ghost" aria-pressed="${x.selected===e}" style="${x.selected===e?'background:#e0f1e6;border-color:#11734f':''}" data-moment-action="react" data-emoji="${e}" data-on="${x.selected!==e}" data-mid="${esc(x.id)}">${e} ${Number(x.reactions?.[e])||0}</button>`).join('')}</div></details>`:''}${admin?`<button class="btn ghost" data-moment-action="hide" data-on="${!x.hidden}" data-mid="${esc(x.id)}">${x.hidden?'다시 게시':'숨기기'}</button>`:''}</div></article>`).join('');
+  const cards=result.items.map(x=>`<article class="moment-card"><b>${esc(x.name||'병동 알림')}</b> <small>${esc(x.date||'')}</small>${!archive?`<details class="moment-menu"><summary aria-label="게시물 메뉴">···</summary><div>${!admin?`<button class="btn ghost" data-moment-action="report" data-mid="${esc(x.id)}">신고하기</button>`:''}${(!admin&&x.mine&&!x.hidden)?`<button class="btn ghost" data-moment-action="edit" data-mid="${esc(x.id)}">수정하기</button>`:''}${(admin||x.mine)?`<button class="btn ghost" data-moment-action="delete" data-mid="${esc(x.id)}">삭제하기</button>`:''}</div></details>`:''}${x.hidden?'<p>게시 중단</p>':''}${x.report&&admin?`<p>신고 이유: ${esc(x.report)}</p>`:''}<p>${esc(x.text||'')}</p>${momentGallery(x.photos)}<div class="moment-actions">${!archive&&!admin?`<details class="moment-react"><summary aria-label="공감하기"><span class="moment-heart" aria-hidden="true">${x.selected||'♡'}</span><span>공감 ${Object.values(x.reactions||{}).reduce((a,b)=>a+(Number(b)||0),0)}</span></summary><div class="moment-actions">${['❤️','👏','😊','🥰','🎉'].map(e=>`<button class="btn ghost" aria-pressed="${x.selected===e}" style="${x.selected===e?'background:#e0f1e6;border-color:#11734f':''}" data-moment-action="react" data-emoji="${e}" data-on="${x.selected!==e}" data-mid="${esc(x.id)}">${e} ${Number(x.reactions?.[e])||0}</button>`).join('')}</div></details>`:''}${admin?`<button class="btn ghost" data-moment-action="hide" data-on="${!x.hidden}" data-mid="${esc(x.id)}">${x.hidden?'다시 게시':'숨기기'}</button>`:''}</div></article>`).join('');
   const more=result.next?`<button class="btn ghost full" data-moment-more="${id}" data-year="${esc(chosen)}" data-cursor="${esc(result.next)}">더 보기</button>`:'';
   if(cursor){el.querySelector('[data-moment-more]')?.remove();el.insertAdjacentHTML('beforeend',cards+more);}else el.innerHTML=controls+(cards||'<p class="empty">아직 등록된 이야기가 없어요.</p>')+more;
    if(!DEMO)hydrateMomentPhotos(el,epoch);
