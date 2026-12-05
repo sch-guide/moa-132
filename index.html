@@ -840,7 +840,10 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 .moment-card .moa-gallery-slide .moment-photo,.moment-card .moa-gallery-slide .photo-slot.ready img{display:block;width:100%;max-width:100%;height:100%;min-width:0;min-height:0;max-height:100%;margin:0 auto;padding:0;object-fit:contain;object-position:50% 50%;border-radius:0;box-sizing:border-box;background:#fff}
 .moment-card .moa-gallery-slide .photo-slot:not(.ready) img{display:none!important}
 .moment-card .moa-gallery-slide .photo-loading,.moment-card .moa-gallery-slide .photo-failed{grid-area:1/1;text-align:center}
-</style></head>
+</style><style>
+.drug-archive-feature,.drug-archive{margin:0 0 14px;min-width:0}.drug-archive-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}.drug-archive-heading h3{margin:0;font-size:1.1rem}.drug-archive-heading span,.drug-archive-count{color:#697782;font-size:.85rem}.drug-archive details{border:1px solid #e2e7e5;border-radius:16px;padding:16px;background:#fff}.drug-archive summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}.drug-archive summary::-webkit-details-marker{display:none}.drug-archive summary span{margin-left:auto;color:#697782;font-size:.85rem;font-weight:400}.drug-archive summary::after{content:'⌄';color:#47695a}.drug-archive details[open] summary::after{transform:rotate(180deg)}.drug-archive-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.drug-archive-filters label{margin:0;min-width:0}.drug-archive-filters select{width:100%;margin-top:6px}.drug-archive-count{margin-bottom:10px}.drug-archive .drug{min-width:0}.drug-archive .list{gap:8px}
+</style>
+</head>
 <body>
 <style>
 #moaLaunchGate{display:none}html.moa-prelaunch body{margin:0;background:#f5f7f5;color:#233d34;min-height:100vh;min-height:100dvh}html.moa-prelaunch body>:not(#moaLaunchGate){display:none!important}html.moa-prelaunch #moaLaunchGate{display:grid!important;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;box-sizing:border-box;font-family:Pretendard Variable,Pretendard,system-ui,sans-serif;text-align:center}#moaLaunchGate .launch-inner{width:min(100%,520px);padding:48px 24px;background:white;border:1px solid #e0e8e2;border-radius:24px;box-sizing:border-box;box-shadow:0 12px 44px #18392c0a}#moaLaunchGate .launch-brand{font-size:32px;font-weight:850;color:#126e50;letter-spacing:-1px}#moaLaunchGate .launch-brand small{font-size:14px;font-weight:600;color:#64796e;letter-spacing:0}#moaLaunchGate .launch-date{display:inline-block;margin:28px 0 12px;color:#126e50;font-size:16px;font-weight:700;letter-spacing:.04em}#moaLaunchGate h1{font-size:clamp(24px,5vw,34px);line-height:1.4;letter-spacing:-.055em;margin:12px 0 18px;color:#233d34}#moaLaunchGate p{font-size:15px;line-height:1.8;color:#61746b;margin:0}#moaLaunchGate .launch-rule{width:36px;height:1px;background:#b3c4b9;margin:24px auto}
@@ -1801,8 +1804,25 @@ DRAW.dict = () => {
 };
 DRAW.drug = () => {
   const l = S.drugs.slice().sort((a, b) => b.ym.localeCompare(a.ym));
-  $('#dList').innerHTML = l.length ? l.map(d => drugHTML(d)).join('') : '<p class="empty">아직 올라온 자료가 없어요.</p>';
+  drawDrugArchive('dList', l, false, true);
 };
+const drugArchiveState = {};
+function drawDrugArchive(id, records, adm=false, featured=false) {
+  const root = document.getElementById(id);
+  if (!root) return;
+  const list = (records || []).filter(d => /^\d{4}-(0[1-9]|1[0-2])$/.test(d.ym)).slice().sort((a,b)=>b.ym.localeCompare(a.ym));
+  const years = [...new Set(list.map(d=>d.ym.slice(0,4)))];
+  const state = drugArchiveState[id] ||= {year:'',month:'all',expanded:false};
+  if (!years.includes(state.year)) {state.year=years[0]||'';state.month='all';}
+  if (!list.length) {root.innerHTML='<p class="empty">아직 올라온 자료가 없어요.</p>';return;}
+  const latest = list[0];
+  const filtered = list.filter(d=>d.ym.slice(0,4)===state.year && (state.month==='all'||d.ym.slice(5)===state.month));
+  root.innerHTML = `${featured?`<div class="drug-archive-feature"><div class="drug-archive-heading"><h3>최신 오늘의 약물</h3><span>최근 등록 자료</span></div>${drugHTML(latest,adm)}</div>`:''}<div class="drug-archive"><details ${!featured||state.expanded?'open':''}><summary>지난 자료 모아보기 <span>${list.length}개월</span></summary><div class="drug-archive-filters"><label>연도<select data-drug-year aria-label="자료 연도">${years.map(y=>`<option value="${y}" ${state.year===y?'selected':''}>${y}년</option>`).join('')}</select></label><label>월<select data-drug-month aria-label="자료 월"><option value="all">전체 월</option>${Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<option value="${m}" ${state.month===m?'selected':''}>${+m}월</option>`).join('')}</select></label></div><div class="drug-archive-count">${filtered.length}개월의 자료</div><div class="list">${filtered.map(d=>drugHTML(d,adm)).join('')||'<p class="empty">해당 기간의 자료가 없어요.</p>'}</div></details></div>`;
+  const details=root.querySelector('details');details.addEventListener('toggle',()=>{state.expanded=details.open;});
+  root.querySelector('[data-drug-year]').onchange=e=>{state.year=e.target.value;state.month='all';state.expanded=true;drawDrugArchiveBody();};
+  root.querySelector('[data-drug-month]').onchange=e=>{state.month=e.target.value;state.expanded=true;drawDrugArchiveBody();};
+  function drawDrugArchiveBody(){const f=list.filter(d=>d.ym.slice(0,4)===state.year&&(state.month==='all'||d.ym.slice(5)===state.month));root.querySelector('[data-drug-month]').value=state.month;root.querySelector('.drug-archive-count').textContent=`${f.length}개월의 자료`;root.querySelector('.drug-archive .list').innerHTML=f.map(d=>drugHTML(d,adm)).join('')||'<p class="empty">해당 기간의 자료가 없어요.</p>';}
+}
 function drugHTML(d, adm) {
   const open = d.link ? `<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">열어 보기</a>` : '<span class="btn ghost sm" aria-disabled="true">링크 없음</span>';
   return `<div class="drug${d.ym === NOW() ? ' now' : ''}"><div class="cal"><b>${+d.ym.slice(5)}</b><small>${d.ym.slice(0, 4)}</small></div><h4>${+d.ym.slice(5)}월 오늘의 약물</h4><div class="tbtn">${open}${adm ? `<button class="btn warn sm" data-ddel="${esc(d.ym)}">삭제</button>` : ''}</div></div>`;
@@ -2033,7 +2053,7 @@ DRAW.anews = () => {
   if (A.notices) { const list=A.notices.filter(n=>noticeMatch(n,$('#nAdmMonth').value,$('#nAdmKind').value)).sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d)||b.id-a.id); $('#nAdm').innerHTML=list.length?list.map(n=>newsItem(n,1)).join(''):'<p class="empty">해당 조건에 올린 알림이 없어요.</p>'; }
   if (!$('#dYm').value) $('#dYm').value = NOW();
   const l = A.drugs.slice().sort((a, b) => b.ym.localeCompare(a.ym));
-  $('#dAdm').innerHTML = l.length ? l.map(d => drugHTML(d, 1)).join('') : '<p class="empty">아직 올린 자료가 없어요.</p>';
+  drawDrugArchive('dAdm', l, true);
 };
 
 /* 설정 */
@@ -2473,7 +2493,7 @@ let edRows=[],edEpoch=0;
 function edDue(month){const [y,m]=month.split('-').map(Number);const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();return 15+(3-first+7)%7;}
 function edDeadlineHTML(month){const day=edDue(month),m=Number(month.slice(5,7)),latest=S?.drugSubmission,done=latest?.month===month;return `<div class="ed-deadline-info"><div class="ed-deadline-line"><span>제출 기한</span><strong>${m}월 ${day}일(수)까지</strong></div><p class="hint">매월 셋째 주 수요일 · 오늘의 약물 교육자료 제작을 위해 협조해 주셔서 감사합니다.</p><div class="ed-deadline-status ${done?'complete':'waiting'}">${done?'✓ 제출 완료':'제출 전'}</div>${done?`<p class="hint" style="margin-top:8px">${esc(latest.date.replaceAll('-','.'))} 제출 · ${esc(latest.name)} 선생님</p>`:''}</div>`;}
 DRAW.edSend=()=>{$('#edDeadline').innerHTML=edDeadlineHTML(NOW());$('#edSendForm button[type=submit]').disabled=preview||!getToken();};
-function edInboxRows(){if(!isAdminView()||role!=='edu')return;$('#edStats').innerHTML=Object.entries(edStatus).map(([k,n])=>`<div>${n}<strong>${edRows.filter(r=>r.status===k).length}</strong></div>`).join('');const f=$('#edFilter').value;$('#edReceived').innerHTML=edRows.filter(r=>f==='all'||r.status===f).map(r=>`<div class="editem"><div class="row"><h3>${esc(ymTxt(r.month))} 약물 리스트</h3><span class="edstatus">${edStatus[r.status]}</span></div><p class="hint">${esc(r.name)} 선생님 · ${esc(r.date)}</p><p>${esc(r.fileName)}</p>${r.memo?`<p>${esc(r.memo)}</p>`:''}<div class="edactions"><button class="btn ghost" type="button" data-ed-download="${esc(r.id)}">파일 받기</button>${r.status==='new'?`<button class="btn" type="button" data-ed-start="${esc(r.id)}">확인 및 제작 시작</button>`:r.status==='working'?`<button class="btn" type="button" data-ed-publish="${esc(r.id)}">교육자료 공개</button>`:'<span class="edstatus">공개 완료</span>'}</div></div>`).join('')||'<p class="hint">해당하는 자료가 없어요.</p>';$('#edPublished').innerHTML=(A?.drugs||[]).slice().sort((a,b)=>b.ym.localeCompare(a.ym)).map(d=>drugHTML(d,0)).join('')||'<p class="hint">등록된 자료가 없어요.</p>';}
+function edInboxRows(){if(!isAdminView()||role!=='edu')return;$('#edStats').innerHTML=Object.entries(edStatus).map(([k,n])=>`<div>${n}<strong>${edRows.filter(r=>r.status===k).length}</strong></div>`).join('');const f=$('#edFilter').value;$('#edReceived').innerHTML=edRows.filter(r=>f==='all'||r.status===f).map(r=>`<div class="editem"><div class="row"><h3>${esc(ymTxt(r.month))} 약물 리스트</h3><span class="edstatus">${edStatus[r.status]}</span></div><p class="hint">${esc(r.name)} 선생님 · ${esc(r.date)}</p><p>${esc(r.fileName)}</p>${r.memo?`<p>${esc(r.memo)}</p>`:''}<div class="edactions"><button class="btn ghost" type="button" data-ed-download="${esc(r.id)}">파일 받기</button>${r.status==='new'?`<button class="btn" type="button" data-ed-start="${esc(r.id)}">확인 및 제작 시작</button>`:r.status==='working'?`<button class="btn" type="button" data-ed-publish="${esc(r.id)}">교육자료 공개</button>`:'<span class="edstatus">공개 완료</span>'}</div></div>`).join('')||'<p class="hint">해당하는 자료가 없어요.</p>';drawDrugArchive('edPublished', A?.drugs||[], false);}
 DRAW.edInbox=async()=>{if(!isAdminView()||role!=='edu')return;const epoch=++edEpoch;$('#edReceived').innerHTML='<p class="hint">제출 내역을 불러오는 중…</p>';try{const r=await api('drugbox.list',{pw});if(epoch!==edEpoch||!isAdminView()||role!=='edu'||aTab!=='edInbox')return;edRows=r.items;edInboxRows();}catch(e){if(epoch===edEpoch)$('#edReceived').textContent=e.message;}};
 $('#edFilter').onchange=edInboxRows;
 async function uploadDrugFile(f,memo){const fd=new FormData();fd.append('action','drugbox.submit');fd.append('file',f);fd.append('memo',memo);const r=await fetch(API_URL,{method:'POST',headers:{Authorization:'Bearer '+getToken()},body:fd,cache:'no-store'});const j=await r.json();if(!j.ok)throw Error(j.error||'전송하지 못했어요.');return j.data;}
