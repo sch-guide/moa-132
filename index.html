@@ -798,7 +798,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 .bookleaf .honor-folio p{color:#5a5144!important;font-size:clamp(11px,1.3vw,14px)!important;line-height:1.5;margin:0!important;max-height:65px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;}
 .bookleaf .honor-sign{font:500 10px Georgia,serif;letter-spacing:.18em;color:#806d4c;margin-top:5px;}.bookleaf .honor-read{font-size:12px;color:#79623d;border-bottom:1px solid #c8b68e;padding-bottom:2px;}.bookleaf .honor-folio:focus-visible{outline:3px solid #bba16b;outline-offset:-5px;}
 @media(max-width:650px){.bookleaf:has(.honor-folio){padding:9px 9px 24px!important}.bookleaf .honor-folio{padding:17px 20px;gap:5px}.bookleaf .honor-frame{inset:8px}.bookleaf .honor-emblem{max-height:65px}.bookleaf .honor-title{font-size:clamp(24px,7vw,35px)}.bookleaf .honor-name{font-size:clamp(24px,7vw,34px)}.honor-corner{width:27px;height:27px}}
-</style></head>
+</style><style>.photo-slot{position:relative;min-height:180px;background:#f1f4f2;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:8px 0}.photo-slot img{display:none}.photo-slot.ready{min-height:0;background:transparent}.photo-slot.ready img{display:block;width:100%;margin:0}.photo-slot.ready .photo-loading,.photo-slot.failed .photo-loading,.photo-slot .photo-failed{display:none}.photo-slot.failed .photo-failed{display:block}.photo-loading,.photo-failed{color:#66756d;font-size:14px;padding:20px}.snapshot img[data-album-private]:not([src]){visibility:hidden}</style></head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
 <header class="top"><div class="in">
@@ -877,8 +877,8 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 
   <!-- 명예의 전당 -->
-  <section class="hidden" id="v-edSend"><h2 class="mhead">교육 소통함</h2><p class="hint">교육전담간호사에게 필요한 자료를 전달해 주세요.</p><div class="card edpanel"><h2>오늘의 약물 리스트 보내기</h2><div id="edDeadline" aria-live="polite"></div><form id="edSendForm"><label for="edFile">약물 리스트 첨부</label><input type="file" id="edFile" accept=".xlsx,.xls,.hwp,.hwpx,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png" required><label for="edMemo">전달할 내용 (선택)</label><textarea id="edMemo" rows="2" placeholder="필요한 경우에만 작성해 주세요."></textarea><p class="hint">환자 이름, 등록번호 등 개인정보가 포함된 파일은 보내지 마세요. 파일은 교육전담간호사만 열람할 수 있어요. (최대 10MB)</p><button class="btn edwide" type="submit">교육전담에게 전송</button></form></div></section>
-<section class="hidden" id="v-edInbox"><h2 class="mhead">교육 소통함</h2><p class="hint">병동에서 전달한 약물 리스트를 확인하고 교육자료를 공개하세요.</p><div class="edstats" id="edStats"></div><div class="card edpanel"><div class="row"><h2>받은 약물 리스트</h2><select id="edFilter" aria-label="제출 상태" style="width:auto"><option value="all">전체</option><option value="new">미확인</option><option value="working">제작 중</option><option value="done">완료</option></select></div><div id="edReceived"></div></div><div class="card edpanel"><h2>공개한 교육자료</h2><div id="edPublished"></div></div></section>
+  <section class="hidden" id="v-edSend"><button class="btn ghost" data-t="drug">‹ 오늘의 약물</button><div class="card edpanel"><h2>오늘의 약물 리스트 보내기</h2><div id="edDeadline" aria-live="polite"></div><form id="edSendForm"><label for="edFile">약물 리스트 첨부</label><input type="file" id="edFile" accept=".xlsx,.xls,.hwp,.hwpx,.pdf,.docx,.csv,.txt,.jpg,.jpeg,.png" required><label for="edMemo">전달할 내용 (선택)</label><textarea id="edMemo" rows="2" placeholder="필요한 경우에만 작성해 주세요."></textarea><p class="hint">환자 이름, 등록번호 등 개인정보가 포함된 파일은 보내지 마세요. 파일은 교육전담간호사만 열람할 수 있어요. (최대 10MB)</p><button class="btn edwide" type="submit">교육전담에게 전송</button></form></div></section>
+<section class="hidden" id="v-edInbox"><h2 class="mhead">약물 리스트 관리</h2><p class="hint">병동에서 전달한 약물 리스트를 확인하고 교육자료를 공개하세요.</p><div class="edstats" id="edStats"></div><div class="card edpanel"><div class="row"><h2>받은 약물 리스트</h2><select id="edFilter" aria-label="제출 상태" style="width:auto"><option value="all">전체</option><option value="new">미확인</option><option value="working">제작 중</option><option value="done">완료</option></select></div><div id="edReceived"></div></div><div class="card edpanel"><h2>공개한 교육자료</h2><div id="edPublished"></div></div></section>
 <section id="v-fame" class="hidden">
     <div class="hof">
       <div class="hofh">
@@ -1561,13 +1561,14 @@ async function revealVisibleAuthors(posts){
 }
 const TODAY = () => (S && S.today) || (A && A.today) || localToday();
 const NOW = () => ym(TODAY());
+const launchYear=()=>String(Math.max(2027,Number(TODAY().slice(0,4))));
 const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['edSend', '교육 소통함'], ['fame', '명예의 전당'], ['news', '소식']],
+  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
   admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림 · 자료'], ['set', '설정']],
-  edu: [['edInbox', '교육 소통함'], ['anews', '교육자료 관리']]
+  edu: [['edInbox', '약물 리스트 관리'], ['anews', '교육자료 관리']]
 };
 
 function toast(t, err) {
@@ -1576,6 +1577,7 @@ function toast(t, err) {
 }
 function say(el, t) { el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 5000); }
 async function busy(btn, fn) {
+  if (btn?.disabled) return;
   if (btn) { btn.disabled = true; btn.dataset.l = btn.textContent; btn.textContent = '저장 중…'; }
   try { return await fn(); }
   finally { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.l; } }
@@ -1602,7 +1604,7 @@ async function loadAdmin() {
 function route() {
   const h = location.hash.replace('#', '');
   if (h === 'admin') { preview = false; }
-  else { tab = TABS.staff.some(t => t[0] === h) || h === 'write' || h === 'dict' ? h : 'home'; }
+  else { tab = TABS.staff.some(t => t[0] === h) || h === 'write' || h === 'dict' || h === 'edSend' ? h : 'home'; }
   render();
 }
 function render() {
@@ -1627,7 +1629,7 @@ function render() {
   const unread = S && !adm ? S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).length : 0;
   const storyUnread = !adm ? storyBadgeState(view === 'fame') : 0;
   const ts = adm ? (role ? TABS[role] : []) : TABS.staff;
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === view || (view === 'write' && k === 'share') || ((view === 'dict' || view === 'edSend') && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
   $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
@@ -1767,11 +1769,11 @@ DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().f
 
 /* 명예의 전당 */
 function fOpts() {
-  const ms = [...new Set([...months(), ...S.awards.filter(a => a.type === 'month').map(a => a.period)])].sort().reverse();
+  const ms = [...new Set([...(TODAY()<'2027-01-01'?['2027-01']:months()), ...S.awards.filter(a => a.type === 'month').map(a => a.period)])].filter(m=>m>='2027-01').sort().reverse();
   if (fv === 'month') return ms.map(m => [m, ymTxt(m)]);
   const hs = [...new Set([...ms.map(m => half(m + '-01')), ...S.awards.filter(a => a.type === 'half').map(a => a.period)])].sort().reverse();
   if (fv === 'half') return hs.map(h => [h, hTxt(h)]);
-  return [...new Set([...hs.map(h => h.slice(0, 4)), ...(momentYears || []), ...Object.keys(S.storyRecords||{})])].sort().reverse().map(y => [y, `${y}년`]);
+  return [...new Set([launchYear(),...hs.map(h => h.slice(0, 4)), ...(momentYears || []), ...Object.keys(S.storyRecords||{})])].filter(y=>y>='2027').sort().reverse().map(y => [y, `${y}년`]);
 }
 function annualPraisePosts(posts, year, name) {
   return posts.filter(p => String(p.d || '').slice(0,4) === year && +p.k === 0 && p.to && (!p.status || p.status === 'ok') && (name === undefined || String(p.to).trim() === name));
@@ -1857,7 +1859,7 @@ function openTree() {
 const stOf = p => p.rep && p.status !== 'hide' ? '<span class="st rep">신고 · 게시 대기</span>' : p.status === 'wait' ? '<span class="st wait">기다리는 마음</span>' : p.status === 'hide' ? '<span class="st hide">숨김</span>' : p.rep ? `<span class="st rep">신고 ${p.rep}</span>` : '<span class="st ok">게시 중</span>';
 const aMonths = () => [...new Set([NOW(), ...A.posts.map(p => ym(p.d))])].sort().reverse();
 function halfAwardPeriods(){
-  const y=+NOW().slice(0,4); return [`${y-1}H2`,`${y}H1`,`${y}H2`];
+  const y=+NOW().slice(0,4); return [`${y-1}H2`,`${y}H1`,`${y}H2`].filter(h=>h>='2027H1');
 }
 function halfAwardCards(){
   const today=TODAY(), y=+today.slice(0,4);
@@ -2193,13 +2195,14 @@ async function momentAPI(action, payload={}){
  else throw Error('권한이 없어요.');return {};
 }
 async function hydrateMomentPhotos(el,epoch){
- const imgs=[...el.querySelectorAll('img[data-private-photo]:not([src])')];
- for(const img of imgs){if(epoch!==momentEpoch||!img.isConnected)break;try{const headers={'Content-Type':'text/plain;charset=utf-8'},token=getToken();if(token)headers.Authorization='Bearer '+token;const r=await fetch(API_URL,{method:'POST',headers,cache:'no-store',body:JSON.stringify({action:'moments.photo',id:img.dataset.privatePhoto,...(isAdminView()||preview?{pw}:{})})});if(!r.ok||!r.headers.get('Content-Type')?.startsWith('image/jpeg'))throw Error('사진 조회 실패');const blob=await r.blob();if(epoch!==momentEpoch||!img.isConnected)break;const u=URL.createObjectURL(blob);img.onload=img.onerror=()=>URL.revokeObjectURL(u);img.src=u;}catch{img.alt='사진을 불러오지 못했어요.';}}
+ const imgs=[...el.querySelectorAll('img[data-private-photo]:not([src])')];let next=0;
+ async function run(){while(next<imgs.length){const img=imgs[next++];if(epoch!==momentEpoch||!img.isConnected)return;const slot=img.parentElement;try{const headers={'Content-Type':'text/plain;charset=utf-8'},token=getToken();if(token)headers.Authorization='Bearer '+token;const r=await fetch(API_URL,{method:'POST',headers,cache:'no-store',body:JSON.stringify({action:'moments.photo',id:img.dataset.privatePhoto,...(isAdminView()||preview?{pw}:{})})});if(!r.ok||!r.headers.get('Content-Type')?.startsWith('image/jpeg'))throw Error();const blob=await r.blob();if(epoch!==momentEpoch||!img.isConnected)return;const u=URL.createObjectURL(blob);img.onload=()=>{slot.classList.add('ready');URL.revokeObjectURL(u);};img.onerror=()=>{URL.revokeObjectURL(u);slot.classList.add('failed');};img.src=u;}catch{slot.classList.add('failed');}}}
+ await Promise.all(Array.from({length:Math.min(4,imgs.length)},run));
 }
 function momentPhotoURL(url){try{const u=new URL(url,location.href);return (u.protocol==='https:'||(DEMO&&/^data:image\/jpeg;base64,/.test(url)))?esc(u.href):'';}catch{return '';}}
 async function drawMoments(id, year='', archive=false, cursor=null){
  const el=document.getElementById(id);if(!el)return;
- const epoch=++momentEpoch, admin=id==='momentsAdmin', chosen=year||momentFilters[id]||TODAY().slice(0,4);
+ const epoch=++momentEpoch, admin=id==='momentsAdmin', chosen=year||momentFilters[id]||launchYear();
  if(!cursor)el.innerHTML='<p class="moment-status">사진과 이야기를 불러오는 중…</p>';
  try{
   const month=archive?'':(momentMonthFilters[id]||'');
@@ -2208,8 +2211,8 @@ async function drawMoments(id, year='', archive=false, cursor=null){
   if(!result||!Array.isArray(result.items))throw Error('사진 기능 서버 연결이 필요해요.');
   momentYears=Array.isArray(result.years)?result.years.filter(y=>/^\d{4}$/.test(y)):[];
   if(archive){const fs=$('#fSel');for(const y of momentYears)if(!Array.from(fs.options).some(o=>o.value===y)){fs.add(new Option(y+'년',y));}}
-  const controls=archive?`<div class="story-intro"><span>OUR YEAR · ${esc(chosen)}</span><h3>함께한 우리의 ${esc(chosen)}년</h3><p>기억하고 싶은 것은 특별한 날만이 아니에요. 함께했던 모든 하루가 우리의 이야기가 됩니다.</p></div>`:`<div class="moment-controls"><label>연도 <select data-moment-year="${id}">${[...new Set([TODAY().slice(0,4),chosen,...momentYears])].sort().reverse().map(y=>`<option${y===chosen?' selected':''}>${esc(y)}</option>`).join('')}</select></label><label>월 <select data-moment-month="${id}"><option value="">전체 월</option>${Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<option value="${m}"${m===month?' selected':''}>${+m}월</option>`).join('')}</select></label></div>`;
-  const cards=result.items.map(x=>`<article class="moment-card"><b>${esc(x.name||'병동 소식')}</b> <small>${esc(x.date||'')}</small>${!archive?`<details class="moment-menu"><summary aria-label="게시물 메뉴">···</summary><div>${!admin?`<button class="btn ghost" data-moment-action="report" data-mid="${esc(x.id)}">신고하기</button>`:''}${(admin||x.mine)?`<button class="btn ghost" data-moment-action="delete" data-mid="${esc(x.id)}">삭제하기</button>`:''}</div></details>`:''}${x.hidden?'<p>게시 중단</p>':''}${x.report&&admin?`<p>신고 이유: ${esc(x.report)}</p>`:''}<p>${esc(x.text||'')}</p>${(Array.isArray(x.photos)?x.photos:[]).map(p=>{if(!DEMO&&p.id)return `<img class="moment-photo" data-private-photo="${esc(p.id)}" alt="함께한 순간 사진">`;const u=momentPhotoURL(p.url);return u?`<img class="moment-photo" loading="lazy" referrerpolicy="no-referrer" src="${u}" alt="함께한 순간 사진">`:''}).join('')}<div class="moment-actions">${!archive&&!admin?`<details class="moment-react"><summary>${x.selected||'♡'} 공감하기 · ${Object.values(x.reactions||{}).reduce((a,b)=>a+(Number(b)||0),0)}</summary><div class="moment-actions">${['❤️','👏','😊','🥰','🎉'].map(e=>`<button class="btn ghost" aria-pressed="${x.selected===e}" style="${x.selected===e?'background:#e0f1e6;border-color:#11734f':''}" data-moment-action="react" data-emoji="${e}" data-on="${x.selected!==e}" data-mid="${esc(x.id)}">${e} ${Number(x.reactions?.[e])||0}</button>`).join('')}</div></details>`:''}${admin?`<button class="btn ghost" data-moment-action="hide" data-on="${!x.hidden}" data-mid="${esc(x.id)}">${x.hidden?'다시 게시':'숨기기'}</button>`:''}</div></article>`).join('');
+  const controls=archive?`<div class="story-intro"><span>OUR YEAR · ${esc(chosen)}</span><h3>함께한 우리의 ${esc(chosen)}년</h3><p>기억하고 싶은 것은 특별한 날만이 아니에요. 함께했던 모든 하루가 우리의 이야기가 됩니다.</p></div>`:`<div class="moment-controls"><label>연도 <select data-moment-year="${id}">${[...new Set([launchYear(),chosen,...momentYears.filter(y=>y>='2027')])].sort().reverse().map(y=>`<option${y===chosen?' selected':''}>${esc(y)}</option>`).join('')}</select></label><label>월 <select data-moment-month="${id}"><option value="">전체 월</option>${Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<option value="${m}"${m===month?' selected':''}>${+m}월</option>`).join('')}</select></label></div>`;
+  const cards=result.items.map(x=>`<article class="moment-card"><b>${esc(x.name||'병동 소식')}</b> <small>${esc(x.date||'')}</small>${!archive?`<details class="moment-menu"><summary aria-label="게시물 메뉴">···</summary><div>${!admin?`<button class="btn ghost" data-moment-action="report" data-mid="${esc(x.id)}">신고하기</button>`:''}${(admin||x.mine)?`<button class="btn ghost" data-moment-action="delete" data-mid="${esc(x.id)}">삭제하기</button>`:''}</div></details>`:''}${x.hidden?'<p>게시 중단</p>':''}${x.report&&admin?`<p>신고 이유: ${esc(x.report)}</p>`:''}<p>${esc(x.text||'')}</p>${(Array.isArray(x.photos)?x.photos:[]).map(p=>{if(!DEMO&&p.id)return `<div class="photo-slot"><img class="moment-photo" data-private-photo="${esc(p.id)}" alt="함께한 순간 사진"><span class="photo-loading">사진을 불러오는 중…</span><span class="photo-failed">사진을 불러오지 못했어요.</span></div>`;const u=momentPhotoURL(p.url);return u?`<img class="moment-photo" loading="lazy" referrerpolicy="no-referrer" src="${u}" alt="함께한 순간 사진">`:''}).join('')}<div class="moment-actions">${!archive&&!admin?`<details class="moment-react"><summary>${x.selected||'♡'} 공감하기 · ${Object.values(x.reactions||{}).reduce((a,b)=>a+(Number(b)||0),0)}</summary><div class="moment-actions">${['❤️','👏','😊','🥰','🎉'].map(e=>`<button class="btn ghost" aria-pressed="${x.selected===e}" style="${x.selected===e?'background:#e0f1e6;border-color:#11734f':''}" data-moment-action="react" data-emoji="${e}" data-on="${x.selected!==e}" data-mid="${esc(x.id)}">${e} ${Number(x.reactions?.[e])||0}</button>`).join('')}</div></details>`:''}${admin?`<button class="btn ghost" data-moment-action="hide" data-on="${!x.hidden}" data-mid="${esc(x.id)}">${x.hidden?'다시 게시':'숨기기'}</button>`:''}</div></article>`).join('');
   const more=result.next?`<button class="btn ghost full" data-moment-more="${id}" data-year="${esc(chosen)}" data-cursor="${esc(result.next)}">더 보기</button>`:'';
   if(cursor){el.querySelector('[data-moment-more]')?.remove();el.insertAdjacentHTML('beforeend',cards+more);}else el.innerHTML=controls+(cards||'<p class="empty">아직 등록된 이야기가 없어요.</p>')+more;
    if(!DEMO)hydrateMomentPhotos(el,epoch);
@@ -2305,7 +2308,7 @@ function attachDrag(stage){let drag=null,suppress=false;stage.addEventListener('
 
 DRAW.moments=()=>drawMoments('moments');DRAW.momentsAdmin=()=>drawMoments('momentsAdmin');
 function momentRefresh(){if(isAdminView())DRAW.momentsAdmin();else if(tab==='fame')DRAW.fame();else DRAW.moments();}
-function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${TODAY()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
+function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${TODAY()}" min="2027-01-01" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
 async function momentCompress(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024)throw Error('JPEG, PNG, WebP 15MB 이하만 가능해요.');const img=await createImageBitmap(f);try{const scale=Math.min(1,1440/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let blob;for(const quality of [.8,.65,.5,.35]){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',quality));if(blob&&blob.size<=500000)break;}if(!blob||blob.size>1500000)throw Error('사진 용량을 줄여 다시 시도해 주세요.');return {type:'image/jpeg',data:await fileToB64(blob)};}finally{img.close();}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='momentForm')return;e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=$('#momentMsg');if(btn.disabled)return;await busy(btn,async()=>{try{const files=[...$('#momentFiles').files],text=$('#momentText').value.trim();if(files.length>5)throw Error('사진은 최대 5장까지 등록할 수 있어요.');if(!text&&!files.length)throw Error('사진 또는 이야기 중 하나를 등록해 주세요.');if(!$('#momentConsent').checked)throw Error('개인정보 확인에 동의해 주세요.');const photos=[];for(const f of files)photos.push(await momentCompress(f));await momentAPI('moments.create',{date:$('#momentDate').value,text,photos,yearOnly:form.dataset.yearOnly==='true'});closeM();toast('등록했어요.');momentRefresh();}catch(e){msg.textContent=e.message;}});});
 document.addEventListener('change',e=>{const id=e.target.dataset.momentYear;if(id){momentFilters[id]=e.target.value;drawMoments(id);}const mid=e.target.dataset.momentMonth;if(mid){momentMonthFilters[mid]=e.target.value;drawMoments(mid);}});
@@ -2375,12 +2378,12 @@ DRAW.edSend=()=>{$('#edDeadline').innerHTML=edDeadlineHTML(NOW());$('#edSendForm
 function edInboxRows(){if(!isAdminView()||role!=='edu')return;$('#edStats').innerHTML=Object.entries(edStatus).map(([k,n])=>`<div>${n}<strong>${edRows.filter(r=>r.status===k).length}</strong></div>`).join('');const f=$('#edFilter').value;$('#edReceived').innerHTML=edRows.filter(r=>f==='all'||r.status===f).map(r=>`<div class="editem"><div class="row"><h3>${esc(ymTxt(r.month))} 약물 리스트</h3><span class="edstatus">${edStatus[r.status]}</span></div><p class="hint">${esc(r.name)} 선생님 · ${esc(r.date)}</p><p>${esc(r.fileName)}</p>${r.memo?`<p>${esc(r.memo)}</p>`:''}<div class="edactions"><button class="btn ghost" type="button" data-ed-download="${esc(r.id)}">파일 받기</button>${r.status==='new'?`<button class="btn" type="button" data-ed-start="${esc(r.id)}">확인 및 제작 시작</button>`:r.status==='working'?`<button class="btn" type="button" data-ed-publish="${esc(r.id)}">교육자료 공개</button>`:'<span class="edstatus">공개 완료</span>'}</div></div>`).join('')||'<p class="hint">해당하는 자료가 없어요.</p>';$('#edPublished').innerHTML=(A?.drugs||[]).slice().sort((a,b)=>b.ym.localeCompare(a.ym)).map(d=>drugHTML(d,0)).join('')||'<p class="hint">등록된 자료가 없어요.</p>';}
 DRAW.edInbox=async()=>{if(!isAdminView()||role!=='edu')return;const epoch=++edEpoch;$('#edReceived').innerHTML='<p class="hint">제출 내역을 불러오는 중…</p>';try{const r=await api('drugbox.list',{pw});if(epoch!==edEpoch||!isAdminView()||role!=='edu'||aTab!=='edInbox')return;edRows=r.items;edInboxRows();}catch(e){if(epoch===edEpoch)$('#edReceived').textContent=e.message;}};
 $('#edFilter').onchange=edInboxRows;
-$('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await api('drugbox.submit',{fileName:f.name,data:await fileToB64(f),memo:$('#edMemo').value.trim()});$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;await loadPublic(true);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
+async function uploadDrugFile(f,memo){const fd=new FormData();fd.append('action','drugbox.submit');fd.append('file',f);fd.append('memo',memo);const r=await fetch(API_URL,{method:'POST',headers:{Authorization:'Bearer '+getToken()},body:fd,cache:'no-store'});const j=await r.json();if(!j.ok)throw Error(j.error||'전송하지 못했어요.');return j.data;}
+$('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await uploadDrugFile(f,$('#edMemo').value.trim());$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;store.set('cache',S);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){toast(e.message,1);}});}
  if(d.edStart){await busy(b,async()=>{try{await api('drugbox.start',{pw,id:r.id});DRAW.edInbox();}catch(e){toast(e.message,1);}});}
  if(d.edPublish){openModal(`<button class="x" data-close="1" type="button">×</button><h2 id="mdT">${esc(ymTxt(r.month))} 교육자료 공개</h2><form id="edPublishForm"><label for="edDrive">구글 드라이브 공유 링크</label><input id="edDrive" type="url" required placeholder="https://drive.google.com/..."><button class="btn edwide" type="submit">공개하기</button></form>`);$('#edPublishForm').onsubmit=async ev=>{ev.preventDefault();await busy(ev.target.querySelector('button'),async()=>{try{await api('drugbox.publish',{pw,id:r.id,link:$('#edDrive').value});closeM();await loadAdmin();await loadPublic(true);DRAW.edInbox();toast('교육자료를 공개했어요.');}catch(e){toast(e.message,1);}});};}
 });
-const edHomeDraw=DRAW.home;DRAW.home=()=>{edHomeDraw();const el=$('#hLib');if(el)el.insertAdjacentHTML('beforeend',`<button class="li" data-t="edSend"><span class="lic g">${tabIc('edSend')}</span><div><b>교육 소통함</b><small>약물 리스트 교육전담에게 보내기</small></div>${chevR}</button>`);};
 const edDrugDraw=DRAW.drug;DRAW.drug=()=>{edDrugDraw();const month=NOW(),done=S?.drugSubmission?.month===month;$('#dList').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">약물 리스트 제출</h2>${edDeadlineHTML(month)}<button class="btn" data-t="edSend" style="margin-top:14px">${done?'약물 리스트 추가 제출':'약물 리스트 올리기'}</button></div>`);};
 
 start();
