@@ -623,6 +623,11 @@ details.card>summary,.sum{font-weight:700}
 #v-award .card{border:1px solid #d1d6db}#aForm .bigstep{font-size:19px;margin-top:23px}#aForm input[type=text],#aForm textarea,#aForm select{border:1px solid #aebbb5;background:#fff;color:#191f28}#aForm .hint{color:#485a51}#aForm .chip{border:1px solid #aebbb5;min-height:48px;font-size:16px;padding:8px 14px}#aForm .chip[aria-pressed=true]{background:#11734f;color:#fff;border-color:#11734f}.optional{font-size:14px;color:#52645a;font-weight:500}.award-special{background:#e8f4ee;padding:12px;border-radius:10px}.award-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:20px}.award-actions .btn{min-height:54px}.award-news{background:#fbf7eb!important;border:1px solid #e3d3ac!important;border-radius:12px!important;padding:18px!important;margin:8px 0}.award-news .kind{color:#8b6929}.award-news .btn{margin-top:10px}.award-news p{color:#52645a}.moa-slogan{color:#315e4c;font-size:14px}
 @media(max-width:600px){.per{gap:6px}.seg2 button{font-size:13px;padding:6px 9px}.hof{padding:18px 12px}.acards{grid-template-columns:1fr}.award-actions{grid-template-columns:1fr 1fr}.moa-slogan{font-size:12px}}
 
+
+/* 연간 명예의 기록 */
+.annual-winner{background:#fff5d8;border:1px solid #e5c983;border-radius:16px;padding:24px;color:#30291d;display:grid;gap:8px}.annual-winner .aic{color:#986b1c;background:#fffdf6}.annual-winner .an{color:#986b1c}.annual-winner .aw{font-size:24px;font-weight:800}.annual-winner p{margin:4px 0}.annual-winner .ap{font-size:14px;color:#746247}.annual-wait{padding:22px;border:1px solid #e5d6b0;border-radius:12px;background:#fffdf6;color:#62563d}.annual-wait p{margin:4px 0}.annual-half{margin-top:28px}.annual-half h4{text-align:center;font-size:18px;color:#f3dc9a;margin:0 0 14px}
+
+button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}button.annual-winner:hover{border-color:#aa812d}.annual-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.annual-months button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;min-height:60px;font:inherit;color:var(--ink)}.annual-months button span,.annual-months button b{display:block}.annual-months button[aria-pressed=true]{border-color:var(--brand);background:var(--tealL)}#annualNotes{margin-top:14px}.modal .annual-winner{padding-right:42px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -694,7 +699,7 @@ details.card>summary,.sum{font-weight:700}
 
   <!-- 간호사전 -->
   <section id="v-dict" class="hidden">
-    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="false">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="true">간호사전</button></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="dict" aria-selected="true">간호사전</button><button type="button" role="tab" data-t="drug" aria-selected="false">오늘의 약물</button></div>
     <div class="filter"><h2 class="sub2">132병동 간호사전</h2><a class="btn ghost" id="dictOpen" href="https://sch-guide.github.io/132-/" target="_blank" rel="noopener">새 창에서 열기</a></div>
     <div class="frame" id="dictFrame">
       <div class="bar"><b>132병동 간호사전</b><span class="hint" style="margin:0">운영 중인 간호사전이 그대로 열려요</span></div>
@@ -705,7 +710,7 @@ details.card>summary,.sum{font-weight:700}
 
   <!-- 오늘의 약물 -->
   <section id="v-drug" class="hidden">
-    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="drug" aria-selected="true">오늘의 약물</button><button type="button" role="tab" data-t="dict" aria-selected="false">간호사전</button></div>
+    <div class="libh"><h2 class="mhead">자료실</h2></div><div class="segc" role="tablist" aria-label="자료 종류"><button type="button" role="tab" data-t="dict" aria-selected="false">간호사전</button><button type="button" role="tab" data-t="drug" aria-selected="true">오늘의 약물</button></div>
     <div class="list" id="dList"></div>
     <p class="hint">누르면 구글 드라이브 자료가 열려요. 병동에 붙은 QR로 들어가는 것과 같은 자료예요.</p>
   </section>
@@ -765,11 +770,15 @@ details.card>summary,.sum{font-weight:700}
     <div class="two">
       <form class="card" id="aForm" novalidate>
         <h2 id="aFormT">시상하기</h2>
-<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">평소에는 선택하지 않아도 됩니다.</p>
+<label class="chk award-special"><input type="checkbox" id="aHalf">MOA AWARDS로 시상하기</label><p class="hint">상반기(6월)·하반기(12월) 수상자를 선정할 때 사용합니다.</p>
         <div class="bigstep"><span class="step">1</span>누구에게 상을 줄까요?</div>
         <p class="hint" style="margin:0 0 8px">마음을 선택하면 받는 분 이름이 자동 입력됩니다. 이름을 직접 입력해도 됩니다.</p>
         <select id="aPer" aria-label="기간 고르기" style="margin-bottom:8px"></select>
-        <div class="plist" id="aPosts"></div>
+        <div id="aCandidatePanel" style="margin:8px 0 14px">
+          <label for="aCriterion">선정 기준</label><select id="aCriterion"><option value="like">공감을 많이 받은 사람</option><option value="praise">칭찬을 많이 받은 사람</option><option value="content">마음 내용 직접 살펴보기</option></select>
+          <p class="hint" id="aCandidateHint" style="margin:8px 0"></p><div id="aCandidates" style="display:grid;gap:8px;max-height:320px;overflow:auto"></div>
+          <label for="aCandidateFilter">받은 마음 살펴보기</label><select id="aCandidateFilter"><option value="">전체 선생님</option></select>
+        </div><div class="plist" id="aPosts"></div>
         <label for="aWho">받는 분</label>
         <input type="text" id="aWho" list="wNames2" maxlength="10" placeholder="선생님 성함" autocomplete="off"><datalist id="wNames2"></datalist>
         <div class="bigstep"><span class="step">2</span>상 이름을 골라 주세요</div>
@@ -896,8 +905,8 @@ details.card>summary,.sum{font-weight:700}
    구글 시트 프로그램(Code.gs)과 체험용 화면이 똑같이 쓰는 부분이에요.
    직원에게 보내는 자료에는 쓴 사람(성함·사번)을 절대 넣지 않아요. */
 var MOA_TABLES = {
-  posts:   { sheet: '마음',      cols: ['id','d','ts','to','k','txt','like','rep','status','author','sabun','cid'],
-             head: ['번호','날짜','시각','받는 사람','종류(0칭찬 1감사 2응원 3격려)','내용','공감','신고','상태(ok 게시·hide 숨김·wait 대기)','쓴 사람','사번','기기'] },
+  posts:   { sheet: '마음',      cols: ['id','d','ts','to','k','txt','like','rep','status','author','sabun','cid','reportReasons'],
+             head: ['번호','날짜','시각','받는 사람','종류(0칭찬 1감사 2응원 3격려)','내용','공감','신고','상태(ok 게시·hide 숨김·wait 대기)','쓴 사람','사번','기기','신고 이유'] },
   awards:  { sheet: '상',        cols: ['id','type','period','name','icon','color','who','showName','reason','detail','posts','gift','giftShow','paid','pub'],
              head: ['번호','구분','기간','상 이름','아이콘','색','받는 분','이름 공개','한 줄 이유','자세한 이유','근거 마음','선물','선물 공개','선물 줌','발표'] },
   notices: { sheet: '알림',      cols: ['id','k','t','b','d','pin','files'],
@@ -907,7 +916,7 @@ var MOA_TABLES = {
   logs:    { sheet: '확인기록',   cols: ['ts','text'], head: ['시각','내용'] },
   settings:{ sheet: '설정',      cols: ['key','value'], head: ['항목','값'] }
 };
-var MOA_JSON = { awards: { posts: 1 }, notices: { files: 1 }, settings: { value: 1 } };
+var MOA_JSON = { posts: { reportReasons: 1 }, awards: { posts: 1 }, notices: { files: 1 }, settings: { value: 1 } };
 var MOA_NUM  = { posts: { id: 1, k: 1, like: 1, rep: 1 }, awards: { id: 1 }, notices: { id: 1, k: 1 }, topics: { id: 1 } };
 var MOA_BOOL = { awards: { showName: 1, giftShow: 1, paid: 1, pub: 1 }, notices: { pin: 1 } };
 var MOA_DEFAULTS = {
@@ -995,7 +1004,7 @@ function moaHandle(req, ctx) {
     var p0 = db.get('posts', 'id', +req.id);
     if (!p0 || p0.status !== 'ok') moaErr('글을 찾을 수 없어요.');
     if (a === 'like') db.update('posts', 'id', p0.id, { like: Math.max(0, p0.like + (req.on ? 1 : -1)) });
-    else db.update('posts', 'id', p0.id, { rep: p0.rep + 1 });
+    else { var reason = moaText(req.reason, 300); var reasons = Array.isArray(p0.reportReasons) ? p0.reportReasons : []; reasons.push({ reason: reason, date: today }); db.update('posts', 'id', p0.id, { rep: p0.rep + 1, reportReasons: reasons, status: 'wait' }); return { ok: 1, reasonSaved: true, held: true }; }
     return { ok: 1 };
   }
 
@@ -1021,7 +1030,7 @@ function moaHandle(req, ctx) {
   if (a === 'admin') {
     return {
       role: role, today: today,
-      posts: db.all('posts').map(function (p) { return { id: p.id, d: p.d, to: p.to, k: p.k, txt: p.txt, like: p.like, rep: p.rep, status: p.status }; }),
+      posts: db.all('posts').map(function (p) { return { id: p.id, d: p.d, to: p.to, k: p.k, txt: p.txt, like: p.like, rep: p.rep, status: p.status, reportReasons: Array.isArray(p.reportReasons) ? p.reportReasons : [] }; }),
       awards: db.all('awards'), notices: db.all('notices'), drugs: db.all('drugs'), topics: db.all('topics'),
       settings: st, logs: db.all('logs').slice(-100).reverse(), trees: moaTrees(db, st, today)
     };
@@ -1033,10 +1042,10 @@ function moaHandle(req, ctx) {
   }
   if (a === 'post.status') {
     if (['ok', 'hide'].indexOf(req.status) < 0) moaErr('잘못된 요청이에요.');
-    db.update('posts', 'id', +req.id, req.status === 'ok' ? { status: 'ok' } : { status: 'hide' });
+    db.update('posts', 'id', +req.id, req.status === 'ok' ? { status: 'ok', rep: 0 } : { status: 'hide' });
     return { ok: 1 };
   }
-  if (a === 'post.clear') { db.update('posts', 'id', +req.id, { rep: 0 }); return { ok: 1 }; }
+  if (a === 'post.clear') { db.update('posts', 'id', +req.id, { rep: 0, reportReasons: [], status: 'ok' }); return { ok: 1 }; }
 
   if (a === 'award.save') {
     var w = req.award || {};
@@ -1432,7 +1441,7 @@ function render() {
   if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
   const unread = S && !adm ? S.notices.filter(n => !seen.has(n.id)).length : 0;
   const ts = adm ? (role ? TABS[role] : []) : TABS.staff;
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === view || (view === 'write' && k === 'share') || (view === 'dict' && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : ''}</button>`).join('');
   $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
@@ -1532,7 +1541,7 @@ DRAW.home = () => {
   const l = S.posts.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id).slice(0, 8);
   $('#hNotes').innerHTML = l.length ? l.map((p, i) => noteHTML(p, i)).join('') : '<p class="empty">아직 마음이 없어요. 첫 마음을 남겨 주세요.</p>';
   const d = S.drugs.find(x => x.ym === NOW());
-  $('#hLib').innerHTML = `<button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button><button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button>`;
+  $('#hLib').innerHTML = `<button class="li" data-t="dict"><span class="lic">${bookIc}</span><div><b>간호사전</b><small>병동 실무 지침 찾아보기</small></div>${chevR}</button><button class="li" data-t="drug"><span class="lic g">${pillIc}</span><div><b>${d ? `${+NOW().slice(5)}월 오늘의 약물` : '오늘의 약물'}</b><small>${d ? '이번 달 자료가 올라왔어요' : '달마다 한 가지 약물을 함께 공부해요'}</small></div>${chevR}</button>`;
   $('#hNews').innerHTML = sortN().slice(0, 3).map(x => `<button class="li" data-t="news"><div><span class="ltag">${x.pin ? '고정 · ' : ''}${esc(noticeLabel(x.k))}</span><b>${esc(x.t)}${!seen.has(x.id) ? ' <i class="dot" aria-label="새 글"></i>' : ''}</b><small>${md(x.d)}</small></div>${chevR}</button>`).join('') || '<p class="empty sm">새 소식이 없어요.</p>';
 };
 DRAW.share = () => {
@@ -1578,6 +1587,24 @@ function fOpts() {
   if (fv === 'half') return hs.map(h => [h, hTxt(h)]);
   return [...new Set(hs.map(h => h.slice(0, 4)))].map(y => [y, `${y}년`]);
 }
+function annualPraisePosts(posts, year, name) {
+  return posts.filter(p => String(p.d || '').slice(0,4) === year && +p.k === 0 && p.to && (!p.status || p.status === 'ok') && (name === undefined || String(p.to).trim() === name));
+}
+function annualPraiseLeaders(posts, year) {
+  const counts = new Map();
+  for (const p of annualPraisePosts(posts, year)) {
+    const name = String(p.to).trim(); if (!name) continue;
+    counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  const max = Math.max(0, ...counts.values());
+  return [...counts].filter(([name,n]) => n === max).sort((a,b)=>a[0].localeCompare(b[0],'ko'));
+}
+function annualHonorHTML(year) {
+  const current = TODAY().slice(0,4), leaders = annualPraiseLeaders(S.posts, year);
+  if (year >= current) return `<div class="annual-wait"><p><b>${esc(year)}년 올해의 칭찬왕</b></p><p>한 해가 끝나면 가장 많은 칭찬을 받은 선생님을 공개해요.</p></div>`;
+  if (!leaders.length) return '<div class="annual-wait">해당 연도에 집계할 칭찬 카드가 없어요.</div>';
+  return `<div class="acards">${leaders.map(([name,n])=>`<button type="button" class="annual-winner" data-annual-year="${esc(year)}" data-annual-name="${esc(name)}"><div class="aic">${ico('crown')}</div><div class="an">올해의 칭찬왕${leaders.length>1?' · 공동 수상':''}</div><div class="aw">${esc(name)} 선생님</div><p>받은 칭찬 카드 <strong>${n}건</strong></p><div class="ap">${esc(year)}년 · 칭찬 카드 자세히 보기 →</div></button>`).join('')}</div>`;
+}
 DRAW.fame = () => {
   document.querySelectorAll('[data-fv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fv === fv));
   const o = fOpts(), s = $('#fSel'); if (!o.some(x => x[0] === fval)) fval = o[0][0];
@@ -1585,19 +1612,41 @@ DRAW.fame = () => {
   const pub = S.awards;
   const inR = a => fv === 'month' ? a.period === fval : fv === 'half' ? half(a.period + '-01') === fval : a.period.slice(0, 4) === fval;
   const mc = pub.filter(a => a.type === 'month' && inR(a)).sort((x, y) => y.period.localeCompare(x.period) || x.id - y.id);
-  $('#fHead').textContent = { month: '이달의 주인공', half: '함께한 시간, 특별한 감사', year: '올해의 주인공들' }[fv];
+  $('#fHead').textContent = { month: '이달의 주인공', half: '함께한 시간, 특별한 감사', year: '올해의 칭찬왕' }[fv];
   $('#fSub').textContent = o.find(x => x[0] === fval)[1];
-  $('#fCards').innerHTML = mc.length ? `<div class="acards">${mc.map(a => acardHTML(a)).join('')}</div>` : emptyHTML();
+  $('#fCards').innerHTML = fv === 'year' ? annualHonorHTML(fval) : mc.length ? `<div class="acards">${mc.map(a => acardHTML(a)).join('')}</div>` : emptyHTML();
   const hs = fv === 'month' ? [half(fval + '-01')] : fv === 'half' ? [fval] : [fval + 'H1', fval + 'H2'];
   let hc = pub.filter(a => a.type === 'half' && hs.includes(a.period)), note = '함께한 시간, 특별한 감사.';
   $('#fHead').parentElement.classList.toggle('hidden',fv==='half');
   $('#fCards').classList.toggle('hidden',fv==='half');
   $('#fAwards').classList.toggle('hidden',fv==='month');
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
+  if (fv === 'year') {
+    $('#fAwards').innerHTML = `<div class="ttl"><h3>MOA AWARDS</h3><p>${esc(fval)}년 우리 병동을 빛낸 선생님들</p></div>` + hs.map((h,i)=>{const winners=hc.filter(a=>a.period===h);return `<div class="annual-half"><h4>${i===0?'상반기':'하반기'}</h4>${winners.length?`<div class="certs">${winners.map(a=>certHTML(a)).join('')}</div>`:'<div class="waitcert">아직 발표된 수상자가 없어요.</div>'}</div>`}).join('');
+  }
   requestAnimationFrame(() => paintTrees());
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
 function closeM() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
+function openAnnualPraise(year, name, month = '') {
+  if (year >= TODAY().slice(0,4) || !annualPraiseLeaders(S.posts, year).some(([n]) => n === name)) return;
+  const all = annualPraisePosts(S.posts, year, name).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  const months = Array.from({length:12}, (_,i) => {const m=String(i+1).padStart(2,'0'); return {m,n:all.filter(p=>String(p.d).slice(5,7)===m).length};});
+  openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button>
+    <div class="annual-winner"><div class="aic">${ico('crown')}</div><div class="an">${esc(year)}년 올해의 칭찬왕</div><h2 id="mdT" class="aw">${esc(name)} 선생님</h2><p>1년 동안 받은 칭찬 카드 <strong>${all.length}건</strong></p></div>
+    <h3>월별 받은 칭찬</h3><div class="annual-months">${months.map(({m,n})=>`<button type="button" data-annual-filter="${m}" aria-pressed="${month===m}"><span>${+m}월</span><b>${n}건</b></button>`).join('')}</div>
+    <label for="annualMonth">칭찬 카드 조회</label><select id="annualMonth" data-year="${esc(year)}" data-name="${esc(name)}"><option value="">전체 월</option>${months.map(({m,n})=>`<option value="${m}"${month===m?' selected':''}>${+m}월 (${n}건)</option>`).join('')}</select>
+    <p class="hint" id="annualCount" aria-live="polite"></p><div class="board" id="annualNotes"></div>`);
+  drawAnnualPraiseNotes();
+}
+function drawAnnualPraiseNotes() {
+  const select=$('#annualMonth'); if(!select) return;
+  const {year,name}=select.dataset, month=select.value;
+  const posts=annualPraisePosts(S.posts,year,name).filter(p=>!month || String(p.d).slice(5,7)===month).sort((a,b)=>String(b.d).localeCompare(String(a.d)) || b.id-a.id);
+  $('#annualCount').textContent=`${month ? +month+'월' : '전체'} 칭찬 카드 ${posts.length}건`;
+  $('#annualNotes').innerHTML=posts.length?posts.map((p,i)=>noteHTML(p,i,1)).join(''):'<p class="empty">해당 기간에 받은 칭찬 카드가 없어요.</p>';
+  document.querySelectorAll('[data-annual-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.annualFilter===month)));
+}
 function openAward(id) {
   const a = S.awards.find(x => x.id === +id); if (!a) return;
   const ps = (a.posts || []).map(i => S.posts.find(p => p.id === i)).filter(Boolean);
@@ -1621,8 +1670,21 @@ function openTree() {
 }
 
 /* ===================== 관리자 화면 ===================== */
-const stOf = p => p.status === 'wait' ? '<span class="st wait">기다리는 마음</span>' : p.status === 'hide' ? '<span class="st hide">숨김</span>' : p.rep ? `<span class="st rep">신고 ${p.rep}</span>` : '<span class="st ok">게시 중</span>';
+const stOf = p => p.rep && p.status !== 'hide' ? '<span class="st rep">신고 · 게시 대기</span>' : p.status === 'wait' ? '<span class="st wait">기다리는 마음</span>' : p.status === 'hide' ? '<span class="st hide">숨김</span>' : p.rep ? `<span class="st rep">신고 ${p.rep}</span>` : '<span class="st ok">게시 중</span>';
 const aMonths = () => [...new Set([NOW(), ...A.posts.map(p => ym(p.d))])].sort().reverse();
+function halfAwardPeriods(){
+  const y=+NOW().slice(0,4); return [`${y-1}H2`,`${y}H1`,`${y}H2`];
+}
+function halfAwardCards(){
+  const today=TODAY(), y=+today.slice(0,4);
+  return halfAwardPeriods().map(h=>{
+    const count=A.awards.filter(a=>a.type==='half'&&a.period===h&&a.pub).length;
+    const start=h.slice(0,4)+(h.endsWith('1')?'-06-01':'-12-01');
+    if(h.startsWith(String(y-1))&&(count||!A.posts.some(p=>half(p.d)===h)&&!A.awards.some(a=>a.period===h)))return '';
+    const due=today>=start, label=hTxt(h)+' MOA AWARDS';
+    return `<div class="tcard ${count?'ok':due?'warn':''}"><b>${label}</b><p>${count?`수상자 ${count}명 발표 완료`:due?'수상자를 선정하고 발표해 주세요.':`선정 예정: ${h.endsWith('1')?'6월':'12월'}`}</p><span class="sp"></span><button type="button" class="btn${due&&!count?' gold':''}" data-half-award="${h}">${count?'추가 선정하기':due?'수상자 선정하기':'미리 준비하기'}</button></div>`;
+  }).join('');
+}
 DRAW.todo = () => {
   const r = A.posts.filter(p => p.rep && p.status !== 'hide').length, w = A.posts.filter(p => p.status === 'wait').length;
   const aw = A.awards.filter(a => a.type === 'month' && a.period === NOW() && a.pub).length, mo = +NOW().slice(5);
@@ -1633,8 +1695,8 @@ DRAW.todo = () => {
     [dr ? 'ok' : '', dr ? `${mo}월 오늘의 약물 올림` : `${mo}월 오늘의 약물 아직 안 올림`, dr ? '교육 담당이 올려 줘요.' : '교육 담당이 올려 줄 거예요.', 'anews', '', '보러 가기'],
     [at ? 'ok' : '', at ? '마음 주제 게시 중' : '마음 주제 없음', at ? esc(at.title) : '없어도 괜찮아요. 정하면 홈에 배너로 보여요.', 'set', '', at ? '바꾸기' : '정하러 가기'],
     ['', '알림 쓰기', '병동 공지, 교육 일정, 행사를 알려요.', 'anews', '', '쓰러 가기'],
-    [r ? 'warn' : 'ok', r ? `신고된 마음 ${r}건` : '신고된 마음 없음', r ? '내용을 보고 숨길지 정해 주세요.' : '지금은 확인할 신고가 없어요.', 'posts', 'rep', r ? '신고 확인하기' : '마음 둘러보기']];
-  $('#tdList').innerHTML = T.map(([c, tt, p, g, af, bt]) => `<div class="tcard ${c}"><b>${tt}</b><p>${p}</p><span class="sp"></span><button class="btn${c === 'warn' ? ' gold' : ''}" data-at="${g}"${af ? ` data-af="${af}"` : ''}>${bt}</button></div>`).join('');
+    [r ? 'warn' : 'ok', r ? `신고된 마음 ${r}건` : '신고된 마음 없음', r ? '신고된 마음은 게시 대기 중이에요. 확인 후 다시 게시해 주세요.' : '지금은 확인할 신고가 없어요.', 'posts', 'rep', r ? '신고 확인하기' : '마음 둘러보기']];
+  $('#tdList').innerHTML = halfAwardCards() + T.map(([c, tt, p, g, af, bt]) => `<div class="tcard ${c}"><b>${tt}</b><p>${p}</p><span class="sp"></span><button class="btn${c === 'warn' ? ' gold' : ''}" data-at="${g}"${af ? ` data-af="${af}"` : ''}>${bt}</button></div>`).join('');
 };
 DRAW.posts = () => {
   fillMonths($('#aM'), aMonths()); const m = $('#aM').value;
@@ -1645,7 +1707,8 @@ DRAW.posts = () => {
   $('#aBody').innerHTML = l.length ? l.map(p => `<div class="pcard${p.rep && p.status !== 'hide' ? ' rp' : ''}"><div class="tp"><b>To. ${esc(toTxt(p))}</b><span>${md(p.d)} · ${KINDS[p.k]}</span>${stOf(p)}</div>
     <div class="sender" style="margin:8px 0"><span>쓴 사람: <b data-author-name="${p.id}">${esc(authorText(p.id))}</b></span></div>
     <p>${esc(p.txt)}</p>
-    <div class="tbtn">${p.status === 'wait' ? `<button class="btn sm" data-ok="${p.id}">게시하기</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.rep && p.status !== 'hide' ? `<button class="btn ghost sm" data-clr="${p.id}">괜찮은 글이에요</button>` : ''}${p.status === 'ok' ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
+    ${p.rep ? `<div style="background:#fff5f5;border:1px solid #f0c5c3;border-radius:10px;padding:12px;margin:8px 0 14px"><b style="color:#a52a2a">신고 이유</b>${Array.isArray(p.reportReasons) && p.reportReasons.length ? p.reportReasons.map(r=>`<div style="white-space:pre-wrap;margin-top:8px">${esc(r.reason || '이유 미작성')} <small style="color:var(--sub)">${esc(r.date || '')}</small></div>`).join('') : '<div>등록된 신고 이유가 없어요.</div>'}</div>` : ''}
+    <div class="tbtn">${p.status === 'wait' || (p.rep && p.status === 'ok') ? `<button class="btn sm" data-ok="${p.id}">${p.rep ? '다시 게시하기' : '게시하기'}</button>` : ''}${p.status === 'hide' ? `<button class="btn ghost sm" data-un="${p.id}">다시 보이기</button>` : `<button class="btn warn sm" data-hd="${p.id}">숨기기</button>`}${p.status === 'ok' && !p.rep ? `<button class="btn gold sm" data-amk="${p.id}">이 마음에 상 주기</button>` : ''}
 </div></div>`).join('') : `<p class="empty">${f === 'rep' ? '신고된 마음이 없어요.' : f === 'wait' ? '기다리는 마음이 없어요.' : '해당하는 마음이 없어요.'}</p>`;
   for(const p of l)if(authors[p.id]?.error)delete authors[p.id];
   void revealVisibleAuthors(l);
@@ -1654,13 +1717,14 @@ DRAW.posts = () => {
 /* 상 주기 */
 let ed = { id: 0, type: 'month', period: '', posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 };
 const AW = () => A.awards;
-function aPerOpts() { const ms = aMonths(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set(ms.map(m => half(m + '-01')))].sort().reverse().map(h => [h, hTxt(h)]); }
+function aPerOpts() { const ms = aMonths(); return ed.type === 'month' ? ms.map(m => [m, ymTxt(m)]) : [...new Set([...ms.map(m => half(m + '-01')), ...halfAwardPeriods(), ...AW().filter(a=>a.type==='half').map(a=>a.period)])].sort().reverse().map(h => [h, hTxt(h)]); }
 const inPer = p => ed.type === 'month' ? ym(p.d) === ed.period : half(p.d) === ed.period;
 function formVal() { return { id: ed.id, type: ed.type, period: ed.period, posts: [...ed.posts], who: $('#aWho').value.trim().replace(/\s*(선생님|쌤|샘|님)$/, '').trim(), showName: ed.showName !== false, name: $('#aName').value.trim(), icon: ed.icon, color: ed.color, reason: $('#aReason').value.trim(), detail: ed.detail || '', gift: $('#aGift').value.trim(), giftShow: $('#aGiftShow').checked }; }
 function aPreview() { const v = Object.assign(formVal(), { paid: false }); $('#aPrev').innerHTML = v.type === 'half' ? `<div style="max-width:380px;margin:auto">${certHTML(v, 1)}</div>` : `<div style="max-width:300px;margin:auto">${acardHTML(v, 1)}</div>`; }
 function resetForm(o = {}) {
   ed = Object.assign({ id: 0, type: 'month', period: NOW(), posts: new Set(), icon: 'crown', color: 'lemon', manual: 0 }, o);
   ['aWho', 'aName', 'aReason', 'aGift'].forEach(i => $('#' + i).value = ''); $('#aGiftShow').checked = false;
+  $('#aCriterion').value='like'; $('#aCandidateFilter').value='';
   $('#aFormT').textContent = '시상하기';
 }
 function loadForm(a) {
@@ -1674,8 +1738,19 @@ function autoPick() {
   const g = R.find(([re]) => re.test(n)) || [0, 'heart', 'pink']; ed.icon = g[1]; ed.color = g[2];
 }
 function drawAPosts() {
-  const l = A.posts.filter(p => p.status === 'ok' && inPer(p)).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
-  $('#aPosts').innerHTML = l.length ? l.map(p => `<label><input type="checkbox" data-ap="${p.id}"${ed.posts.has(p.id) ? ' checked' : ''}><span>${esc(p.txt)}<small>To. ${esc(toTxt(p))} · ${KINDS[p.k]} · ${md(p.d)}</small></span></label>`).join('') : '<p class="hint" style="padding:10px 0">이 기간에는 마음이 없어요.</p>';
+  const all = A.posts.filter(p => p.status === 'ok' && inPer(p));
+  const panel = $('#aCandidatePanel'), mode = $('#aCriterion').value;
+  panel.classList.toggle('hidden', ed.type !== 'half');
+  const people = new Map();
+  for (const p of all) { if (!p.to) continue; const v = people.get(p.to) || {name:p.to,like:0,praise:0,total:0}; v.like += Math.max(0,Number(p.like)||0); v.praise += Number(+p.k===0); v.total++; people.set(p.to,v); }
+  const filter = $('#aCandidateFilter'), old = filter.value;
+  filter.innerHTML = '<option value="">전체 선생님</option>'+[...people.keys()].sort((a,b)=>a.localeCompare(b,'ko')).map(n=>`<option value="${esc(n)}">${esc(n)} 선생님</option>`).join('');
+  filter.value = people.has(old)?old:'';
+  const rows = [...people.values()].filter(v=>mode==='content'||v[mode]>0).sort((a,b)=>mode==='content'?a.name.localeCompare(b.name,'ko'):b[mode]-a[mode]||a.name.localeCompare(b.name,'ko'));
+  $('#aCandidateHint').textContent = mode==='content'?'선생님을 선택하고 실제 마음 내용을 읽어 보세요. 내용은 자동 평가하지 않아요.':mode==='like'?'받은 마음의 공감 합계 기준입니다.':'받은 칭찬 카드 건수 기준입니다.';
+  $('#aCandidates').innerHTML = rows.length?rows.map((v,i)=>`<button type="button" class="btn ghost" data-candidate="${esc(v.name)}" style="text-align:left;white-space:normal;display:block;padding:12px" aria-pressed="${filter.value===v.name}"><b>${mode==='content'?'':(rows.findIndex(x=>x[mode]===v[mode])+1)+'위 · '}${esc(v.name)} 선생님</b><br><small>공감 ${v.like}개 · 칭찬 ${v.praise}건 · 전체 마음 ${v.total}건</small></button>`).join(''):'<p class="hint">이 기준에 해당하는 후보자가 없어요.</p>';
+  const l = all.filter(p=>ed.type!=='half'||!filter.value||p.to===filter.value).sort((a,b)=>(ed.type==='half'&&mode==='like'?(Number(b.like)||0)-(Number(a.like)||0):0)||b.d.localeCompare(a.d)||b.id-a.id);
+  $('#aPosts').innerHTML = l.length ? l.map(p => `<label><input type="checkbox" data-ap="${p.id}"${ed.posts.has(p.id) ? ' checked' : ''}><span>${esc(p.txt)}<small>To. ${esc(toTxt(p))} · ${KINDS[p.k]} · ${md(p.d)} · 공감 ${Number(p.like)||0}개</small></span></label>`).join('') : '<p class="hint" style="padding:10px 0">이 기간에는 마음이 없어요.</p>';
   const c = {}; A.posts.filter(p => p.status === 'ok' && p.to && inPer(p)).forEach(p => c[p.to] = (c[p.to] || 0) + 1);
   const cs = Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   $('#aRank').innerHTML = cs.length ? cs.map(([n, k]) => `<tr><td>${esc(n)} 선생님</td><td style="text-align:right">${k}개</td></tr>`).join('') : '<tr><td class="hint">이 기간에는 선생님께 온 마음이 없어요.</td></tr>';
@@ -1751,9 +1826,13 @@ function fileToB64(f) { return new Promise((res, rej) => { const r = new FileRea
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,[data-tree]'); if (!b) return; const d = b.dataset;
   if (d.t) { closeM(); return go(d.t); }
+  if (d.candidate && role === 'admin' && A && ed.type==='half') { if($('#aWho').value!==d.candidate) ed.posts.clear(); $('#aWho').value=d.candidate; $('#aCandidateFilter').value=d.candidate; drawAPosts(); aPreview(); return; }
+  if (d.halfAward && role === 'admin' && A) { resetForm({type:'half',period:d.halfAward,icon:'trophy',color:'apricot'}); aTab='award'; render(); window.scrollTo(0,0); return; }
   if (d.at) { if (d.af) aFilt = d.af; aTab = d.at; render(); window.scrollTo(0, 0); return; }
   if (d.af) { aFilt = d.af; return DRAW.posts(); }
   if (d.tree) return openTree();
+  if (d.annualYear) return openAnnualPraise(d.annualYear,d.annualName);
+  if (d.annualFilter) { const sel=$('#annualMonth'); if(sel){sel.value=d.annualFilter;drawAnnualPraiseNotes();} return; }
   if (d.open) return openAward(d.open);
   if (d.close) return closeM();
   if (d.me) return openMe();
@@ -1772,17 +1851,23 @@ document.addEventListener('click', async e => {
   }
   if (d.rep) {
     const id = +d.rep; if (reported.has(id)) return;
-    openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">이 마음을 신고할까요?</h2><p>신고하면 파트장님이 확인하고 필요하면 숨겨요. 신고한 사람은 아무도 알 수 없어요.</p><div class="tbtn"><button class="btn warn" data-repok="${id}">신고하기</button><button class="btn ghost" data-close="1">취소</button></div>`); return;
+    openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">이 마음을 신고할까요?</h2><p>신고하면 직원 화면에서 숨겨지고 파트장님이 다시 게시할 때까지 보이지 않아요. 신고 이유는 관리자만 확인할 수 있어요. 직원 화면에는 공개되지 않아요.</p><label for="reportReason">신고 이유 (선택 사항)</label><textarea id="reportReason" maxlength="300" placeholder="신고하는 이유를 적어 주세요. (최대 300자)"></textarea><p class="hint">환자 이름이나 등록번호 등 개인정보는 적지 말아 주세요.</p><div class="tbtn"><button class="btn warn" data-repok="${id}">신고하기</button><button class="btn ghost" data-close="1">취소</button></div>`); return;
   }
   if (d.repok) {
-    const id = +d.repok; closeM(); reported.add(id); store.set('reported', [...reported]); render();
-    api('report', { id }).then(() => toast('신고했어요. 파트장님이 확인할게요.')).catch(err => toast(err.message, 1)); return;
+    const id = +d.repok, reason = $('#reportReason').value.trim();
+    if (reported.has(id) || b.disabled) return;
+    b.disabled = true;
+    try {
+      const result = await api('report', { id, reason });
+      reported.add(id); store.set('reported', [...reported]); if(S) { S.posts = S.posts.filter(p => +p.id !== id); store.set('cache', S); } closeM(); render();
+      toast(result?.held ? '신고했어요. 파트장님이 다시 게시할 때까지 숨겨져요.' : '신고는 접수됐어요. 전체 직원 화면 숨김은 서버 업데이트가 필요해요.', !result?.held);
+    } catch(err) { toast(err.message, 1); } finally { b.disabled = false; } return;
   }
   // 관리자
 
   if (d.hd) return act('post.status', { id: +d.hd, status: 'hide' }, '숨겼어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.un) return act('post.status', { id: +d.un, status: 'ok' }, '다시 보이게 했어요.').catch(() => {});
-  if (d.ok) return act('post.status', { id: +d.ok, status: 'ok' }, '게시했어요.').catch(() => {});
+  if (d.ok) { if (!window.confirm('이 마음을 직원 화면에 다시 게시할까요?')) return; return act('post.status', { id: +d.ok, status: 'ok' }, '게시했어요.').catch(() => {}); }
   if (d.clr) return act('post.clear', { id: +d.clr }, '신고 표시를 지웠어요.').catch(() => {});
   if (d.amk) { const p = A.posts.find(x => x.id === +d.amk); aTab = 'award'; resetForm({ period: ym(p.d), posts: new Set([p.id]) }); $('#aWho').value = p.to; render(); window.scrollTo(0, 0); return; }
   if (b.id === 'aNew') { resetForm(); return DRAW.award(); }
@@ -1821,10 +1906,13 @@ $('#nKindAdd').addEventListener('click',()=>{const v=readKindEditor();if(v.lengt
 $('#nKindSave').addEventListener('click',async()=>{const v=readKindEditor(),m=$('#nKindStatus');if(!v.every(Boolean)||new Set(v).size!==v.length){m.textContent='종류 이름을 비우거나 중복할 수 없어요.';return;}if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){m.textContent='서버 업데이트가 필요해요. 관리자에게 문의해 주세요.';return;}try{await act('settings.save',{patch:{noticeKinds:v}});if(JSON.stringify(A.settings.noticeKinds)!==JSON.stringify(v))throw new Error('서버 저장을 확인하지 못했어요.');drawKindEditor(v);m.textContent='저장했어요.';}catch(e){m.textContent=e.message;}});
 $('#nAdm').addEventListener('change',async e=>{const el=e.target;if(!el.matches('[data-nedit]'))return;if(!DEMO&&!Array.isArray(A?.settings?.noticeKinds)){toast('서버 업데이트가 필요해요.',1);DRAW.anews();return;}try{await act('notice.kind',{id:+el.dataset.nedit,k:+el.value},'공지 종류를 바꿨어요.');}catch(e){DRAW.anews();}});
 
+$('#mdBox').addEventListener('change', e => { if(e.target.id==='annualMonth') drawAnnualPraiseNotes(); });
 $('#fSel').addEventListener('change', e => { fval = e.target.value; DRAW.fame(); });
 $('#aM').addEventListener('change', DRAW.posts);
-$('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); drawAPosts(); aPreview(); });
-$('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { ed.posts.add(id); const p = A.posts.find(x => x.id === id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
+$('#aCriterion').addEventListener('change',drawAPosts);
+$('#aCandidateFilter').addEventListener('change',drawAPosts);
+$('#aPer').addEventListener('change', e => { ed.period = e.target.value; ed.posts.clear(); $('#aCandidateFilter').value=''; drawAPosts(); aPreview(); });
+$('#aPosts').addEventListener('change', e => { const id = +e.target.dataset.ap; if (!id) return; if (e.target.checked) { const p = A.posts.find(x => x.id === id); if(ed.type==='half' && $('#aWho').value.trim() && p.to!==$('#aWho').value.trim()){e.target.checked=false;toast('선정한 선생님의 마음만 선택해 주세요.',1);return;} ed.posts.add(id); if (!$('#aWho').value && p.to) $('#aWho').value = p.to; } else ed.posts.delete(id); aPreview(); });
 $('#aHalf').addEventListener('change', e => { ed.type = e.target.checked ? 'half' : 'month'; ed.period = ''; ed.posts.clear(); DRAW.award(); });
 $('#aName').addEventListener('input', () => { autoPick(); document.querySelectorAll('[data-sug]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sug===$('#aName').value)); document.querySelectorAll('[data-icn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.icn === ed.icon)); document.querySelectorAll('[data-col]').forEach(x => x.setAttribute('aria-pressed', x.dataset.col === ed.color)); });
 $('#aForm').addEventListener('input', aPreview);
