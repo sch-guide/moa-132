@@ -1008,12 +1008,12 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <label>종류</label>
         <div class="chips" id="nKinds"></div><details class="more2"><summary class="sum">공지 종류 관리</summary><p class="hint">이름을 변경하면 기존 공지에도 반영됩니다. 기존 번호를 유지해 분류가 섞이지 않도록 합니다.</p><div id="nKindEditor"></div><div class="tbtn"><button type="button" class="btn ghost sm" id="nKindAdd">종류 추가</button><button type="button" class="btn sm" id="nKindSave">종류 저장</button></div><p id="nKindStatus" class="hint" role="status"></p></details>
         <details class="more2"><summary class="sum">파일 붙이기 · 맨 위 고정 (필요할 때만)</summary>
-          <label for="nFile">파일 (한 개 10MB까지, 5개까지)</label>
+          <label for="nFile">파일 (한 개 30MB · 최대 10개 · 전체 50MB)</label>
           <input type="file" id="nFile" multiple>
           <label class="chk"><input type="checkbox" id="nPin">맨 위에 고정하기</label>
         </details>
         <button class="btn full" type="submit" id="nSend">알림 올리기</button>
-        <div class="msg" id="nMsg" role="status"></div>
+        <progress id="nProgress" max="100" value="0" hidden style="width:100%;accent-color:#126e50"></progress><div class="msg" id="nMsg" role="status"></div>
       </form>
 <div class="card adm-only"><h2>올린 알림</h2><p class="hint notice-intro">직원들에게 공개한 알림을 확인하고 관리해요.</p><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
     </div>
@@ -1274,7 +1274,7 @@ function moaHandle(req, ctx) {
     if (!t) moaErr('제목을 적어 주세요.');
     if (nk === 3) moaErr('수상자 발표는 명예의 전당에서만 공개해요.');
     if (!Number.isInteger(nk) || nk < 0 || nk >= st.noticeKinds.length) moaErr('공지 종류를 확인해 주세요.');
-    var files = (req.files || []).slice(0, 5).map(function (f) { return ctx.upload(f); });
+    var files = (req.files || []).slice(0, 10).map(function (f) { return ctx.upload(f); });
     db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files });
     return { files: files.length };
   }
@@ -2174,17 +2174,45 @@ $('#gForm').addEventListener('submit', async e => {
     catch (err) { pw = null; role = null; say($('#gMsg'), err.message); }
   });
 });
+async function noticeCompress(f) {
+  if (!['image/jpeg','image/png','image/webp'].includes(f.type)) return f;
+  let im; try {
+    im=await createImageBitmap(f); const scale=Math.min(1,1920/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+    return blob && blob.size<f.size ? new File([blob],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}) : f;
+  } catch(e){return f;} finally{if(im)im.close();}
+}
+function noticeUpload(f,onProgress){return new Promise((resolve,reject)=>{
+  const x=new XMLHttpRequest(),fd=new FormData();fd.append('action','notice.upload');fd.append('pw',pw);fd.append('file',f);
+  x.open('POST',API_URL);x.timeout=180000;
+  x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total);};
+  x.onload=()=>{try{const j=JSON.parse(x.responseText);if(!j.ok)throw Error(j.error||'첨부 실패');resolve(j.data);}catch(e){reject(e);}};
+  x.onerror=()=>reject(Error('인터넷 연결을 확인해 주세요.'));x.ontimeout=()=>reject(Error('파일 전송 시간이 초과됐어요.'));x.send(fd);
+});}
 $('#nForm').addEventListener('submit', async e => {
-  e.preventDefault(); const m = $('#nMsg'), t = $('#nTitle').value.trim(), bd = $('#nBody').value.trim(), fs = [...$('#nFile').files];
-  if (!t) return say(m, '제목을 적어 주세요.');
-  if (fs.length > 5) return say(m, '파일은 5개까지 붙일 수 있어요.');
-  const big = fs.find(f => f.size > 10 * 1024 * 1024); if (big) return say(m, `'${big.name}' 파일이 10MB보다 커요.`);
-  await busy($('#nSend'), async () => {
-    try {
-      const files = await Promise.all(fs.map(async f => ({ name: f.name, type: f.type, data: await fileToB64(f) })));
-      await act('notice.save', { k: nK, t, b: bd, pin: $('#nPin').checked, files }, `알림을 올렸어요${files.length ? ` (파일 ${files.length}개)` : ''}.`, m);
-      $('#nTitle').value = ''; $('#nBody').value = ''; $('#nPin').checked = false; $('#nFile').value = '';
-    } catch (err) {}
+  e.preventDefault();const m=$('#nMsg'),t=$('#nTitle').value.trim(),bd=$('#nBody').value.trim(),fs=[...$('#nFile').files],p=$('#nProgress');
+  if(!t)return say(m,'제목을 적어 주세요.');
+  if(fs.length>10)return say(m,'파일은 10개까지 붙일 수 있어요.');
+  if(fs.some(f=>f.size>30*1024*1024))return say(m,'파일 한 개는 30MB 이하로 올려 주세요.');
+  if(fs.reduce((n,f)=>n+f.size,0)>50*1024*1024)return say(m,'첨부파일 전체는 50MB 이하로 올려 주세요.');
+  await busy($('#nSend'),async()=>{
+    const files=[];let committed=false; p.hidden=false;p.value=0;
+    try{
+      say(m,'첨부파일 준비 중…');const prepared=[];for(const f of fs)prepared.push(await noticeCompress(f));
+      const total=prepared.reduce((n,f)=>n+f.size,0)||1;let sent=0;
+      for(const [i,f] of prepared.entries()){
+        if(DEMO)files.push({name:f.name,size:f.size,url:URL.createObjectURL(f),img:f.type.startsWith('image/')});
+        else files.push(await noticeUpload(f,v=>{p.value=Math.min(99,Math.floor((sent+v*f.size)/total*99));say(m,`파일 ${i+1}/${prepared.length} 전송 중 · ${p.value}%`);}));
+        sent+=f.size;p.value=Math.min(99,Math.floor(sent/total*99));
+      }
+      say(m,'알림 등록 중…');
+      await api('notice.save',{pw,k:nK,t,b:bd,pin:$('#nPin').checked,files});committed=true;p.value=100;
+      $('#nTitle').value='';$('#nBody').value='';$('#nPin').checked=false;$('#nFile').value='';say(m,'알림을 올렸어요.');
+      try{await loadAdmin();render();loadPublic(true).catch(()=>{});}catch(err){say(m,'알림은 등록됐어요. 목록을 새로고침해 주세요.');}
+    }catch(err){say(m,err.message||'등록하지 못했어요.');if(!committed&&!DEMO&&files.length)try{await api('notice.cleanup',{pw,files});}catch(e){}}
+    finally{p.hidden=true;}
   });
 });
 $('#dForm').addEventListener('submit', async e => {
