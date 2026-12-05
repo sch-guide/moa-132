@@ -367,6 +367,8 @@ td.c{max-width:340px;overflow-wrap:anywhere}
 .errbox{text-align:center;padding:50px 16px}
 .errbox p{color:var(--sub)}
 body.edu .adm-only{display:none!important}
+body:not(.edu) .edu-only{display:none!important}
+body.adm:not(.edu) #a-anews .two{grid-template-columns:minmax(0,1fr)}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}.toast{transition:none}}
 .drug h4{flex:1 1 9em}
 
@@ -990,7 +992,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <button class="btn full" type="submit" id="nSend">알림 올리기</button>
         <div class="msg" id="nMsg" role="status"></div>
       </form>
-      <form class="card" id="dForm" novalidate>
+      <form class="card edu-only" id="dForm" novalidate>
         <h2>오늘의 약물 올리기</h2>
         <label for="dYm">몇 월 자료인가요?</label>
         <input type="month" id="dYm">
@@ -1003,7 +1005,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
     </div>
     <div class="two" style="margin-top:20px">
       <div class="card adm-only"><h2>올린 알림</h2><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
-      <div class="card"><h2>올린 오늘의 약물</h2><div class="list" id="dAdm"></div></div>
+      <div class="card edu-only"><h2>올린 오늘의 약물</h2><div class="list" id="dAdm"></div></div>
     </div>
   </section>
 
@@ -1872,24 +1874,23 @@ function halfAwardCards(){
   }).join('');
 }
 DRAW.todo = () => {
-  const today=TODAY(), month=NOW(), mo=+month.slice(5), y=+month.slice(0,4);
+  const today=TODAY(), month=NOW()<'2027-01'?'2027-01':NOW(), mo=+month.slice(5), y=+month.slice(0,4);
   const r=A.posts.filter(p=>p.rep&&p.status!=='hide').length;
   const w=A.posts.filter(p=>p.status==='wait'&&!p.rep).length;
   const aw=A.awards.filter(a=>a.type==='month'&&a.period===month&&a.pub).length;
   const dr=A.drugs.some(d=>d.ym===month), at=A.topics.find(x=>x.from<=today&&today<=x.to);
   const card=(title,desc,button,attrs,state='')=>`<div class="tcard ${state}"><b>${title}</b><p>${desc}</p><span class="sp"></span><button type="button" class="btn" ${attrs}>${button}</button></div>`;
   const current=y+(mo<=6?'H1':'H2');
-  const periods=[...new Set([...A.posts.map(p=>half(p.d)),...A.awards.filter(a=>a.type==='half').map(a=>a.period),current])].filter(h=>/^\d{4}H[12]$/.test(h)&&h<=current).sort().reverse();
+  const periods=[...new Set([...A.posts.map(p=>half(p.d)),...A.awards.filter(a=>a.type==='half').map(a=>a.period),current])].filter(h=>/^\d{4}H[12]$/.test(h)&&h>='2027H1'&&h<=current).sort().reverse();
   const due=periods.filter(h=>today>=h.slice(0,4)+(h.endsWith('1')?'-06-01':'-12-01')&&!A.awards.some(a=>a.type==='half'&&a.period===h&&a.pub));
   const count=A.awards.filter(a=>a.type==='half'&&a.period===current&&a.pub).length;
   const halfCards=due.length?due.map(h=>card(esc(hTxt(h))+' MOA AWARDS','아직 수상자를 발표하지 않았어요.','수상자 선정하기',`data-half-award="${h}"`,'warn')).join(''):card(esc(hTxt(current))+' MOA AWARDS',count?`수상자 ${count}명 발표 완료`:`${current.endsWith('1')?'6월':'12월'}에 선정해 주세요.`,count?'시상 기록 보기':'미리 준비하기',count?'data-at="award"':`data-half-award="${current}"`,count?'ok':'');
   const monthDue=today>=lastDay(month);
-  const lateMonths=[...new Set([...A.posts.filter(p=>p.status==='ok'&&p.to).map(p=>ym(p.d)),...A.awards.filter(a=>a.type==='month').map(a=>a.period)])].filter(m=>m<month&&/^\d{4}-\d{2}$/.test(m)&&!A.awards.some(a=>a.type==='month'&&a.period===m&&a.pub)).sort().reverse();
+  const lateMonths=[...new Set([...A.posts.filter(p=>p.status==='ok'&&p.to).map(p=>ym(p.d)),...A.awards.filter(a=>a.type==='month').map(a=>a.period)])].filter(m=>m>='2027-01'&&m<month&&/^\d{4}-\d{2}$/.test(m)&&!A.awards.some(a=>a.type==='month'&&a.period===m&&a.pub)).sort().reverse();
   const cards=[
     halfCards,
     ...lateMonths.map(m=>card(esc(ymTxt(m))+' 이달의 주인공','아직 발표하지 않았어요.','시상하기',`data-month-award="${m}"`,'warn')),
     card(`${mo}월 이달의 주인공`,aw?`${aw}명 발표 완료`:monthDue?'오늘부터 수상자를 발표할 수 있어요.':`${md(lastDay(month))}부터 발표할 수 있어요.`,aw?'시상 기록 보기':monthDue?'시상하기':'미리 준비하기',`data-month-award="${month}"`,aw?'ok':monthDue?'warn':''),
-    card(`${mo}월 오늘의 약물`,dr?'등록 완료':'교육 담당이 등록할 자료예요.',dr?'자료 보기':'등록 화면 보기','data-at="anews" data-jump="dForm"',dr?'ok':''),
     card('마음 주제',at?esc(at.title):'현재 게시 중인 주제가 없어요.',at?'주제 바꾸기':'주제 정하기','data-at="set" data-jump="mForm"',at?'ok':''),
     card('알림 쓰기','병동 공지, 교육 일정, 행사를 알려요.','알림 쓰러 가기','data-at="anews" data-jump="nForm"'),
     card('사진 · 이야기','함께한 순간의 게시물과 신고를 확인해요.','사진 관리하기','data-at="momentsAdmin"'),
