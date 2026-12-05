@@ -16,6 +16,8 @@
 window.MOA_API_URL = 'https://moa-api.sabaha0506.workers.dev';
 /* 간호사전 로그인 서버 주소 (보통 바꿀 필요 없어요) */
 window.MOA_AUTH_URL = 'https://nursing-guide-api.sabaha0506.workers.dev';
+window.MOA_LAUNCH_AT = Date.parse('2027-01-01T00:00:00+09:00');
+if(window.MOA_API_URL && Date.now()<window.MOA_LAUNCH_AT) document.documentElement.classList.add('moa-prelaunch');
 </script>
 <style>
 /* VOICE: 따뜻하지만 정돈된 병동 플랫폼 — 소통·교육·정보를 한 곳에
@@ -368,7 +370,7 @@ td.c{max-width:340px;overflow-wrap:anywhere}
 .errbox p{color:var(--sub)}
 body.edu .adm-only{display:none!important}
 body:not(.edu) .edu-only{display:none!important}
-body.adm:not(.edu) #a-anews .two{grid-template-columns:minmax(0,1fr)}
+
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}.toast{transition:none}}
 .drug h4{flex:1 1 9em}
 
@@ -800,8 +802,27 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 .bookleaf .honor-folio p{color:#5a5144!important;font-size:clamp(11px,1.3vw,14px)!important;line-height:1.5;margin:0!important;max-height:65px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;}
 .bookleaf .honor-sign{font:500 10px Georgia,serif;letter-spacing:.18em;color:#806d4c;margin-top:5px;}.bookleaf .honor-read{font-size:12px;color:#79623d;border-bottom:1px solid #c8b68e;padding-bottom:2px;}.bookleaf .honor-folio:focus-visible{outline:3px solid #bba16b;outline-offset:-5px;}
 @media(max-width:650px){.bookleaf:has(.honor-folio){padding:9px 9px 24px!important}.bookleaf .honor-folio{padding:17px 20px;gap:5px}.bookleaf .honor-frame{inset:8px}.bookleaf .honor-emblem{max-height:65px}.bookleaf .honor-title{font-size:clamp(24px,7vw,35px)}.bookleaf .honor-name{font-size:clamp(24px,7vw,34px)}.honor-corner{width:27px;height:27px}}
-</style><style>.photo-slot{position:relative;min-height:180px;background:#f1f4f2;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:8px 0}.photo-slot img{display:none}.photo-slot.ready{min-height:0;background:transparent}.photo-slot.ready img{display:block;width:100%;margin:0}.photo-slot.ready .photo-loading,.photo-slot.failed .photo-loading,.photo-slot .photo-failed{display:none}.photo-slot.failed .photo-failed{display:block}.photo-loading,.photo-failed{color:#66756d;font-size:14px;padding:20px}.snapshot img[data-album-private]:not([src]){visibility:hidden}</style></head>
+</style><style>.photo-slot{position:relative;min-height:180px;background:#f1f4f2;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin:8px 0}.photo-slot img{display:none}.photo-slot.ready{min-height:0;background:transparent}.photo-slot.ready img{display:block;width:100%;margin:0}.photo-slot.ready .photo-loading,.photo-slot.failed .photo-loading,.photo-slot .photo-failed{display:none}.photo-slot.failed .photo-failed{display:block}.photo-loading,.photo-failed{color:#66756d;font-size:14px;padding:20px}.snapshot img[data-album-private]:not([src]){visibility:hidden}</style><style>
+/* Role-specific notice layout: no empty grid cells. */
+#v-anews .notice-admin-grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:22px;align-items:start;width:100%}
+#v-anews .notice-admin-grid>.card{min-width:0;margin:0}
+#v-anews .notice-intro{margin:0 0 20px;line-height:1.6}
+#v-anews #nBody{min-height:150px;line-height:1.65}
+#v-anews #nAdm .item{display:flex;flex-direction:column;align-items:stretch;gap:12px;overflow-wrap:anywhere}
+#v-anews #nAdm .item>div{min-width:0;max-width:100%}
+#v-anews #nAdm .item h4{font-size:18px;line-height:1.5;margin:0 0 8px}
+#v-anews #nAdm .item p{white-space:pre-wrap;line-height:1.65;font-size:15px}
+#v-anews #nAdm .tbtn{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+#v-anews #nAdm .empty{padding:36px 8px;text-align:center}
+#v-anews #nSend{margin-top:16px}
+@media(max-width:820px){#v-anews .notice-admin-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<style>.file-mobile-row{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0}.file-mobile-row .file{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.file-mobile-actions{display:flex;gap:8px;flex-wrap:wrap}.file-mobile-row>.hint{flex-basis:100%;margin:0}.file-mobile-actions a{min-height:42px;display:inline-flex;align-items:center;justify-content:center}</style></head>
 <body>
+<style>
+#moaLaunchGate{display:none}html.moa-prelaunch body{margin:0;background:#f5f7f5;color:#233d34;min-height:100vh;min-height:100dvh}html.moa-prelaunch body>:not(#moaLaunchGate){display:none!important}html.moa-prelaunch #moaLaunchGate{display:grid!important;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;box-sizing:border-box;font-family:Pretendard Variable,Pretendard,system-ui,sans-serif;text-align:center}#moaLaunchGate .launch-inner{width:min(100%,520px);padding:48px 24px;background:white;border:1px solid #e0e8e2;border-radius:24px;box-sizing:border-box;box-shadow:0 12px 44px #18392c0a}#moaLaunchGate .launch-brand{font-size:32px;font-weight:850;color:#126e50;letter-spacing:-1px}#moaLaunchGate .launch-brand small{font-size:14px;font-weight:600;color:#64796e;letter-spacing:0}#moaLaunchGate .launch-date{display:inline-block;margin:28px 0 12px;color:#126e50;font-size:16px;font-weight:700;letter-spacing:.04em}#moaLaunchGate h1{font-size:clamp(24px,5vw,34px);line-height:1.4;letter-spacing:-.055em;margin:12px 0 18px;color:#233d34}#moaLaunchGate p{font-size:15px;line-height:1.8;color:#61746b;margin:0}#moaLaunchGate .launch-rule{width:36px;height:1px;background:#b3c4b9;margin:24px auto}
+</style>
+<section id="moaLaunchGate" aria-label="MOA 개설 안내"><div class="launch-inner"><div class="launch-brand">MOA <small>132병동</small></div><div class="launch-date">2027년 1월 1일 OPEN</div><h1>우리의 새로운 이야기가<br>곧 시작됩니다.</h1><div class="launch-rule"></div><p>마음을 모아, 지식을 모아,<br>함께 성장하는 우리.</p><p style="margin-top:24px">1월 1일부터 MOA에서 만나요.</p></div></section>
 <div id="demobar" class="demobar hidden"></div>
 <header class="top"><div class="in">
   <a class="brand" href="#home" aria-label="MOA 132병동 홈"><span class="wm">MOA</span><span class="ward">132병동</span></a>
@@ -975,11 +996,11 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 
   <!-- 관리자: 알림 · 자료 (교육 담당은 오늘의 약물만) -->
   <section id="v-anews" class="hidden">
-    <div class="two">
-      <form class="card adm-only" id="nForm" novalidate>
-        <h2>알림 쓰기</h2>
+    <div class="notice-admin-grid adm-only">
+<form class="card adm-only" id="nForm" novalidate>
+        <h2>알림 쓰기</h2><p class="hint notice-intro">제목과 내용을 입력하고 알림을 올려 주세요.</p>
         <label for="nTitle">제목</label>
-        <input type="text" id="nTitle" maxlength="60" placeholder="예: 12월 병동 교육 일정">
+        <input type="text" id="nTitle" maxlength="60" placeholder="예: 1월 병동 교육 일정">
         <label for="nBody">내용</label>
         <textarea id="nBody" placeholder="직원들에게 알릴 내용을 적어 주세요"></textarea>
         <label>종류</label>
@@ -992,7 +1013,10 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <button class="btn full" type="submit" id="nSend">알림 올리기</button>
         <div class="msg" id="nMsg" role="status"></div>
       </form>
-      <form class="card edu-only" id="dForm" novalidate>
+<div class="card adm-only"><h2>올린 알림</h2><p class="hint notice-intro">직원들에게 공개한 알림을 확인하고 관리해요.</p><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
+    </div>
+    <div class="notice-admin-grid edu-only">
+<form class="card edu-only" id="dForm" novalidate>
         <h2>오늘의 약물 올리기</h2>
         <label for="dYm">몇 월 자료인가요?</label>
         <input type="month" id="dYm">
@@ -1002,10 +1026,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <button class="btn full" type="submit" id="dSend">올리기</button>
         <div class="msg" id="dMsg" role="status"></div>
       </form>
-    </div>
-    <div class="two" style="margin-top:20px">
-      <div class="card adm-only"><h2>올린 알림</h2><div class="news-filters"><label>게시 월<select id="nAdmMonth"></select></label><label>공지 종류<select id="nAdmKind"></select></label></div><div class="list" id="nAdm"></div></div>
-      <div class="card edu-only"><h2>올린 오늘의 약물</h2><div class="list" id="dAdm"></div></div>
+<div class="card edu-only"><h2>올린 오늘의 약물</h2><div class="list" id="dAdm"></div></div>
     </div>
   </section>
 
@@ -1394,7 +1415,7 @@ const hTxt = h => `${h.slice(0, 4)}년 ${h.endsWith('1') ? '상' : '하'}반기`
 const half = d => d.slice(0, 4) + 'H' + (+d.slice(5, 7) <= 6 ? 1 : 2);
 const md = d => (+d.slice(5, 7)) + '/' + (+d.slice(8, 10));
 const lastDay = m => `${m}-${String(new Date(+m.slice(0, 4), +m.slice(5), 0).getDate()).padStart(2, '0')}`;
-const localToday = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const localToday = () => { const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const g=t=>p.find(x=>x.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`; };
 const heart = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const flag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>';
 const medal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>';
@@ -1588,11 +1609,11 @@ async function busy(btn, fn) {
 /* ===================== 불러오기 ===================== */
 async function loadPublic(silent) {
   try {
-    S = await api('public', !getToken() && pw ? { pw } : {}); store.set('cache', S);
+    S = await api('public', !getToken() && pw ? { pw } : {}); store.set('cache_2027', S);
     $('#bootErr').classList.add('hidden');
   } catch (e) {
     if (e.auth && !isAdminView()) { $('#boot').classList.add('hidden'); openLogin(); return false; }
-    if (!S) { const c = store.get('cache', null); if (c) { S = c; toast('최신 내용을 불러오지 못해 저장된 화면을 보여 드려요.', 1); } else { $('#boot').classList.add('hidden'); $('#bootErrMsg').textContent = e.message; $('#bootErr').classList.remove('hidden'); return false; } }
+    if (!S) { const c = store.get('cache_2027', null); if (c) { S = c; toast('최신 내용을 불러오지 못해 저장된 화면을 보여 드려요.', 1); } else { $('#boot').classList.add('hidden'); $('#bootErrMsg').textContent = e.message; $('#bootErr').classList.remove('hidden'); return false; } }
     else if (!silent) toast(e.message, 1);
   }
   return true;
@@ -1764,7 +1785,13 @@ function drugHTML(d, adm) {
 }
 function filesHTML(fs) {
   if (!fs || !fs.length) return '';
-  return `<div class="files">${fs.map(f => /^(https:|blob:)/.test(f.url) ? `<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></a>` : `<span class="file">${clip}<span>${esc(f.name)}</span></span>`).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
+  return `<div class="files">${fs.map(f => {
+    if (!/^(https:|blob:)/.test(f.url)) return `<span class="file">${clip}<span>${esc(f.name)}</span></span>`;
+    const preview = /\.(pdf|jpe?g|png|gif|webp|bmp)$/i.test(f.name || '');
+    let download = f.url;
+    try { const u = new URL(f.url); if (u.protocol === 'https:' && u.origin === new URL(API_URL).origin && u.pathname.startsWith('/f/')) {u.searchParams.set('download','1');download=u.href;} } catch(e) {}
+    return `<div class="file-mobile-row"><span class="file">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></span><div class="file-mobile-actions">${preview?`<a class="btn ghost sm" href="${esc(f.url)}" target="_blank" rel="noopener">열기</a>`:''}<a class="btn ghost sm" href="${esc(download)}" download="${esc(f.name)}" rel="noopener">다운로드</a></div>${preview?'':'<small class="hint">다운로드 후 해당 문서 앱에서 열어 주세요.</small>'}</div>`;
+  }).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
 function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
 DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 소식이 없어요.</p>'; };
@@ -1979,7 +2006,7 @@ DRAW.award = () => {
 /* 알림 · 자료 */
 DRAW.anews = () => {
   $('#nKinds').innerHTML = visibleNoticeKinds(true).map(({x:t,i}) => `<button type="button" class="chip" data-nk="${i}" aria-pressed="${i === nK}">${esc(t)}</button>`).join(''); if(A.notices){noticeFilters('nAdmMonth','nAdmKind',A.notices,true); if(!$('#nKindEditor').children.length)drawKindEditor(noticeKinds(true));}
-  if (A.notices) $('#nAdm').innerHTML = A.notices.length ? A.notices.filter(n=>noticeMatch(n,$('#nAdmMonth').value,$('#nAdmKind').value)).sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d)||b.id-a.id).map(n => newsItem(n, 1)).join('') : '<p class="empty">올린 알림이 없어요.</p>';
+  if (A.notices) { const list=A.notices.filter(n=>noticeMatch(n,$('#nAdmMonth').value,$('#nAdmKind').value)).sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d)||b.id-a.id); $('#nAdm').innerHTML=list.length?list.map(n=>newsItem(n,1)).join(''):'<p class="empty">해당 조건에 올린 알림이 없어요.</p>'; }
   if (!$('#dYm').value) $('#dYm').value = NOW();
   const l = A.drugs.slice().sort((a, b) => b.ym.localeCompare(a.ym));
   $('#dAdm').innerHTML = l.length ? l.map(d => drugHTML(d, 1)).join('') : '<p class="empty">아직 올린 자료가 없어요.</p>';
@@ -2063,7 +2090,7 @@ document.addEventListener('click', async e => {
     b.disabled = true;
     try {
       const result = await api('report', { id, reason });
-      if(S) { S.posts = S.posts.filter(p => +p.id !== id); store.set('cache', S); } closeM(); render();
+      if(S) { S.posts = S.posts.filter(p => +p.id !== id); store.set('cache_2027', S); } closeM(); render();
       toast((result?.held || result?.status === 'wait') ? '신고했어요. 파트장님이 다시 게시할 때까지 숨겨져요.' : '신고는 접수됐어요. 전체 직원 화면 숨김은 서버 업데이트가 필요해요.', !(result?.held || result?.status === 'wait'));
     } catch(err) { toast(err.message, 1); } finally { b.disabled = false; } return;
   }
@@ -2309,15 +2336,17 @@ function attachDrag(stage){let drag=null,suppress=false;stage.addEventListener('
 
 DRAW.moments=()=>drawMoments('moments');DRAW.momentsAdmin=()=>drawMoments('momentsAdmin');
 function momentRefresh(){if(isAdminView())DRAW.momentsAdmin();else if(tab==='fame')DRAW.fame();else DRAW.moments();}
-function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${localToday()}" max="${localToday()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
+function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${localToday()}" min="2027-01-01" max="${localToday()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
 async function momentCompress(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024)throw Error('JPEG, PNG, WebP 15MB 이하만 가능해요.');const img=await createImageBitmap(f);try{const scale=Math.min(1,1440/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let blob;for(const quality of [.8,.65,.5,.35]){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',quality));if(blob&&blob.size<=500000)break;}if(!blob||blob.size>1500000)throw Error('사진 용량을 줄여 다시 시도해 주세요.');return {type:'image/jpeg',data:await fileToB64(blob)};}finally{img.close();}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='momentForm')return;e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=$('#momentMsg');if(btn.disabled)return;await busy(btn,async()=>{try{const files=[...$('#momentFiles').files],text=$('#momentText').value.trim();if(files.length>5)throw Error('사진은 최대 5장까지 등록할 수 있어요.');if(!text&&!files.length)throw Error('사진 또는 이야기 중 하나를 등록해 주세요.');if(!$('#momentConsent').checked)throw Error('개인정보 확인에 동의해 주세요.');const photos=[];for(const f of files)photos.push(await momentCompress(f));await momentAPI('moments.create',{date:$('#momentDate').value,text,photos,yearOnly:form.dataset.yearOnly==='true'});momentFilters.moments=$('#momentDate').value.slice(0,4);momentMonthFilters.moments='';closeM();toast('등록했어요.');momentRefresh();}catch(e){msg.textContent=e.message;}});});
 document.addEventListener('change',e=>{const id=e.target.dataset.momentYear;if(id){momentFilters[id]=e.target.value;drawMoments(id);}const mid=e.target.dataset.momentMonth;if(mid){momentMonthFilters[mid]=e.target.value;drawMoments(mid);}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.momentNew)return momentCompose(d.momentNew==='year');if(d.momentRetry)return d.momentRetry==='yearStories'?DRAW.fame():drawMoments(d.momentRetry);if(d.momentMore)return drawMoments(d.momentMore,d.year,d.momentMore==='yearStories',d.cursor);if(!d.momentAction||b.disabled)return;let reason='';if(d.momentAction==='report'){reason=prompt('신고 이유를 입력해 주세요. (최대 300자)');if(reason===null)return;reason=reason.slice(0,300);}if(d.momentAction==='delete'&&!confirm('이 이야기를 삭제할까요?'))return;await busy(b,async()=>{try{await momentAPI('moments.'+d.momentAction,{id:d.mid,on:d.on==='true',reason,emoji:d.emoji});momentRefresh();}catch(e){toast(e.message,1);}});});
 
 async function start() {
+  if (!DEMO && Date.now()<window.MOA_LAUNCH_AT) {document.documentElement.classList.add('moa-prelaunch');return;}
+
   if (!DEMO && !loggedIn() && !isAdminView() && !pw) { $('#boot').classList.add('hidden'); openLogin(); return; }
-  const c = store.get('cache', null); if (c && !DEMO && loggedIn()) { S = c; route(); }
+  const c = store.get('cache_2027', null); if (c && !DEMO && loggedIn()) { S = c; route(); }
   if (pw) { try { await loadAdmin(); } catch (e) { pw = null; sess.set('pw', null); } }
   if (!loggedIn() && !pw) { route(); return; }
   if (!(await loadPublic())) return;
@@ -2380,14 +2409,17 @@ function edInboxRows(){if(!isAdminView()||role!=='edu')return;$('#edStats').inne
 DRAW.edInbox=async()=>{if(!isAdminView()||role!=='edu')return;const epoch=++edEpoch;$('#edReceived').innerHTML='<p class="hint">제출 내역을 불러오는 중…</p>';try{const r=await api('drugbox.list',{pw});if(epoch!==edEpoch||!isAdminView()||role!=='edu'||aTab!=='edInbox')return;edRows=r.items;edInboxRows();}catch(e){if(epoch===edEpoch)$('#edReceived').textContent=e.message;}};
 $('#edFilter').onchange=edInboxRows;
 async function uploadDrugFile(f,memo){const fd=new FormData();fd.append('action','drugbox.submit');fd.append('file',f);fd.append('memo',memo);const r=await fetch(API_URL,{method:'POST',headers:{Authorization:'Bearer '+getToken()},body:fd,cache:'no-store'});const j=await r.json();if(!j.ok)throw Error(j.error||'전송하지 못했어요.');return j.data;}
-$('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await uploadDrugFile(f,$('#edMemo').value.trim());$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;store.set('cache',S);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){toast(e.message,1);}});}
+$('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await uploadDrugFile(f,$('#edMemo').value.trim());$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;store.set('cache_2027',S);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){toast(e.message,1);}});}
  if(d.edStart){await busy(b,async()=>{try{await api('drugbox.start',{pw,id:r.id});DRAW.edInbox();}catch(e){toast(e.message,1);}});}
  if(d.edPublish){openModal(`<button class="x" data-close="1" type="button">×</button><h2 id="mdT">${esc(ymTxt(r.month))} 교육자료 공개</h2><form id="edPublishForm"><label for="edDrive">구글 드라이브 공유 링크</label><input id="edDrive" type="url" required placeholder="https://drive.google.com/..."><button class="btn edwide" type="submit">공개하기</button></form>`);$('#edPublishForm').onsubmit=async ev=>{ev.preventDefault();await busy(ev.target.querySelector('button'),async()=>{try{await api('drugbox.publish',{pw,id:r.id,link:$('#edDrive').value});closeM();await loadAdmin();await loadPublic(true);DRAW.edInbox();toast('교육자료를 공개했어요.');}catch(e){toast(e.message,1);}});};}
 });
 const edDrugDraw=DRAW.drug;DRAW.drug=()=>{edDrugDraw();const month=NOW(),done=S?.drugSubmission?.month===month;$('#dList').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">약물 리스트 제출</h2>${edDeadlineHTML(month)}<button class="btn" data-t="edSend" style="margin-top:14px">${done?'약물 리스트 추가 제출':'약물 리스트 올리기'}</button></div>`);};
 
-start();
+if(!DEMO && Date.now()<window.MOA_LAUNCH_AT){
+ document.documentElement.classList.add('moa-prelaunch');
+ const launchTimer=setInterval(()=>{if(Date.now()>=window.MOA_LAUNCH_AT){clearInterval(launchTimer);location.reload();}},15000);
+}else{start();}
 }
 
 </script>
