@@ -846,6 +846,24 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 </style><style>
 .drug-archive-feature,.drug-archive{margin:0 0 14px;min-width:0}.drug-archive-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}.drug-archive-heading h3{margin:0;font-size:1.1rem}.drug-archive-heading span,.drug-archive-count{color:#697782;font-size:.85rem}.drug-archive details{border:1px solid #e2e7e5;border-radius:16px;padding:16px;background:#fff}.drug-archive summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}.drug-archive summary::-webkit-details-marker{display:none}.drug-archive summary span{margin-left:auto;color:#697782;font-size:.85rem;font-weight:400}.drug-archive summary::after{content:'⌄';color:#47695a}.drug-archive details[open] summary::after{transform:rotate(180deg)}.drug-archive-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.drug-archive-filters label{margin:0;min-width:0}.drug-archive-filters select{width:100%;margin-top:6px}.drug-archive-count{margin-bottom:10px}.drug-archive .drug{min-width:0}.drug-archive .list{gap:8px}
 </style>
+<style id="moa-admin-mobile-nav-fix">
+#adminSubnav[hidden]{display:none!important}
+#adminSubnav{display:flex;gap:8px;margin:0 0 20px;padding:4px;background:#f2f4f6;border-radius:12px;max-width:540px}
+#adminSubnav button{flex:1;border:0;background:transparent;color:#56616d;font-weight:700;font-size:16px;min-height:48px;padding:8px;border-radius:9px;white-space:normal}
+#adminSubnav button[aria-pressed=true]{background:#fff;color:#11734f;box-shadow:0 1px 4px #00000012}
+#v-topic #mForm,#v-set>.two{max-width:760px;margin-inline:auto}
+#v-set>.two{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1023px){
+ body.adm #tabs{grid-auto-flow:column;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:0;padding:3px 4px max(4px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.05);overflow:visible}
+ body.adm.edu #tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.adm #tabs:empty{display:none}
+ body.adm #tabs button{min-width:0;width:100%;min-height:56px;padding:4px 1px;font-size:13px;line-height:1.2;gap:3px;white-space:nowrap;border-radius:9px}
+ body.adm #tabs button .ti{width:23px;height:23px;flex:none}
+ body.adm #tabs button[aria-selected=true]{background:#e8f4ee!important;color:#11734f}
+ body.adm main{padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ body.adm .toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </head>
 <body>
 <style>
@@ -861,6 +879,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 <div id="pvbar" class="pvbar hidden">직원에게 보이는 화면을 미리 보고 있어요 <button type="button" data-backadmin="1">관리자 화면으로 돌아가기</button></div>
 
 <main id="main">
+  <nav id="adminSubnav" aria-label="관리자 세부 메뉴" hidden></nav>
   <div id="boot" class="loading"><span class="spin"></span>불러오는 중이에요…</div>
   <div id="bootErr" class="errbox hidden"><p class="big">잠시 연결이 안 돼요</p><p id="bootErrMsg">인터넷 연결을 확인하고 다시 시도해 주세요.</p><button class="btn" type="button" data-retry="1">다시 시도</button></div>
 
@@ -1060,8 +1079,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 
   <!-- 관리자: 설정 -->
-  <section id="v-set" class="hidden">
-    <div class="two">
+  <section id="v-topic" class="hidden">
       <form class="card" id="mForm" novalidate>
         <h2>이달의 마음 주제</h2>
         <p class="hint" style="margin-top:0">홈과 마음 전하기 화면에 배너로 보여요. 정하지 않아도 괜찮아요. 기간이 끝나면 배너가 저절로 사라져요.</p>
@@ -1076,6 +1094,10 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <h3>저장한 주제</h3>
         <div class="list" id="mAdm"></div>
       </form>
+  </section>
+  <section id="v-set" class="hidden">
+    <div class="two">
+
       <div class="card">
         <h2>감사나무 <span class="hint" style="font-weight:400">· 달마다 다른 나무가 자라요</span></h2>
         <div class="set"><div><b>이번 달 목표 마음 수</b><p id="tGoalP">마음이 이만큼 모이면 나무가 완성돼요.</p></div><input type="number" id="tGoal" min="5" max="1000" style="width:110px"></div>
@@ -1619,7 +1641,7 @@ const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
   staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
-  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림 · 자료'], ['set', '설정']],
+  admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상 관리'], ['momentsAdmin', '사진 · 이야기'], ['storyAdmin','모아 스토리'], ['anews', '알림 · 자료'], ['set', '설정'], ['topic', '마음 주제']],
   edu: [['edInbox', '약물 리스트 관리'], ['anews', '교육자료 관리']]
 };
 
@@ -1680,8 +1702,15 @@ function render() {
   if (view === 'news' && !adm) { fresh = new Set(S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).map(n => n.id)); S.notices.forEach(n => seen.add(n.id)); store.set('seen', [...seen]); }
   const unread = S && !adm ? S.notices.filter(n => +n.k!==3 && !seen.has(n.id)).length : 0;
   const storyUnread = !adm ? storyBadgeState(view === 'fame') : 0;
-  const ts = adm ? (role ? TABS[role] : []) : TABS.staff;
-  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === view || (view === 'write' && k === 'share') || ((view === 'dict' || view === 'edSend') && k === 'drug')}">${tabIc(k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
+  const groupTabs = [['todo','홈'],['posts','마음'],['award','시상'],['momentsAdmin','사진'],['anews','더보기']];
+  const activeGroup = ({topic:'posts',storyAdmin:'award',set:'anews'})[view] || view;
+  const ts = adm ? (role === 'admin' ? groupTabs : role ? TABS[role] : []) : TABS.staff;
+  const subTabs = adm && role === 'admin' ? ({posts:[['posts','마음 확인'],['topic','마음 주제']],award:[['award','시상 관리'],['storyAdmin','모아 스토리']],anews:[['anews','알림 관리'],['set','운영 설정']]})[activeGroup] : null;
+  const nav = $('#adminSubnav');
+  nav.hidden = !subTabs;
+  nav.innerHTML = subTabs ? subTabs.map(([k,n])=>`<button type="button" data-at="${k}" aria-pressed="${k===view}">${n}</button>`).join('') : '';
+  if(adm && role==='admin'){ TIC.todo=TIC.home; }
+  $('#tabs').innerHTML = ts.map(([k, n]) => `<button role="tab" data-${adm ? 'at' : 't'}="${!adm && k === 'drug' ? 'dict' : k}" aria-selected="${k === (adm && role === 'admin' ? activeGroup : view) || (view === 'write' && k === 'share') || ((view === 'dict' || view === 'edSend') && k === 'drug')}">${tabIc(adm && role==='admin' && k==='anews' ? 'moreAdmin' : k)}<span>${n}</span>${k === 'news' && unread ? `<span class="bd">${unread}</span>` : k === 'fame' && storyUnread ? `<span class="bd" aria-label="새 수상 발표 ${storyUnread}건">${storyUnread}</span>` : ''}</button>`).join('');
   $('#fab').classList.toggle('hidden', adm || preview || view === 'write');
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + view));
   $('#boot').classList.add('hidden');
@@ -1965,7 +1994,7 @@ DRAW.todo = () => {
     halfCards,
     ...lateMonths.map(m=>card(esc(ymTxt(m))+' 이달의 주인공','아직 발표하지 않았어요.','시상하기',`data-month-award="${m}"`,'warn')),
     card(`${mo}월 이달의 주인공`,aw?`${aw}명 발표 완료`:monthDue?'오늘부터 수상자를 발표할 수 있어요.':`${md(lastDay(month))}부터 발표할 수 있어요.`,aw?'시상 기록 보기':monthDue?'시상하기':'미리 준비하기',`data-month-award="${month}"`,aw?'ok':monthDue?'warn':''),
-    card('마음 주제',at?esc(at.title):'현재 게시 중인 주제가 없어요.',at?'주제 바꾸기':'주제 정하기','data-at="set" data-jump="mForm"',at?'ok':''),
+    card('마음 주제',at?esc(at.title):'현재 게시 중인 주제가 없어요.',at?'주제 바꾸기':'주제 정하기','data-at="topic" data-jump="mForm"',at?'ok':''),
     card('알림 쓰기','병동 공지, 교육 일정, 행사를 알려요.','알림 쓰러 가기','data-at="anews" data-jump="nForm"'),
     card('사진 · 이야기','함께한 순간의 게시물과 신고를 확인해요.','사진 관리하기','data-at="momentsAdmin"'),
     card('모아 스토리','연간 앨범과 올해의 칭찬왕을 함께 공개해요.','앨범 관리하기','data-at="storyAdmin"'),
@@ -2073,6 +2102,7 @@ DRAW.set = () => {
   $('#sLim').value = String(s.lim); $('#sBan').value = (s.ban || []).join(', ');
 };
 
+DRAW.topic = DRAW.set;
 /* ===================== 관리자 동작 ===================== */
 async function act(action, payload, okMsg, msgEl) {
   try {
@@ -2481,6 +2511,7 @@ function storyPraiseNotes(y,name){const r=storyRecord(y),source=isAdminView()&&r
 function storyHonorExtra(y){const r=storyRecord(y);return (r.message?`<p class="story-copy">${esc(r.message)}</p>`:'')+(r.gift?`<p>선물 · ${esc(r.gift)}</p>`:'');}
 const originalStoryRender=render;
 render=function(){if(!(isAdminView()&&role==='admin'&&aTab==='storyAdmin')){storyPreviewYear='';if($('#storyPreviewHost'))$('#storyPreviewHost').replaceChildren();}return originalStoryRender();};
+TIC.moreAdmin='<path d="M4 6h16M4 12h16M4 18h16"/>';
 TIC.storyAdmin='<path d="M12 7v14"/><path d="M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/>';
 let storyAdminEpoch=0;
 DRAW.storyAdmin=async()=>{
