@@ -833,7 +833,14 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 .moment-card .moment-react .moment-actions{padding-top:5px;gap:5px}
 .moment-card .moment-react .moment-actions .btn{min-height:36px;padding:4px 9px;font-size:14px;border-radius:20px;gap:4px}
 @media(max-width:600px){#moments .moment-card,#momentsAdmin .moment-card{padding:12px 10px}#moments .moa-gallery,#momentsAdmin .moa-gallery{margin-left:-10px;margin-right:-10px;width:calc(100% + 20px)}.moment-card .moa-gallery-slide{max-height:72vh}.moment-card .moment-react summary{min-height:38px}.moment-card .moment-react .moment-actions .btn{min-height:44px}}
-</style><style> .photo-slot.ready{cursor:zoom-in}.photo-slot.failed{cursor:pointer}.photo-slot:not(.ready) img{display:none!important}@media(max-width:760px){.foot{padding-bottom:calc(155px + env(safe-area-inset-bottom))}.foot #footAdmin{margin-right:0;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}.foot #footAdmin.hidden{display:none!important}}</style></head>
+</style><style> .photo-slot.ready{cursor:zoom-in}.photo-slot.failed{cursor:pointer}.photo-slot:not(.ready) img{display:none!important}@media(max-width:760px){.foot{padding-bottom:calc(155px + env(safe-area-inset-bottom))}}</style><style id="moa-gallery-center-fix">
+.moment-card .moa-gallery-track{width:100%;padding:0;gap:0;align-items:stretch}
+.moment-card .moa-gallery-slide{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);justify-items:center;align-items:center;scroll-snap-align:center;background:#fff}
+.moment-card .moa-gallery-slide .photo-slot{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;width:100%;max-width:100%;min-width:0;height:100%;min-height:0;box-sizing:border-box;padding:0;margin:0;background:#fff}
+.moment-card .moa-gallery-slide .moment-photo,.moment-card .moa-gallery-slide .photo-slot.ready img{display:block;width:100%;max-width:100%;height:100%;min-width:0;min-height:0;max-height:100%;margin:0 auto;padding:0;object-fit:contain;object-position:50% 50%;border-radius:0;box-sizing:border-box;background:#fff}
+.moment-card .moa-gallery-slide .photo-slot:not(.ready) img{display:none!important}
+.moment-card .moa-gallery-slide .photo-loading,.moment-card .moa-gallery-slide .photo-failed{grid-area:1/1;text-align:center}
+</style></head>
 <body>
 <style>
 #moaLaunchGate{display:none}html.moa-prelaunch body{margin:0;background:#f5f7f5;color:#233d34;min-height:100vh;min-height:100dvh}html.moa-prelaunch body>:not(#moaLaunchGate){display:none!important}html.moa-prelaunch #moaLaunchGate{display:grid!important;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;box-sizing:border-box;font-family:Pretendard Variable,Pretendard,system-ui,sans-serif;text-align:center}#moaLaunchGate .launch-inner{width:min(100%,520px);padding:48px 24px;background:white;border:1px solid #e0e8e2;border-radius:24px;box-sizing:border-box;box-shadow:0 12px 44px #18392c0a}#moaLaunchGate .launch-brand{font-size:32px;font-weight:850;color:#126e50;letter-spacing:-1px}#moaLaunchGate .launch-brand small{font-size:14px;font-weight:600;color:#64796e;letter-spacing:0}#moaLaunchGate .launch-date{display:inline-block;margin:28px 0 12px;color:#126e50;font-size:16px;font-weight:700;letter-spacing:.04em}#moaLaunchGate h1{font-size:clamp(24px,5vw,34px);line-height:1.4;letter-spacing:-.055em;margin:12px 0 18px;color:#233d34}#moaLaunchGate p{font-size:15px;line-height:1.8;color:#61746b;margin:0}#moaLaunchGate .launch-rule{width:36px;height:1px;background:#b3c4b9;margin:24px auto}
@@ -1081,7 +1088,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 </main>
 <button type="button" class="fab hidden" id="fab" data-t="write" aria-label="마음 전하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4z"/></svg><span>마음 전하기</span></button>
-<footer class="foot"><span>MOA · 132병동</span><a href="#admin" id="footAdmin">관리자</a></footer>
+<footer class="foot"><span>MOA · 132병동</span></footer>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="box" id="mdBox"></div></div>
 <div class="modal login hidden" id="login" role="dialog" aria-modal="true" aria-labelledby="lgT">
@@ -1642,6 +1649,7 @@ async function loadAdmin() {
 /* ===================== 화면 전환 ===================== */
 function route() {
   const h = location.hash.replace('#', '');
+  if (h === 'admin' && !canEnterAdmin()) { preview=false; pw=null; role=null; A=null; sess.set('pw',null); location.hash='home'; return; }
   if (h === 'admin') { preview = false; }
   else { tab = TABS.staff.some(t => t[0] === h) || h === 'write' || h === 'dict' || h === 'edSend' ? h : 'home'; }
   render();
@@ -1653,7 +1661,6 @@ function render() {
   if(!adm){clearAuthors(); $('#aBody').replaceChildren();}
   document.body.classList.toggle('adm', adm);
   $('#pvbar').classList.toggle('hidden', !preview);
-  $('#footAdmin').classList.toggle('hidden', adm || preview);
   let view;
   if (adm) {
     if (!role) view = 'gate';
@@ -1707,9 +1714,10 @@ $('#lgForm').addEventListener('submit', async e => {
     if (!S || !S.posts.length) start(); else render();
   } finally { btn.disabled = false; btn.textContent = '로그인'; }
 });
+function canEnterAdmin() { return loggedIn() && ["이지현","박보하"].includes(String(getUser()?.name || "").trim()); }
 function openMe() {
   const u = getUser(); if (!u) return openLogin();
-  openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${esc(u.name)} 선생님</h2><p>사번 ${esc(u.sabun)} · ${esc(u.dept)}으로 로그인되어 있어요.</p><p class="hint">간호사전과 같은 로그인이라, 로그아웃하면 간호사전도 같이 로그아웃돼요.</p><div class="tbtn"><button class="btn" data-profile-admin="1">관리자 들어가기</button><button class="btn warn" data-signout="1">로그아웃</button><button class="btn ghost" data-close="1">닫기</button></div>`);
+  openModal(`<button type="button" class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${esc(u.name)} 선생님</h2><p>사번 ${esc(u.sabun)} · ${esc(u.dept)}으로 로그인되어 있어요.</p><div class="tbtn">${canEnterAdmin() ? '<button class="btn" data-profile-admin="1">관리자 들어가기</button>' : ''}<button class="btn warn" data-signout="1">로그아웃</button><button class="btn ghost" data-close="1">닫기</button></div>`);
 }
 
 /* ===================== 공통 그림 ===================== */
@@ -2083,7 +2091,7 @@ document.addEventListener('click', async e => {
   if (d.open) return openAward(d.open);
   if (d.close) return closeM();
   if (d.me) return openMe();
-  if (d.profileAdmin) { closeM(); location.hash="admin"; return; }
+  if (d.profileAdmin) { if (!canEnterAdmin()) return; closeM(); location.hash="admin"; return; }
   if (d.signout) { clearMomentCache(); rawSet(TOKEN_KEY, null); rawSet(ID_KEY, null); location.reload(); return; }
   if (d.retry) { $('#bootErr').classList.add('hidden'); $('#boot').classList.remove('hidden'); return start(); }
   if (d.fv) { fv = d.fv; fval = ''; return DRAW.fame(); }
@@ -2183,7 +2191,7 @@ $('#wForm').addEventListener('submit', async e => {
   });
 });
 $('#gForm').addEventListener('submit', async e => {
-  e.preventDefault(); const v = $('#gPw').value; if (!v) return say($('#gMsg'), '비밀번호를 넣어 주세요.');
+  e.preventDefault(); if(!canEnterAdmin()) { location.hash='home'; return; } const v = $('#gPw').value; if (!v) return say($('#gMsg'), '비밀번호를 넣어 주세요.');
   await busy($('#gBtn'), async () => {
     try { pw = v; await loadAdmin(); sess.set('pw', v); $('#gPw').value = ''; aTab = role === 'edu' ? 'edInbox' : 'todo'; await loadPublic(true); render(); }
     catch (err) { pw = null; role = null; say($('#gMsg'), err.message); }
@@ -2201,7 +2209,7 @@ async function noticeCompress(f) {
 }
 function noticeUpload(f,onProgress){return new Promise((resolve,reject)=>{
   const x=new XMLHttpRequest(),fd=new FormData();fd.append('action','notice.upload');fd.append('pw',pw);fd.append('file',f);
-  x.open('POST',API_URL);x.timeout=180000;
+  x.open('POST',API_URL);x.timeout=180000;const token=getToken();if(token)x.setRequestHeader('Authorization','Bearer '+token);
   x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total);};
   x.onload=()=>{try{const j=JSON.parse(x.responseText);if(!j.ok)throw Error(j.error||'첨부 실패');resolve(j.data);}catch(e){reject(e);}};
   x.onerror=()=>reject(Error('인터넷 연결을 확인해 주세요.'));x.ontimeout=()=>reject(Error('파일 전송 시간이 초과됐어요.'));x.send(fd);
@@ -2282,9 +2290,9 @@ function momentPhotoURL(url){try{const u=new URL(url,location.href);return (u.pr
 function momentGallery(photos){
  const list=Array.isArray(photos)?photos:[];if(!list.length)return '';
  const slides=list.map(p=>{if(!DEMO&&p.id)return `<div class="photo-slot"><img class="moment-photo" data-private-photo="${esc(p.id)}" alt="함께한 순간 사진"><span class="photo-loading">사진을 불러오는 중…</span><span class="photo-failed">사진을 불러오지 못했어요.</span></div>`;const u=momentPhotoURL(p.url);return u?`<img class="moment-photo" loading="lazy" referrerpolicy="no-referrer" src="${u}" alt="함께한 순간 사진">`:'';});
- return `<div class="moa-gallery" data-total="${list.length}"><div class="moa-gallery-track" tabindex="0" aria-label="사진 좌우로 넘기기">${slides.map((v,i)=>`<div class="moa-gallery-slide" aria-label="사진 ${i+1} / ${list.length}">${v}</div>`).join('')}</div>${list.length>1?`<span class="moa-gallery-count" aria-live="polite">1 / ${list.length}</span><button type="button" class="moa-gallery-arrow prev" data-gallery-step="-1" aria-label="이전 사진" disabled>‹</button><button type="button" class="moa-gallery-arrow next" data-gallery-step="1" aria-label="다음 사진">›</button><div class="moa-gallery-dots">${list.map((_,i)=>`<button type="button" data-gallery-index="${i}" aria-label="${i+1}번째 사진" class="${i===0?'active':''}"></button>`).join('')}</div>`:''}</div>`;
+ return `<div class="moa-gallery" data-total="${list.length}"><div class="moa-gallery-track" tabindex="0" aria-label="사진 좌우로 넘기기">${slides.map((v,i)=>`<div class="moa-gallery-slide" aria-label="사진 ${i+1} / ${list.length}">${v}</div>`).join('')}</div>${list.length>1?`<button type="button" class="moa-gallery-arrow prev" data-gallery-step="-1" aria-label="이전 사진" disabled>‹</button><button type="button" class="moa-gallery-arrow next" data-gallery-step="1" aria-label="다음 사진">›</button><div class="moa-gallery-dots">${list.map((_,i)=>`<button type="button" data-gallery-index="${i}" aria-label="${i+1}번째 사진" class="${i===0?'active':''}"></button>`).join('')}</div>`:''}</div>`;
 }
-function galleryUpdate(track){const g=track.closest('.moa-gallery'),n=Number(g.dataset.total),i=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));loadGalleryNear(g);const c=g.querySelector('.moa-gallery-count');if(!c)return;c.textContent=`${i+1} / ${n}`;g.querySelector('.prev').disabled=i===0;g.querySelector('.next').disabled=i===n-1;g.querySelectorAll('[data-gallery-index]').forEach((d,j)=>d.classList.toggle('active',i===j));}
+function galleryUpdate(track){const g=track.closest('.moa-gallery'),n=Number(g.dataset.total),i=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));loadGalleryNear(g);const prev=g.querySelector('.prev'),next=g.querySelector('.next');if(prev)prev.disabled=i===0;if(next)next.disabled=i===n-1;g.querySelectorAll('[data-gallery-index]').forEach((d,j)=>d.classList.toggle('active',i===j));}
 document.addEventListener('scroll',e=>{if(e.target instanceof Element&&e.target.matches('.moa-gallery-track'))galleryUpdate(e.target);},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gallery-step],[data-gallery-index]');if(!b)return;const t=b.closest('.moa-gallery').querySelector('.moa-gallery-track'),i=b.hasAttribute('data-gallery-index')?Number(b.dataset.galleryIndex):Math.round(t.scrollLeft/t.clientWidth)+Number(b.dataset.galleryStep);t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});});
 async function drawMoments(id, year='', archive=false, cursor=null){
@@ -2406,6 +2414,7 @@ async function start() {
 
   if (!DEMO && !loggedIn() && !isAdminView() && !pw) { $('#boot').classList.add('hidden'); openLogin(); return; }
   const c = store.get('cache_2026', null); if (c && !DEMO && loggedIn()) { S = c; route(); }
+  if (pw && !canEnterAdmin()) { pw=null; role=null; A=null; sess.set('pw',null); }
   if (pw) { try { await loadAdmin(); } catch (e) { pw = null; sess.set('pw', null); } }
   if (!loggedIn() && !pw) { route(); return; }
   if (!(await loadPublic())) return;
@@ -2469,7 +2478,7 @@ DRAW.edInbox=async()=>{if(!isAdminView()||role!=='edu')return;const epoch=++edEp
 $('#edFilter').onchange=edInboxRows;
 async function uploadDrugFile(f,memo){const fd=new FormData();fd.append('action','drugbox.submit');fd.append('file',f);fd.append('memo',memo);const r=await fetch(API_URL,{method:'POST',headers:{Authorization:'Bearer '+getToken()},body:fd,cache:'no-store'});const j=await r.json();if(!j.ok)throw Error(j.error||'전송하지 못했어요.');return j.data;}
 $('#edSendForm').onsubmit=async e=>{e.preventDefault();if(preview||!getToken())return toast('직원 로그인 후 제출해 주세요.',1);const f=$('#edFile').files[0];if(!f)return;if(f.size>10*1024*1024)return toast('10MB 이하 파일을 선택해 주세요.',1);await busy(e.target.querySelector('button[type=submit]'),async()=>{try{const result=await uploadDrugFile(f,$('#edMemo').value.trim());$('#edFile').value='';$('#edMemo').value='';S.drugSubmission=result;store.set('cache_2026',S);DRAW.edSend();toast('교육전담에게 제출했어요.');}catch(e){toast(e.message,1);}});};
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){toast(e.message,1);}});}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdminView()||role!=='edu')return;const d=b.dataset,r=edRows.find(x=>x.id===(d.edDownload||d.edStart||d.edPublish));if(!r)return;if(d.edDownload){await busy(b,async()=>{try{const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8',Authorization:'Bearer '+getToken()},cache:'no-store',body:JSON.stringify({action:'drugbox.download',pw,id:r.id})});if(!resp.ok||!resp.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('파일을 받지 못했어요.');const url=URL.createObjectURL(await resp.blob()),a=document.createElement('a');a.href=url;a.download=r.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){toast(e.message,1);}});}
  if(d.edStart){await busy(b,async()=>{try{await api('drugbox.start',{pw,id:r.id});DRAW.edInbox();}catch(e){toast(e.message,1);}});}
  if(d.edPublish){openModal(`<button class="x" data-close="1" type="button">×</button><h2 id="mdT">${esc(ymTxt(r.month))} 교육자료 공개</h2><form id="edPublishForm"><label for="edDrive">구글 드라이브 공유 링크</label><input id="edDrive" type="url" required placeholder="https://drive.google.com/..."><button class="btn edwide" type="submit">공개하기</button></form>`);$('#edPublishForm').onsubmit=async ev=>{ev.preventDefault();await busy(ev.target.querySelector('button'),async()=>{try{await api('drugbox.publish',{pw,id:r.id,link:$('#edDrive').value});closeM();await loadAdmin();await loadPublic(true);DRAW.edInbox();toast('교육자료를 공개했어요.');}catch(e){toast(e.message,1);}});};}
 });
