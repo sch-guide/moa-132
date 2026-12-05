@@ -135,7 +135,7 @@ input[type=file]{font-size:14px;width:100%}
 .mission h3{font-size:clamp(22px,3vw,28px);margin:6px 0 8px;line-height:1.25}
 .mission p{margin:0;opacity:.92}
 .mission .btn{background:#fff;color:var(--tealD);margin-top:16px}
-/* 모아 스토리 */
+/* 명예의 전당 */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:600px;margin:6px auto 8px}
 .pod{text-align:center}
 .pod .nm{font-weight:800;font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
@@ -149,7 +149,7 @@ input[type=file]{font-size:14px;width:100%}
 .rk{list-style:none;margin:0;padding:0}
 .rk li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .rk .n{font-weight:800;color:var(--teal);text-align:center}
-/* 모아 스토리 */
+/* 명예의 전당 */
 .hof{--cream:light-dark(#fbf6ea,#1c1913);--ivory:light-dark(#fffdf7,#25211a);--gold:light-dark(#a87a22,#dcb75e);--goldL:light-dark(#e6cf98,#5e4b24);background:var(--cream);border-radius:28px;padding:clamp(24px,4.5vw,56px) clamp(16px,4vw,48px)}
 .hofh{text-align:center;max-width:660px;margin:0 auto 26px}
 .hofh .eb{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.14em}
@@ -551,7 +551,7 @@ label{font-weight:700;font-size:15px}
 .item.pin{box-shadow:none;background:none}
 .file{border:1px solid var(--line);border-radius:12px;background:#fff}
 
-/* 모아 스토리 */
+/* 명예의 전당 */
 .hof{border-radius:20px}
 .seg2 button[aria-pressed=true]{background:var(--ink);color:#fff}
 .trees{gap:14px}
@@ -690,6 +690,15 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
 @media(max-width:360px){#v-home .home-tree .treew-in{grid-template-columns:88px minmax(0,1fr)}#v-home .home-tree .hmeta{font-size:11px}}
 </style><style>
 .admin-check-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.admin-check-grid .tcard{padding:20px;min-height:180px}.admin-check-grid .tcard.ok{background:light-dark(#f2f8f4,#172a22)}.admin-check-grid .tcard.warn{background:light-dark(#fff5f4,#321f20);border-color:light-dark(#e7a6a1,#a95d59)}.admin-check-grid .tcard.warn b{color:light-dark(#962f2c,#ffc1bc)}.admin-check-grid .btn{width:100%;min-height:50px}.admin-check-grid .tcard .sp{min-height:8px}@media(max-width:950px){.admin-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.admin-check-grid{grid-template-columns:1fr}.admin-check-grid .tcard{min-height:0;padding:16px}}
+</style><style id="moa-refined-palette">
+/* Muted stationery and restrained editorial awards */
+:root{--rib:#536B58;--pen:#303B3A}
+.note.k0{background-color:#F3EEDC}.note.k1{background-color:#F0E6DF}.note.k2{background-color:#E5EDE5}.note.k3{background-color:#E4EBEF}.note.ward{background-color:#EAE8EC}
+.note{background-image:none;border:1px solid rgba(65,65,52,.09);box-shadow:0 4px 12px rgba(42,49,43,.07);border-radius:4px;transform:none}
+.note:hover{transform:none}.note::after{opacity:.45}.note.won{outline:1px solid #8E7950;outline-offset:-1px}.ribbon{background:#75623F;box-shadow:none;color:#fff}.ribbon::after{border-top-color:#51432D}.note .ic.on{color:#A04E55}
+.hof{--cream:#F7F6F2;--ivory:#FFFDF9;--gold:#816B43;--goldL:#DDD5C5;background:var(--cream)}
+.acard{background:var(--c);border:1px solid rgba(65,65,52,.14);box-shadow:0 4px 14px rgba(42,49,43,.05);border-radius:15px}.acard::before{display:none}.acard:hover{box-shadow:0 8px 20px rgba(42,49,43,.09)}.aic{box-shadow:none;background:rgba(255,255,255,.65)}.an{font-weight:700}.mawards{background:#244A40}.seg2 button[aria-pressed=true]{background:#315849}
+.story-wait{background:#FCFAF5;border-color:#DDD5C5;color:#3D4B40}
 </style></head>
 <body>
 <div id="demobar" class="demobar hidden"></div>
@@ -768,15 +777,15 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
     <p class="hint">누르면 구글 드라이브 자료가 열려요. 병동에 붙은 QR로 들어가는 것과 같은 자료예요.</p>
   </section>
 
-  <!-- 모아 스토리 -->
+  <!-- 명예의 전당 -->
   <section id="v-fame" class="hidden">
     <div class="hof">
       <div class="hofh">
-        <div class="eb" id="fEb">MOA STORY</div>
-        <h2>함께라서 빛났던 우리의 시간</h2>
-        <p>평범했던 하루도, 서로의 곁에 있었기에 특별한 이야기가 됩니다.</p>
+        <div class="eb" id="fEb">MOA · HALL OF FAME</div>
+        <h2>우리 병동을 빛낸 선생님들</h2>
+        <p>서로에게 힘이 되어 준 마음과 함께한 시간을 기억합니다.</p>
       </div>
-      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">이달의 주인공</button><button type="button" data-fv="half">MOA AWARDS</button><button type="button" data-fv="year">한 해의 이야기</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
+      <div class="per"><div class="seg2" role="group" aria-label="기간 단위"><button type="button" data-fv="month">이달의 주인공</button><button type="button" data-fv="half">MOA AWARDS</button><button type="button" data-fv="year">모아 스토리</button></div><select id="fSel" aria-label="기간 고르기"></select></div>
       <div class="sh"><h3 id="fHead">이달의 주인공</h3><span id="fSub"></span></div>
       <div id="fCards"></div>
       <div class="mawards" id="fAwards"></div><div id="yearStories" class="hidden"></div>
@@ -785,7 +794,7 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
   </section>
 
   <section id="v-moments" class="hidden"><div class="filter"><h2 class="mhead">함께한 순간</h2><button class="btn" type="button" data-moment-new="1">+ 순간 남기기</button></div><p class="hint">우리의 평범하고 특별한 하루 · 실명으로 공유해요.</p><div id="moments"></div></section>
-  <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간은 다음 해 1월 1일 자동으로 모아 스토리에 공개돼요. 신고된 게시물을 관리할 수 있어요.</p><div id="momentsAdmin"></div></section>
+  <section id="v-momentsAdmin" class="hidden"><div class="filter"><h2 class="mhead">사진 · 이야기 관리</h2></div><p class="hint">함께한 순간은 다음 해 1월 1일 모아 스토리에 자동 공개돼요. 신고된 게시물을 관리할 수 있어요.</p><div id="momentsAdmin"></div></section>
   <!-- 알림 -->
   <section id="v-news" class="hidden">
     <h2 class="mhead">병동 소식</h2><div class="news-filters"><label>게시 월<select id="nMonth"></select></label><label>공지 종류<select id="nKind"><option value="">전체</option></select></label><label>검색<input type="text" id="nQuery" placeholder="제목, 내용, 첨부파일"></label></div><p id="nTotal" class="news-total" aria-live="polite"></p>
@@ -1027,7 +1036,7 @@ function moaAwardDate(w) {
 function moaPerTxt(w) {
   return w.type === 'half' ? w.period.slice(0, 4) + '년 ' + (w.period.slice(-1) === '1' ? '상' : '하') + '반기' : w.period.slice(0, 4) + '년 ' + (+w.period.slice(5)) + '월';
 }
-function moaAnnounce(db, w, today) { /* Awards are published only in MOA STORY. */ }
+function moaAnnounce(db, w, today) { /* Awards are published only in MOA · HALL OF FAME. */ }
 
 function moaHandle(req, ctx) {
   var db = ctx.db, a = req.action, today = ctx.today, st = moaSettings(db);
@@ -1140,7 +1149,7 @@ function moaHandle(req, ctx) {
   if (a === 'notice.save') {
     var t = moaStr(req.t, 60), b = moaText(req.b, 2000), nk = +req.k;
     if (!t) moaErr('제목을 적어 주세요.');
-    if (nk === 3) moaErr('수상자 발표는 모아 스토리에서만 공개해요.');
+    if (nk === 3) moaErr('수상자 발표는 명예의 전당에서만 공개해요.');
     if (!Number.isInteger(nk) || nk < 0 || nk >= st.noticeKinds.length) moaErr('공지 종류를 확인해 주세요.');
     var files = (req.files || []).slice(0, 5).map(function (f) { return ctx.upload(f); });
     db.insert('notices', { id: db.nextId('notices'), k: nk, t: t, b: b, d: today, pin: !!req.pin, files: files });
@@ -1299,7 +1308,7 @@ const userIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 const ICONS={crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="m7 10 7 7"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5M18 15c2 .5 3 2 3 4"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',heart:'<path d="M12 20s-7-4.4-8.8-8.6C1.9 8.2 4 5 7.2 5c1.9 0 3.4 1 4.8 2.8C13.4 6 14.9 5 16.8 5 20 5 22.1 8.2 20.8 11.4 19 15.6 12 20 12 20z"/>',sparkle:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5M12 11v6M10 14h4"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.star}</svg>`;
-const COLORS={peach:['#ffe4d6','#3a2620','#c2410c','#fdba8c'],mint:['#d9f2e8','#18332d','#0f766e','#7dd3c0'],lemon:['#fff3bf','#36301a','#a16207','#fcd34d'],lavender:['#ebe4ff','#2a2640','#6d28d9','#c4b5fd'],sky:['#dbeeff','#1c2c3e','#1d4ed8','#93c5fd'],pink:['#ffe0ec','#3a2230','#be185d','#f9a8d4'],sage:['#e4eed6','#263020','#4d7c0f','#bef264'],apricot:['#ffe8c2','#3a2e1c','#b45309','#fdba74']};
+const COLORS={peach:['#F3EBE3','#40372F','#785B49','#D2BBA8'],mint:['#E6EEE9','#263D35','#416657','#ADC3B5'],lemon:['#F5F0E2','#413B2D','#826C3F','#D4C49C'],lavender:['#ECEAF0','#383442','#645D75','#C4BDCF'],sky:['#E7EDF1','#293A46','#526D7D','#B7C8D4'],pink:['#F1E8E8','#413436','#805C64','#D2B8BF'],sage:['#E9EDE3','#303A2C','#596D50','#BAC8AE'],apricot:['#F2EDE5','#40372D','#856B4C','#D0BFA8']};
 const cv=k=>{const c=COLORS[k]||COLORS.mint;return `--c:${c[0]};--ac:${c[2]}`};
 
 /* 감사나무 그림: 잎 자리 고정, 채운 비율만큼 색칠 */
@@ -1458,7 +1467,7 @@ const NOWH = () => TODAY().slice(0, 7);
 const isAdminView = () => location.hash === '#admin' && !preview;
 
 const TABS = {
-  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '모아 스토리'], ['news', '소식']],
+  staff: [['home', '홈'], ['share', '마음'], ['moments', '함께한 순간'], ['drug', '자료실'], ['fame', '명예의 전당'], ['news', '소식']],
   admin: [['todo', '할 일'], ['posts', '마음 확인'], ['award', '시상하기'], ['momentsAdmin', '사진 · 이야기'], ['anews', '알림 · 자료'], ['set', '설정']],
   edu: [['anews', '오늘의 약물']]
 };
@@ -1654,10 +1663,10 @@ function filesHTML(fs) {
   if (!fs || !fs.length) return '';
   return `<div class="files">${fs.map(f => /^(https:|blob:)/.test(f.url) ? `<a class="file" href="${esc(f.url)}" target="_blank" rel="noopener">${clip}<span>${esc(f.name)}</span><small>${kb(f.size)}</small></a>` : `<span class="file">${clip}<span>${esc(f.name)}</span></span>`).join('')}</div>${fs.filter(f => f.img && /^(https:|blob:)/.test(f.thumb || f.url)).map(f => `<img class="thumb" src="${esc(f.thumb || f.url)}" alt="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}`;
 }
-function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">모아 스토리 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
+function newsItem(n, adm) { return `<div class="item${n.pin ? ' pin' : ''}${!adm && +n.k===3?' award-news':''}"><div><h4><span class="kind">${esc(noticeLabel(n.k,!!adm))}</span>${n.pin ? '[고정] ' : ''}${esc(n.t)}${!adm && fresh.has(n.id) ? '<span class="new">새 글</span>' : ''}</h4><p>${esc(n.b)}</p>${filesHTML(n.files)}<p>${md(n.d)}</p>${!adm && +n.k===3?'<button type="button" class="btn ghost sm" data-t="fame">명예의 전당 보기</button>':''}</div>${adm ? `<div class="tbtn"><select data-nedit="${n.id}" aria-label="게시글 종류 변경" style="width:auto;max-width:100%">${visibleNoticeKinds(true).map(({x,i})=>`<option value="${i}" ${i===+n.k?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-npin="${n.id}">${n.pin ? '고정 풀기' : '고정'}</button><button class="btn warn sm" data-ndel="${n.id}">삭제</button></div>` : ''}</div>`; }
 DRAW.news = () => { noticeFilters('nMonth','nKind',S.notices); const l=sortN().filter(n=>noticeMatch(n,$('#nMonth').value,$('#nKind').value,$('#nQuery').value.trim())); $('#nTotal').textContent=`총 ${l.length}건`; $('#nList').innerHTML=l.length?l.map(n=>newsItem(n)).join(''):'<p class="empty">해당 조건의 병동 소식이 없어요.</p>'; };
 
-/* 모아 스토리 */
+/* 명예의 전당 */
 function fOpts() {
   const ms = [...new Set([...months(), ...S.awards.filter(a => a.type === 'month').map(a => a.period)])].sort().reverse();
   if (fv === 'month') return ms.map(m => [m, ymTxt(m)]);
@@ -1699,7 +1708,7 @@ DRAW.fame = () => {
   $('#fCards').classList.toggle('hidden',fv==='half');
   $('#fAwards').classList.toggle('hidden',fv!=='half'); $('#yearStories').classList.toggle('hidden',fv!=='year');
   $('#fAwards').innerHTML = `<div class="ttl">${wreath('trophy', 150, 90).replace('class="wr"', '')}<h3>MOA AWARDS</h3><p>${esc(note)}</p></div>` + (hc.length ? `<div class="certs">${hc.map(a => certHTML(a)).join('')}</div>` : `<div class="waitcert">${esc(hs.map(hTxt).join(', '))} MOA AWARDS는 선정 후 공개됩니다.<br>작은 감사가 모여 특별한 이야기가 됩니다.</div>`);
-  if (fv === 'year') { $('#fAwards').innerHTML=''; if(fval>=TODAY().slice(0,4)){ $('#fHead').textContent='우리의 '+fval+'년'; $('#fCards').innerHTML=`<div class="story-wait"><span>MOA YEARBOOK</span><h3>아직 쓰고 있는 우리의 이야기</h3><p>서로에게 건넨 마음과 함께 웃었던 순간들이<br>한 권의 이야기로 모이고 있어요.</p><strong>${Number(fval)+1}년 1월 1일 공개</strong></div>`; $('#yearStories').replaceChildren(); }else drawMoments('yearStories', fval, true); } else { $('#yearStories').replaceChildren(); }
+  if (fv === 'year') { $('#fAwards').innerHTML=''; if(fval>=TODAY().slice(0,4)){ $('#fHead').textContent='우리의 '+fval+'년'; $('#fCards').innerHTML=`<div class="story-wait"><span>MOA STORY</span><h3>함께라서 빛났던 우리의 시간</h3><p>서로에게 건넨 마음과 함께 웃었던 순간들이<br>한 권의 이야기로 모이고 있어요.</p><strong>${Number(fval)+1}년 1월 1일 공개</strong></div>`; $('#yearStories').replaceChildren(); }else drawMoments('yearStories', fval, true); } else { $('#yearStories').replaceChildren(); }
   requestAnimationFrame(() => paintTrees());
 };
 function openModal(html) { $('#mdBox').innerHTML = html; $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; $('#mdBox .x')?.focus(); }
@@ -1909,7 +1918,7 @@ async function saveAward(publish) {
     const r = await act('award.save', { award: v, publish, notify: false }).catch(() => null);
     if (!r) return;
     resetForm(); render();
-    say($('#aMsg'), r.pub ? `'${v.name}'이(가) 모아 스토리에 보여요.` : `'${v.name}'을(를) 저장했어요. 발표하기 전까지 직원에게는 보이지 않아요.`);
+    say($('#aMsg'), r.pub ? `'${v.name}'이(가) 명예의 전당에 보여요.` : `'${v.name}'을(를) 저장했어요. 발표하기 전까지 직원에게는 보이지 않아요.`);
     $('#aForm').scrollIntoView({ block: 'start' });
   });
 }
@@ -1970,7 +1979,7 @@ document.addEventListener('click', async e => {
   if (d.icn) { ed.icon = d.icn; ed.manual = 1; return DRAW.award(); }
   if (d.col) { ed.color = d.col; ed.manual = 1; return DRAW.award(); }
   if (d.aed) { loadForm(AW().find(a => a.id === +d.aed)); DRAW.award(); $('#aForm').scrollIntoView({ block: 'start' }); return; }
-  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: false }, '발표했어요. 모아 스토리에 보여요.').catch(() => {});
+  if (d.apub) return act('award.pub', { id: +d.apub, on: true, notify: false }, '발표했어요. 명예의 전당에 보여요.').catch(() => {});
   if (d.aun) return act('award.pub', { id: +d.aun, on: false }, '발표를 취소했어요. 직원 화면에서 사라졌어요.').catch(() => {});
   if (d.apaid) return act('award.paid', { id: +d.apaid }, '선물 표시를 바꿨어요.').catch(() => {});
   if (d.adel) return act('award.del', { id: +d.adel }, '지웠어요.').catch(() => {});
@@ -2068,7 +2077,7 @@ $('#tRewTxt').addEventListener('change', e => { const r = Object.assign({}, A.se
 /* ===================== 시작 ===================== */
 $('#bKind').innerHTML += KINDS.map((k, i) => `<option value="${i}">${k}</option>`).join('');
 
-$('#fEb').innerHTML = laurel(0) + '<span>MOA STORY</span>' + laurel(1);
+$('#fEb').innerHTML = laurel(0) + '<span>MOA · HALL OF FAME</span>' + laurel(1);
 
 let momentYears=[], momentDemo=[], momentSeq=0, momentEpoch=0;
 const momentFilters=Object.create(null);
@@ -2108,7 +2117,7 @@ async function drawMoments(id, year='', archive=false, cursor=null){
 }
 DRAW.moments=()=>drawMoments('moments');DRAW.momentsAdmin=()=>drawMoments('momentsAdmin');
 function momentRefresh(){if(isAdminView())DRAW.momentsAdmin();else if(tab==='fame')DRAW.fame();else DRAW.moments();}
-function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'한 해의 이야기 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${TODAY()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
+function momentCompose(yearOnly){if(preview||(!DEMO&&!getToken()&&!isAdminView()))return toast('직원 로그인 후 이용해 주세요.',1);openModal(`<button class="x" data-close="1" aria-label="닫기">×</button><h2 id="mdT">${yearOnly?'모아 스토리 추가':'순간 남기기'}</h2><form id="momentForm" data-year-only="${yearOnly}"><label>날짜<input type="date" id="momentDate" value="${TODAY()}" required></label><label>이야기 (선택 사항)<textarea id="momentText" maxlength="1000" placeholder="함께한 이야기를 남겨 주세요. (선택)"></textarea></label><label>사진 (최대 5장)<input id="momentFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p class="hint">환자 얼굴, 이름, EMR 및 병원 기밀 정보는 올릴 수 없어요. 동료 사진은 동의를 받아 주세요. 사진은 압축하며 위치 정보를 제거합니다.</p><label><input type="checkbox" id="momentConsent" required> 개인정보가 없는 사진이며 게시에 필요한 동의를 받았습니다.</label><button class="btn full" type="submit">등록하기</button><p id="momentMsg" role="status"></p></form>`);}
 async function momentCompress(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024)throw Error('JPEG, PNG, WebP 15MB 이하만 가능해요.');const img=await createImageBitmap(f);try{const scale=Math.min(1,1440/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let blob;for(const quality of [.8,.65,.5,.35]){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',quality));if(blob&&blob.size<=500000)break;}if(!blob||blob.size>1500000)throw Error('사진 용량을 줄여 다시 시도해 주세요.');return {type:'image/jpeg',data:await fileToB64(blob)};}finally{img.close();}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='momentForm')return;e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=$('#momentMsg');if(btn.disabled)return;await busy(btn,async()=>{try{const files=[...$('#momentFiles').files],text=$('#momentText').value.trim();if(files.length>5)throw Error('사진은 최대 5장까지 등록할 수 있어요.');if(!text&&!files.length)throw Error('사진 또는 이야기 중 하나를 등록해 주세요.');if(!$('#momentConsent').checked)throw Error('개인정보 확인에 동의해 주세요.');const photos=[];for(const f of files)photos.push(await momentCompress(f));await momentAPI('moments.create',{date:$('#momentDate').value,text,photos,yearOnly:form.dataset.yearOnly==='true'});closeM();toast('등록했어요.');momentRefresh();}catch(e){msg.textContent=e.message;}});});
 document.addEventListener('change',e=>{const id=e.target.dataset.momentYear;if(id){momentFilters[id]=e.target.value;drawMoments(id);}});
