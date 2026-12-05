@@ -864,6 +864,9 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
  body.adm .toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
 </style>
+<style>
+.notice-file-list{display:grid;gap:8px;margin-top:10px}.notice-file-list:empty{display:none}.notice-file-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.notice-file-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.notice-file-row small{display:block;color:var(--sub);font-size:13px}.notice-file-row button{flex:none;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:var(--gray);color:var(--ink);font-size:14px;font-weight:600}#nFileError{color:#b42318;font-size:15px;font-weight:600;line-height:1.5;margin:10px 0 0}
+</style>
 </head>
 <body>
 <style>
@@ -1054,8 +1057,11 @@ button.annual-winner{text-align:left;width:100%;font:inherit;cursor:pointer}butt
         <label>종류</label>
         <div class="chips" id="nKinds"></div><details class="more2"><summary class="sum">공지 종류 관리</summary><p class="hint">이름을 변경하면 기존 공지에도 반영됩니다. 기존 번호를 유지해 분류가 섞이지 않도록 합니다.</p><div id="nKindEditor"></div><div class="tbtn"><button type="button" class="btn ghost sm" id="nKindAdd">종류 추가</button><button type="button" class="btn sm" id="nKindSave">종류 저장</button></div><p id="nKindStatus" class="hint" role="status"></p></details>
         <details class="more2"><summary class="sum">파일 붙이기 · 맨 위 고정 (필요할 때만)</summary>
-          <label for="nFile">파일 (한 개 30MB · 최대 10개 · 전체 50MB)</label>
-          <input type="file" id="nFile" multiple>
+          <label for="nFile">파일 첨부 (선택 사항)</label>
+          <input type="file" id="nFile" multiple class="hidden">
+          <button type="button" class="btn ghost" id="nFilePick" style="width:100%;min-height:52px">파일 선택하기</button>
+          <div id="nFileList" class="notice-file-list"></div>
+          <p id="nFileError" role="alert" hidden></p>
           <label class="chk"><input type="checkbox" id="nPin">맨 위에 고정하기</label>
         </details>
         <button class="btn full" type="submit" id="nSend">알림 올리기</button>
@@ -2267,14 +2273,42 @@ function noticeUpload(f,onProgress){return new Promise((resolve,reject)=>{
   x.onload=()=>{try{const j=JSON.parse(x.responseText);if(!j.ok)throw Error(j.error||'첨부 실패');resolve(j.data);}catch(e){reject(e);}};
   x.onerror=()=>reject(Error('인터넷 연결을 확인해 주세요.'));x.ontimeout=()=>reject(Error('파일 전송 시간이 초과됐어요.'));x.send(fd);
 });}
+let noticeSelectedFiles=[];let noticeSending=false;
+function noticeFileError(message){const el=$('#nFileError');el.textContent=message;el.hidden=!message;}
+function noticeFileLimit(files){
+  if(files.length>10)return '파일은 최대 10개까지 첨부할 수 있어요. 일부 파일을 빼고 다시 선택해 주세요.';
+  const big=files.find(f=>f.size>30*1024*1024);
+  if(big)return '“'+big.name+'”의 용량이 너무 커요. 파일 한 개는 30MB까지 첨부할 수 있어요.';
+  if(files.reduce((n,f)=>n+f.size,0)>50*1024*1024)return '선택한 파일의 용량 합계가 50MB를 넘었어요. 일부 파일을 빼 주세요.';
+  return '';
+}
+function drawNoticeSelected(){
+  const list=$('#nFileList');list.replaceChildren();
+  $('#nFilePick').textContent=noticeSelectedFiles.length?'파일 추가하기':'파일 선택하기';
+  $('#nFilePick').disabled=noticeSending;
+  noticeSelectedFiles.forEach((f,i)=>{
+    const row=document.createElement('div');row.className='notice-file-row';
+    const info=document.createElement('div'),name=document.createElement('b'),size=document.createElement('small');
+    name.textContent=f.name;size.textContent=f.size>=1024*1024?(f.size/1024/1024).toFixed(1)+' MB':Math.max(1,Math.ceil(f.size/1024))+' KB';
+    info.append(name,size);const remove=document.createElement('button');remove.type='button';remove.textContent='첨부 취소';remove.disabled=noticeSending;
+    remove.addEventListener('click',()=>{if(noticeSending)return;noticeSelectedFiles.splice(i,1);noticeFileError('');drawNoticeSelected();});
+    row.append(info,remove);list.append(row);
+  });
+}
+$('#nFilePick').addEventListener('click',()=>{if(!noticeSending)$('#nFile').click();});
+$('#nFile').addEventListener('change',()=>{
+  const incoming=[...$('#nFile').files];$('#nFile').value='';if(noticeSending||!incoming.length)return;
+  const combined=[...noticeSelectedFiles];for(const f of incoming)if(!combined.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))combined.push(f);
+  const error=noticeFileLimit(combined);noticeFileError(error);if(error)return;
+  noticeSelectedFiles=combined;drawNoticeSelected();
+});
 $('#nForm').addEventListener('submit', async e => {
-  e.preventDefault();const m=$('#nMsg'),t=$('#nTitle').value.trim(),bd=$('#nBody').value.trim(),fs=[...$('#nFile').files],p=$('#nProgress');
+  e.preventDefault();const m=$('#nMsg'),t=$('#nTitle').value.trim(),bd=$('#nBody').value.trim(),fs=[...noticeSelectedFiles],p=$('#nProgress');
+  if(noticeSending)return;
   if(!t)return say(m,'제목을 적어 주세요.');
-  if(fs.length>10)return say(m,'파일은 10개까지 붙일 수 있어요.');
-  if(fs.some(f=>f.size>30*1024*1024))return say(m,'파일 한 개는 30MB 이하로 올려 주세요.');
-  if(fs.reduce((n,f)=>n+f.size,0)>50*1024*1024)return say(m,'첨부파일 전체는 50MB 이하로 올려 주세요.');
+  const limitError=noticeFileLimit(fs);noticeFileError(limitError);if(limitError)return;
   await busy($('#nSend'),async()=>{
-    const files=[];let committed=false; p.hidden=false;p.value=0;
+    const files=[];let committed=false; noticeSending=true;drawNoticeSelected();p.hidden=false;p.value=0;
     try{
       say(m,'첨부파일 준비 중…');const prepared=[];for(const f of fs)prepared.push(await noticeCompress(f));
       const total=prepared.reduce((n,f)=>n+f.size,0)||1;let sent=0;
@@ -2285,10 +2319,10 @@ $('#nForm').addEventListener('submit', async e => {
       }
       say(m,'알림 등록 중…');
       await api('notice.save',{pw,k:nK,t,b:bd,pin:$('#nPin').checked,files});committed=true;p.value=100;
-      $('#nTitle').value='';$('#nBody').value='';$('#nPin').checked=false;$('#nFile').value='';say(m,'알림을 올렸어요.');
+      $('#nTitle').value='';$('#nBody').value='';$('#nPin').checked=false;$('#nFile').value='';noticeSelectedFiles=[];noticeFileError('');drawNoticeSelected();say(m,'알림을 올렸어요.');
       try{await loadAdmin();render();loadPublic(true).catch(()=>{});}catch(err){say(m,'알림은 등록됐어요. 목록을 새로고침해 주세요.');}
     }catch(err){say(m,err.message||'등록하지 못했어요.');if(!committed&&!DEMO&&files.length)try{await api('notice.cleanup',{pw,files});}catch(e){}}
-    finally{p.hidden=true;}
+    finally{p.hidden=true;noticeSending=false;drawNoticeSelected();}
   });
 });
 $('#dForm').addEventListener('submit', async e => {
